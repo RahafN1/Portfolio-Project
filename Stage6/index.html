@@ -22,6 +22,11 @@
   <!-- ===== الشريط العلوي ===== -->
   <header class="navbar">
     <a href="#home" class="logo"><img src="logo.png" alt="شعار قمة"></a>
+    <nav>
+      <a href="#home">الرئيسية</a>
+      <a href="#features">المميزات</a>
+      <a href="#about">عن المشروع</a>
+    </nav>
   </header>
 
   <!-- ===== القسم الرئيسي ===== -->
@@ -218,6 +223,26 @@
     </div>
     <p class="copyright">© 2026 قمة · مشروع تخرج من Holberton School</p>
   </footer>
+
+  <!-- ميلان الجوالات مع حركة الماوس -->
+  <script>
+    document.querySelectorAll('.phone-area').forEach(function (area) {
+      var phone = area.querySelector('.phone');
+
+      area.addEventListener('mousemove', function (e) {
+        var box = area.getBoundingClientRect();
+        var x = (e.clientX - box.left) / box.width - 0.5;
+        var y = (e.clientY - box.top) / box.height - 0.5;
+        phone.style.setProperty('--ry', (x * 20) + 'deg');
+        phone.style.setProperty('--rx', (-y * 20) + 'deg');
+      });
+
+      area.addEventListener('mouseleave', function () {
+        phone.style.setProperty('--ry', '0deg');
+        phone.style.setProperty('--rx', '0deg');
+      });
+    });
+  </script>
 
 </body>
 </html>
