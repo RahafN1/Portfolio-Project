@@ -149,10 +149,11 @@ class _LoginScreenState extends State<LoginScreen> {
                         Navigator.pushNamed(context, AppRouter.signup),
                     child: Text(
                       context.l10n.authCreateAccount,
-                      style: const TextStyle(
-                        color: Colors.black,
+                      style: TextStyle(
+                        color: AppColors.link(context),
                         fontWeight: FontWeight.bold,
                         decoration: TextDecoration.underline,
+                        decorationColor: AppColors.link(context),
                       ),
                     ),
                   ),

@@ -106,6 +106,7 @@ class Trail(db.Model):
             "estimated_duration_ar": duration_ar,
             "estimated_duration_en": duration_en,
             "average_rating": average_rating,
+            "is_certified": True,
             "cover_image": images[0] if images else None,
             "start_point": self.get_location()["start_point"],
         }
@@ -147,5 +148,6 @@ class Trail(db.Model):
             "safety_tips_ar": tips_ar,
             "safety_tips_en": tips_en,
             "average_rating": self.get_average_rating(),
+            "is_certified": True,
             "created_at": self.created_at.isoformat() + "Z" if self.created_at else None,
         }

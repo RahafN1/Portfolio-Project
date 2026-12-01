@@ -5,8 +5,9 @@ class AppColors {
 
   // الأخضر الأساسي (اخترت نسخة سلو، غيّره لـ 0xFF164F31 لو تبي نسخة السبلاش)
   static const Color primary = Color(0xFF1F5233);
-  static const Color primaryOnDark =
-      Color(0xFF8CC3A0); // أخضر فاتح للوضع الداكن
+  static const Color primaryOnDark = Color(0xFF8CC3A0); // أخضر فاتح للوضع الداكن
+    // لون الروابط: أخضر غامق في الفاتح، وأخضر فاتح واضح في الداكن
+  static Color link(BuildContext context) =>Theme.of(context).brightness == Brightness.dark ? primaryOnDark : primary;
   static const Color accent = Color(0xFFC97B47); // البرتقالي
 
   static const Color backgroundLight = Color(0xFFF6F5F1);

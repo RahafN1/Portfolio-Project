@@ -438,11 +438,20 @@ class _TrailMapScreenState extends State<TrailMapScreen>
         );
 
     final progress = _tracking.progress;
-    if (progress == null) return [line(_routePoints, _routeColor)];
+    if (progress == null || _routePoints.length < 2) {
+      return [line(_routePoints, _routeColor)];
+    }
+
+    // نقسم الخط عند نقطة التثبيت بالضبط (مو عند أقرب رأس)
+    final segment = math.max(
+      0,
+      math.min(progress.segmentIndex, _routePoints.length - 2),
+    );
+    final here = progress.snapped;
 
     return [
-      line(_routePoints.sublist(0, progress.nearestIndex + 1), Colors.grey),
-      line(_routePoints.sublist(progress.nearestIndex), _routeColor),
+      line([..._routePoints.sublist(0, segment + 1), here], Colors.grey),
+      line([here, ..._routePoints.sublist(segment + 1)], _routeColor),
     ];
   }
 
@@ -516,7 +525,7 @@ class _TrailMapScreenState extends State<TrailMapScreen>
                   onEnd: _tracking.end,
                   remainingMeters: _tracking.progress?.remainingMeters,
                   fraction: _tracking.progress?.fraction,
-                  offRoute: _tracking.progress?.isOffRoute ?? false,
+                  offRoute: _tracking.isOffRoute,
                 ),
               ),
             ],

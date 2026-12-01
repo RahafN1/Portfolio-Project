@@ -2,6 +2,12 @@
     <!-- إذن موقع المستخدم -->
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <!-- التتبّع المستمر يشتغل كخدمة أمامية عشان ما يوقفه أندرويد -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- الاتصال بالـ API وتحميل الخريطة (ناقص من النسخة الرئيسية، موجود بس في debug/profile) -->
+    <uses-permission android:name="android.permission.INTERNET" />
     <application
         android:label="Qimmah"
         android:name="${applicationName}"

@@ -110,6 +110,12 @@ abstract class AppLocalizations {
   /// **'خلك دائماً بالقمّة'**
   String get tagline;
 
+  /// No description provided for @certifiedBy.
+  ///
+  /// In ar, this message translates to:
+  /// **'معتمد من\nالاتحاد السعودي للتسلق والهايكنج'**
+  String get certifiedBy;
+
   /// No description provided for @startExploring.
   ///
   /// In ar, this message translates to:

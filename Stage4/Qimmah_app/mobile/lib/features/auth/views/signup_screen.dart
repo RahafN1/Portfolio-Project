@@ -167,10 +167,11 @@ class _SignupScreenState extends State<SignupScreen> {
                     onPressed: () => Navigator.pop(context),
                     child: Text(
                       context.l10n.loginLink,
-                      style: const TextStyle(
-                        color: Colors.black,
+                      style: TextStyle(
+                        color: AppColors.link(context),
                         fontWeight: FontWeight.bold,
                         decoration: TextDecoration.underline,
+                        decorationColor: AppColors.link(context),
                       ),
                     ),
                   ),
