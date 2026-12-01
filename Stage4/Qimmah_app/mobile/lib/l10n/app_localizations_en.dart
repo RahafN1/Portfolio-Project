@@ -15,6 +15,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tagline => 'Always at the summit';
 
   @override
+  String get certifiedBy =>
+      'Certified by\nthe Saudi Climbing & Hiking Federation';
+
+  @override
   String get startExploring => 'Start exploring';
 
   @override

@@ -15,6 +15,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get tagline => 'خلك دائماً بالقمّة';
 
   @override
+  String get certifiedBy => 'معتمد من\nالاتحاد السعودي للتسلق والهايكنج';
+
+  @override
   String get startExploring => 'ابدأ الاستكشاف';
 
   @override

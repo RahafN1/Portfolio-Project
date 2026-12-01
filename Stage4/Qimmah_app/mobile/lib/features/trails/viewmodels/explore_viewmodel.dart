@@ -55,12 +55,12 @@ Timer? _searchDebounce;
 
 // يجيب أول صفحة (عند فتح الشاشة، تغيير الفلاتر، والسحب للتحديث)
 Future<void> loadTrails() async {
-  // اللغة تغيّرت؟ الأسماء والمسارات المخزّنة كانت باللغة القديمة
-  if (_loadedLang != L10n.languageCode) {
+if (_loadedLang != L10n.languageCode) {
     _loadedLang = L10n.languageCode;
     _knownRegions.clear();
     _mapAll = [];
     selectedRegion = allRegions; // الاسم المختار كان بلغة ثانية
+    loadMapTrails(); // نجيب علامات الخريطة باللغة الجديدة
   }
 
   final id = ++_requestId;
