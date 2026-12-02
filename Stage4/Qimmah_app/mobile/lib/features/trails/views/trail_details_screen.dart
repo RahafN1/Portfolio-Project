@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:latlong2/latlong.dart';
+import 'package:mobile/core/units/units_viewmodel.dart';
 import '../../../core/storage/image_cache.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/guest_login_sheet.dart';
@@ -24,7 +25,6 @@ import '../../reviews/views/widgets/reviews_section.dart';
 import 'widgets/photo_viewer.dart';
 import 'trail_map_screen.dart';
 import '../../../l10n/l10n.dart';
-
 
 // مؤقت للرسالة، عشان تطلع مرة وحدة بعد ما يسكت المستخدم
 
@@ -117,7 +117,7 @@ class _DetailsView extends StatelessWidget {
   Future<void> _onShare(BuildContext context, Trail trail) async {
     final lines = [
       trail.name,
-      '${trail.region} · ${context.l10n.trailsKm(trail.distanceText)}',
+      '${trail.region} · ${context.read<UnitsViewModel>().format(context.l10n, trail.distance)}',
       if (trail.locationUrl != null) trail.locationUrl!,
     ];
     await SharePlus.instance.share(
@@ -312,7 +312,8 @@ class _About extends StatelessWidget {
         style: TextStyle(
           fontSize: 15,
           height: 1.8,
-          color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.85),
+          color:
+              Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.85),
         ),
       );
     }
@@ -329,7 +330,8 @@ class _About extends StatelessWidget {
         children: [
           Text(vm.errorMessage!,
               style: const TextStyle(color: AppColors.grey, fontSize: 14)),
-          TextButton(onPressed: vm.retry, child: Text(context.l10n.trailsRetry)),
+          TextButton(
+              onPressed: vm.retry, child: Text(context.l10n.trailsRetry)),
         ],
       );
     }

@@ -1592,6 +1592,36 @@ abstract class AppLocalizations {
   /// **'{distance} كم'**
   String trailsKm(String distance);
 
+  /// No description provided for @unitKmShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'كم'**
+  String get unitKmShort;
+
+  /// No description provided for @unitMiShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'ميل'**
+  String get unitMiShort;
+
+  /// No description provided for @distanceUnit.
+  ///
+  /// In ar, this message translates to:
+  /// **'وحدة المسافة'**
+  String get distanceUnit;
+
+  /// No description provided for @statMilesWalked.
+  ///
+  /// In ar, this message translates to:
+  /// **'ميل مشي'**
+  String get statMilesWalked;
+
+  /// No description provided for @mapDistanceFeet.
+  ///
+  /// In ar, this message translates to:
+  /// **'{feet} قدم'**
+  String mapDistanceFeet(int feet);
+
   /// No description provided for @trailsAboutTitle.
   ///
   /// In ar, this message translates to:

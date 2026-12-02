@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import 'core/units/units_viewmodel.dart';
 import 'core/locale/locale_viewmodel.dart';
 import 'core/network/api_client.dart';
 import 'core/routing/app_router.dart';
@@ -78,6 +79,7 @@ class _QimmahAppState extends State<QimmahApp> {
         Provider<ReviewsRepository>.value(value: _reviewsRepository),
         Provider<AdminRepository>.value(value: _adminRepository),
         ChangeNotifierProvider(create: (_) => ThemeViewModel()),
+        ChangeNotifierProvider(create: (_) => UnitsViewModel()..load()),
         ChangeNotifierProvider<LocaleViewModel>.value(
           value: widget.localeViewModel,
         ),

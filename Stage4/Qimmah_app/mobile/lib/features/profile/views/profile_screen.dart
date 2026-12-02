@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart'; // عناصر الواجهة
 import 'package:provider/provider.dart'; // نقرأ الـ ViewModels
 import 'package:url_launcher/url_launcher.dart';
+import 'package:mobile/core/units/units_viewmodel.dart';
 
 import '../../../core/routing/app_router.dart'; // أسماء الصفحات
 import '../../../core/theme/app_colors.dart'; // الألوان
@@ -266,6 +267,10 @@ class ProfileScreen extends StatelessWidget {
               onTap: () => _editSheet(context, user.name, user.email),
             ),
 
+            // وحدة المسافة تحت تعديل الملف مباشرة
+            const SizedBox(height: 8),
+            const _DistanceUnitTile(),
+
             // زر تسجيل الخروج للمسجّلة فقط
             const SizedBox(height: 16),
             OutlinedButton.icon(
@@ -288,8 +293,12 @@ class ProfileScreen extends StatelessWidget {
               icon: const Icon(Icons.delete_forever_outlined),
               label: Text(AppLocalizations.of(context).deleteAccount),
             ),
-          ] else
+          ] else ...[
+            // الزائر: نفس الترتيب القديم
             _guestCard(context),
+            const SizedBox(height: 16),
+            const _DistanceUnitTile(),
+          ],
           const SizedBox(height: 16),
           Container(
             decoration: BoxDecoration(
@@ -385,7 +394,7 @@ class ProfileScreen extends StatelessWidget {
   // الإحصائيات من بيانات مساراتي (محفوظة، مكتملة، مجموع الكيلومترات)
   Widget _stats(BuildContext context) {
     final fav = context.watch<FavoritesViewModel>();
-
+    final units = context.watch<UnitsViewModel>();
     Widget item(String value, String label) => Expanded(
           child: Container(
             padding: const EdgeInsets.symmetric(vertical: 12),
@@ -415,8 +424,12 @@ class ProfileScreen extends StatelessWidget {
         item('${fav.completed.length}',
             AppLocalizations.of(context).statCompleted),
         const SizedBox(width: 8),
-        item(fav.completedDistance.toStringAsFixed(1),
-            AppLocalizations.of(context).statKmWalked),
+        item(
+          units.number(fav.completedDistance),
+          units.isMiles
+              ? AppLocalizations.of(context).statMilesWalked
+              : AppLocalizations.of(context).statKmWalked,
+        ),
       ],
     );
   }
@@ -545,6 +558,52 @@ class ProfileScreen extends StatelessWidget {
               onPressed: () => Navigator.pushNamed(context, AppRouter.login),
               child: Text(AppLocalizations.of(context).login),
             ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+// اختيار وحدة المسافة: كم / ميل
+class _DistanceUnitTile extends StatelessWidget {
+  const _DistanceUnitTile();
+
+  @override
+  Widget build(BuildContext context) {
+    final units = context.watch<UnitsViewModel>();
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: AppColors.border),
+      ),
+      child: Row(
+        children: [
+          const Icon(Icons.straighten, size: 20),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(
+              context.l10n.distanceUnit,
+              style: const TextStyle(fontSize: 14),
+            ),
+          ),
+          SegmentedButton<DistanceUnit>(
+            showSelectedIcon: false,
+            style: const ButtonStyle(visualDensity: VisualDensity.compact),
+            segments: [
+              ButtonSegment(
+                value: DistanceUnit.km,
+                label: Text(context.l10n.unitKmShort),
+              ),
+              ButtonSegment(
+                value: DistanceUnit.mi,
+                label: Text(context.l10n.unitMiShort),
+              ),
+            ],
+            selected: {units.unit},
+            onSelectionChanged: (s) => units.setUnit(s.first),
           ),
         ],
       ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-
+import 'package:provider/provider.dart';
+import 'package:mobile/core/units/units_viewmodel.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../models/trail.dart';
 import 'package:mobile/core/utils/difficulty_label.dart';
@@ -18,7 +19,9 @@ class TrailStatsRow extends StatelessWidget {
         Expanded(
           child: _StatCard(
             icon: Icons.route,
-            value: context.l10n.trailsKm(trail.distanceText),
+            value: context
+                .watch<UnitsViewModel>()
+                .format(context.l10n, trail.distance),
             label: context.l10n.trailsDistance,
           ),
         ),
@@ -26,9 +29,8 @@ class TrailStatsRow extends StatelessWidget {
         Expanded(
           child: _StatCard(
             icon: Icons.schedule,
-            value: trail.estimatedDuration.isEmpty
-                ? '-'
-                : trail.estimatedDuration,
+            value:
+                trail.estimatedDuration.isEmpty ? '-' : trail.estimatedDuration,
             label: context.l10n.trailsEstimatedDuration,
           ),
         ),

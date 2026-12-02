@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
+import 'package:mobile/core/units/units_viewmodel.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../l10n/l10n.dart';
 
@@ -20,16 +22,15 @@ class OnTrailBanner extends StatelessWidget {
     this.offRoute = false,
   });
 
-  String _format(BuildContext context, double meters) => meters < 1000
-      ? context.l10n.mapDistanceMeters(meters.round())
-      : context.l10n.mapDistanceKm((meters / 1000).toStringAsFixed(1));
-
+  String _format(BuildContext context, double meters) =>
+      context.watch<UnitsViewModel>().formatMeters(context.l10n, meters);
   @override
   Widget build(BuildContext context) {
     final subtitle = offRoute
         ? context.l10n.mapOnTrailOffRoute
         : remainingMeters != null
-            ? context.l10n.mapOnTrailRemaining(_format(context, remainingMeters!))
+            ? context.l10n
+                .mapOnTrailRemaining(_format(context, remainingMeters!))
             : context.l10n.mapOnTrailUpdatedAgo(secondsAgo);
 
     return Container(
@@ -84,20 +85,20 @@ class OnTrailBanner extends StatelessWidget {
                   ],
                 ),
               ),
-OutlinedButton(
-  onPressed: onEnd,
-  style: OutlinedButton.styleFrom(
-    backgroundColor: Colors.transparent,   // يلغي الأبيض من الثيم
-    foregroundColor: Colors.white,
-    minimumSize: const Size(0, 36),        // يلغي infinity و56 من الثيم
-    side: const BorderSide(color: Colors.white70),
-    padding: const EdgeInsets.symmetric(horizontal: 14),
-  ),
-  child: Text(
-    context.l10n.mapOnTrailEnd,
-    style: const TextStyle(fontWeight: FontWeight.bold),
-  ),
-),
+              OutlinedButton(
+                onPressed: onEnd,
+                style: OutlinedButton.styleFrom(
+                  backgroundColor: Colors.transparent, // يلغي الأبيض من الثيم
+                  foregroundColor: Colors.white,
+                  minimumSize: const Size(0, 36), // يلغي infinity و56 من الثيم
+                  side: const BorderSide(color: Colors.white70),
+                  padding: const EdgeInsets.symmetric(horizontal: 14),
+                ),
+                child: Text(
+                  context.l10n.mapOnTrailEnd,
+                  style: const TextStyle(fontWeight: FontWeight.bold),
+                ),
+              ),
             ],
           ),
           // شريط التقدّم
