@@ -5,7 +5,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../models/trail.dart';
 import 'package:mobile/core/utils/difficulty_label.dart';
 import '../../../../l10n/l10n.dart';
-import '../../../../core/storage/image_cache.dart';  
+import '../../../../core/storage/image_cache.dart';
 
 // كرت المسار: صورة + اسم + تقييم + منطقة + صعوبة
 // width = عرض ثابت للكروت الأفقية (المختارة)، وبدونه ياخذ العرض كامل
@@ -79,13 +79,13 @@ class TrailCard extends StatelessWidget {
                     const SizedBox(height: 6),
                     Row(
                       children: [
-                        const Icon(Icons.location_on_outlined,
-                            size: 16, color: AppColors.grey),
+                        Icon(Icons.location_on_outlined,
+                            size: 16, color: AppColors.muted(context)),
                         const SizedBox(width: 4),
                         Text(
                           trail.region,
-                          style: const TextStyle(
-                              color: AppColors.grey, fontSize: 13),
+                          style: TextStyle(
+                              color: AppColors.muted(context), fontSize: 13),
                         ),
                       ],
                     ),
@@ -99,8 +99,8 @@ class TrailCard extends StatelessWidget {
                             _meta(),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                                color: AppColors.grey, fontSize: 13),
+                            style: TextStyle(
+                                color: AppColors.muted(context), fontSize: 13),
                           ),
                         ),
                       ],
@@ -129,14 +129,14 @@ class TrailCard extends StatelessWidget {
           height: 180,
           width: double.infinity,
           child: trail.coverImage != null
-            ? CachedNetworkImage(
-                imageUrl: trail.coverImage!,
-                fit: BoxFit.cover,
-                memCacheWidth: 800,
-                cacheManager: AppImageCache.instance,
-                placeholder: (_, __) => _placeholder(),
-                errorWidget: (_, __, ___) => _placeholder(),
-              )
+              ? CachedNetworkImage(
+                  imageUrl: trail.coverImage!,
+                  fit: BoxFit.cover,
+                  memCacheWidth: 800,
+                  cacheManager: AppImageCache.instance,
+                  placeholder: (_, __) => _placeholder(),
+                  errorWidget: (_, __, ___) => _placeholder(),
+                )
               : _placeholder(),
         ),
         // شارة "معتمد" (يمين)
@@ -153,7 +153,8 @@ class TrailCard extends StatelessWidget {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Icon(Icons.verified, size: 18, color: AppColors.primary),
+                  const Icon(Icons.verified,
+                      size: 18, color: AppColors.primary),
                   const SizedBox(width: 4),
                   Text(
                     L10n.tr.trailsCertified,
@@ -223,7 +224,7 @@ class _DifficultyPill extends StatelessWidget {
           CircleAvatar(radius: 3, backgroundColor: fg),
           const SizedBox(width: 6),
           Text(
-           difficultyLabel(context, trail.difficulty),
+            difficultyLabel(context, trail.difficulty),
             style:
                 TextStyle(color: fg, fontWeight: FontWeight.bold, fontSize: 12),
           ),
