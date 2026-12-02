@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../../core/theme/app_colors.dart';
 import '../../viewmodels/explore_viewmodel.dart';
 import 'package:mobile/l10n/app_localizations.dart';
 
@@ -70,7 +69,7 @@ class _FilterSheet extends StatelessWidget {
                 for (final key in _difficulties)
                   ChoiceChip(
                     label: Text(_difficultyLabel(context, key)),
-                   selected: vm.selectedDifficulty == key,
+                    selected: vm.selectedDifficulty == key,
                     onSelected: (_) => vm.setDifficulty(key),
                   ),
               ],
@@ -85,9 +84,10 @@ class _FilterSheet extends StatelessWidget {
               children: [
                 for (final r in vm.regions)
                   ChoiceChip(
-                    label: Text(r),
+                    label: Text(
+                      r == ExploreViewModel.allRegions ? l10n.allRegions : r,
+                    ),
                     selected: vm.selectedRegion == r,
-                    selectedColor: AppColors.primaryLight,
                     onSelected: (_) => vm.setRegion(r),
                   ),
               ],
