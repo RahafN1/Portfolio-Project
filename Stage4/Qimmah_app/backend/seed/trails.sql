@@ -1,4 +1,4 @@
--- Qimmah: trails seed data (13 trails) - Stage 3 database design
+-- Qimmah: trails seed data (13 trails + added ones) - Stage 3 database design
 -- Run inside the db container so Arabic text is kept:
 --   docker compose cp backend/seed/trails.sql db:/tmp/trails.sql
 --   docker compose exec db sh -c "mysql -uroot -p<password> --default-character-set=utf8mb4 qimmah < /tmp/trails.sql"
@@ -88,7 +88,7 @@ VALUES
 • احترم البيئة والنباتات ولا تقطف أو تعبث بالحياة الفطرية.
 • استخدم وسائل الحماية من الشمس (قبعة، واقي شمسي).');
 
-ALTER TABLE trails AUTO_INCREMENT = 25;
+ALTER TABLE trails AUTO_INCREMENT = 29;
 
 -- Trail images on Cloudinary (first image in each list = cover image)
 
@@ -206,6 +206,42 @@ INSERT INTO trails (id, name, description, region, difficulty, distance, estimat
 • اتبع اللوحات الإرشادية ولا تترك النفايات خلفك.
 • احترم البيئة والنباتات ولا تقطف أو تعبث بالحياة الفطرية.
 • استخدم وسائل الحماية من الشمس (قبعة، واقي شمسي).');
+INSERT INTO trails (id, name, description, region, difficulty, distance, estimatedDuration, images, safetyTips, name_en, description_en, region_en, estimatedDuration_en, terrainType) VALUES (23, 'مسار جبل طريف', 'يقع جبل طريف (كتيفة طريف) في محافظة طريف بمنطقة الحدود الشمالية، ضمن نطاق حرة بركانية، ويتميز بتضاريس جبلية وصخرية متنوعة تتدرج بين المناطق المنبسطة والسبخات والمناطق المرتفعة، كما يوفر إطلالات طبيعية مميزة، مما يجعله موقعًا مناسبًا لممارسة رياضة الهايكنج والاستكشاف.', 'طريف', 'moderate', 2.53, 'ساعة', '[]', '• احرص على ارتداء أحذية مناسبة للمشي الجبلي.
+• احمل كمية كافية من الماء.
+• تجنب المسارات خلال سوء الأحوال الجوية.
+• اتبع اللوحات الإرشادية ولا تترك النفايات خلفك.
+• احترم البيئة والنباتات ولا تقطف أو تعبث بالحياة الفطرية.
+• استخدم وسائل الحماية من الشمس (قبعة، واقي شمسي).', 'Jabal Turaif Trail', 'Jabal Turaif (Kutayfat Turaif) is located in Turaif Governorate, in the Northern Borders Region. It lies within a volcanic Harrat and is characterized by diverse mountainous and rocky terrain, ranging from flat areas and salt flats to elevated areas. The site also offers distinctive natural views, making it a suitable location for hiking and exploration.', 'Turaif', '1 Hour', 'Mountainous');
+INSERT INTO trails (id, name, description, region, difficulty, distance, estimatedDuration, images, safetyTips, name_en, description_en, region_en, estimatedDuration_en, terrainType) VALUES (24, 'مسار جبل الحصان', 'يقع جبل الحصان بالقرب من محافظة دومة الجندل بمنطقة الجوف، ويمر مسار الهايكنج حول الجبل عبر أرض منبسطة نسبيًا، مما يجعله مناسبًا للمشي والاستكشاف دون الحاجة إلى صعود الجبل. ويتميز الموقع بوجود عدد من النقوش والرسومات الصخرية، حيث يمكن للزوار التوقف عندها والتعرف على القيمة التاريخية للموقع.', 'دومة الجندل', 'easy', 5.81, 'ساعتان', '[]', '• احرص على ارتداء أحذية مناسبة للمشي الجبلي.
+• احمل كمية كافية من الماء.
+• تجنب المسارات خلال سوء الأحوال الجوية.
+• اتبع اللوحات الإرشادية ولا تترك النفايات خلفك.
+• احترم البيئة والنباتات ولا تقطف أو تعبث بالحياة الفطرية.
+• استخدم وسائل الحماية من الشمس (قبعة، واقي شمسي).', 'Jabal Al-Hissan Trail', 'Jabal Al-Hissan is located near Dumat Al-Jandal Governorate in Al-Jouf Region. The hiking trail runs around the mountain across relatively flat terrain, making it suitable for walking and exploration without requiring an ascent. The site features several rock inscriptions and drawings, allowing visitors to stop and explore these features and learn about the historical significance of the site.', 'Dumat Al-Jandal', '2 Hours', 'Mountainous');
+INSERT INTO trails (id, name, description, region, difficulty, distance, estimatedDuration, images, safetyTips, name_en, description_en, region_en, estimatedDuration_en, terrainType) VALUES (25, 'مسار جبل ضبع', 'يمتد المسار في محيط محافظة تيماء بمنطقة تبوك عبر تضاريس جبلية وصخرية متنوعة، تتدرج بين المناطق المنبسطة والمرتفعات، ويتضمن صعودًا وانحدارًا متفاوتًا. كما يتميز بتكوينات صخرية وإطلالات طبيعية تشكل أبرز نقاط الاهتمام في المسار.', 'تيماء', 'moderate', 3.86, 'ساعتان ونصف', '[]', '• احرص على ارتداء أحذية مناسبة للمشي الجبلي.
+• احمل كمية كافية من الماء.
+• تجنب المسارات خلال سوء الأحوال الجوية.
+• اتبع اللوحات الإرشادية ولا تترك النفايات خلفك.
+• احترم البيئة والنباتات ولا تقطف أو تعبث بالحياة الفطرية.
+• استخدم وسائل الحماية من الشمس (قبعة، واقي شمسي).', 'Jabal Dhabaa Trail', 'The trail is located around Tayma Governorate in Tabuk Region and passes through diverse mountainous and rocky terrain, ranging from flat areas to elevated sections, with varying ascents and descents. The trail also features rock formations and natural viewpoints that represent its main points of interest.', 'Tayma', '2.5 Hours', 'Mountainous');
+INSERT INTO trails (id, name, description, region, difficulty, distance, estimatedDuration, images, safetyTips, name_en, description_en, region_en, estimatedDuration_en, terrainType) VALUES (26, 'مسار خشم الحصان', 'يتميز بطبيعة جبلية وتكوينات صخرية تمنح ممارسي الهايكنج تجربة استكشافية في بيئة طبيعية مفتوحة. يوفر المسار فرصة للاستمتاع بالإطلالات الجبلية والتضاريس المحلية، ويُعد وجهة مناسبة لمحبي المشي الجبلي والرحلات الخارجية، مع وجود صعود ونزول متفاوت بحسب أجزاء المسار. ويُصنف المسار ضمن المسارات متوسطة الصعوبة، ويُعد مناسبًا لمحبي الهايكنج ممن لديهم مستوى متوسط من اللياقة البدنية، مع ضرورة الالتزام بإرشادات السلامة أثناء ممارسة الهايكنج.', 'ثادق', 'moderate', 8.28, '4 ساعات', '[]', '• احرص على ارتداء أحذية مناسبة للمشي الجبلي.
+• احمل كمية كافية من الماء.
+• تجنب المسارات خلال سوء الأحوال الجوية.
+• اتبع اللوحات الإرشادية ولا تترك النفايات خلفك.
+• احترم البيئة والنباتات ولا تقطف أو تعبث بالحياة الفطرية.
+• استخدم وسائل الحماية من الشمس (قبعة، واقي شمسي).', 'Khashm Al-Hossan Trail', 'The Trail is characterized by its mountainous terrain and unique rock formations, offering hikers an opportunity to explore an open natural environment with scenic mountain views and diverse landscapes. The trail features varying uphill and downhill sections, adding diversity to the hiking experience. It is classified as a moderate-difficulty trail, suitable for hikers with an intermediate level of physical fitness. Hikers are advised to follow all safety guidelines and precautions throughout the hike.', 'Thadiq', '4 Hours', 'Mountainous');
+INSERT INTO trails (id, name, description, region, difficulty, distance, estimatedDuration, images, safetyTips, name_en, description_en, region_en, estimatedDuration_en, terrainType) VALUES (27, 'مسار جبل الغرابة', 'يتميز بطبيعة جبلية وتكوينات صخرية تمنح ممارسي الهايكنج تجربة استكشافية في بيئة طبيعية مفتوحة. يوفر المسار فرصة للاستمتاع بالإطلالات الجبلية والتضاريس المحلية، ويُعد وجهة مناسبة لمحبي المشي الجبلي والرحلات الخارجية، مع وجود صعود ونزول متفاوت بحسب أجزاء المسار. ويُصنف المسار ضمن المسارات متوسطة الصعوبة، ويُعد مناسبًا لمحبي الهايكنج ممن لديهم مستوى متوسط من اللياقة البدنية، مع ضرورة الالتزام بإرشادات السلامة أثناء ممارسة الهايكنج.', 'ثادق', 'moderate', 5.17, 'ساعتان', '[]', '• احرص على ارتداء أحذية مناسبة للمشي الجبلي.
+• احمل كمية كافية من الماء.
+• تجنب المسارات خلال سوء الأحوال الجوية.
+• اتبع اللوحات الإرشادية ولا تترك النفايات خلفك.
+• احترم البيئة والنباتات ولا تقطف أو تعبث بالحياة الفطرية.
+• استخدم وسائل الحماية من الشمس (قبعة، واقي شمسي).', 'Al Gharabah Mountain Trail', 'The Trail is characterized by its mountainous terrain and unique rock formations, offering hikers an opportunity to explore an open natural environment with scenic mountain views and diverse landscapes. The trail features varying uphill and downhill sections, adding diversity to the hiking experience. It is classified as a moderate-difficulty trail, suitable for hikers with an intermediate level of physical fitness. Hikers are advised to follow all safety guidelines and precautions throughout the hike.', 'Thadiq', '2 Hours', 'Mountainous');
+INSERT INTO trails (id, name, description, region, difficulty, distance, estimatedDuration, images, safetyTips, name_en, description_en, region_en, estimatedDuration_en, terrainType) VALUES (28, 'مسار درب المنجور', 'درب المنجور هو مسار تاريخي يقع ضمن نطاق جبال طويق في منطقة الرياض، ويمتد عبر تضاريس جبلية وصخرية متنوعة تتخللها الأودية والمنحدرات، مع إطلالات طبيعية على المناطق المحيطة. ويتميز المسار بقيمته التاريخية، حيث ارتبط قديمًا بالتنقل بين المناطق الواقعة على جانبي جبال طويق. ويجمع المسار بين الطبيعة الجبلية والاستكشاف التاريخي، مما يوفر تجربة مناسبة لمحبي الهايكنج واستكشاف المواقع الطبيعية والتاريخية.', 'ضرما', 'hard', 5.87, '3 ساعات', '[]', '• احرص على ارتداء أحذية مناسبة للمشي الجبلي.
+• احمل كمية كافية من الماء.
+• تجنب المسارات خلال سوء الأحوال الجوية.
+• اتبع اللوحات الإرشادية ولا تترك النفايات خلفك.
+• احترم البيئة والنباتات ولا تقطف أو تعبث بالحياة الفطرية.
+• استخدم وسائل الحماية من الشمس (قبعة، واقي شمسي).', 'Al-Manjour Trail', 'Al-Manjour Trail is a historic trail located within the Tuwaiq Mountains in the Riyadh Region. The trail traverses diverse mountainous and rocky terrain, including valleys and slopes, with scenic views of the surrounding areas. The trail is distinguished by its historical significance, having historically served as a route for movement between areas located on either side of the Tuwaiq Mountains. It combines mountainous landscapes with historical exploration, offering a suitable experience for hikers interested in exploring natural and historical sites.', 'Dhurma', '3 Hours', 'Mountainous');
 -- 13. Al Makhadah Trail
 UPDATE trails
 SET images = '["https://res.cloudinary.com/ptn3plua/image/upload/v1792505350/Al_Makhadah_Trail_1.jpg", "https://res.cloudinary.com/ptn3plua/image/upload/v1792505347/Al_Makhadah_Trail_2.jpg", "https://res.cloudinary.com/ptn3plua/image/upload/v1792505345/Al_Makhadah_Trail_3.jpg", "https://res.cloudinary.com/ptn3plua/image/upload/v1792505342/Al_Makhadah_Trail_4.jpg", "https://res.cloudinary.com/ptn3plua/image/upload/v1792505340/Al_Makhadah_Trail_5.jpg", "https://res.cloudinary.com/ptn3plua/image/upload/v1792505338/Al_Makhadah_Trail_6.jpg"]'

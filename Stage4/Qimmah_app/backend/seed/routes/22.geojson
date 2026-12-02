@@ -1,1 +1,3287 @@
-{"type":"FeatureCollection","features":[{"type":"Feature","properties":{"name":"route"},"geometry":{"type":"LineString","coordinates":[[41.615333,27.523889],[41.615733,27.523794],[41.616399,27.523746],[41.617012,27.523533],[41.617199,27.52396],[41.617598,27.524269],[41.617998,27.524507],[41.618398,27.524269],[41.618664,27.524269],[41.618931,27.523841],[41.619464,27.523485],[41.62013,27.523485],[41.620663,27.523723],[41.621063,27.523889],[41.621596,27.524127],[41.621996,27.524269],[41.622129,27.524554],[41.622395,27.524792],[41.622529,27.525267],[41.622848,27.525552],[41.623115,27.525861],[41.623275,27.526217],[41.623595,27.526574],[41.623781,27.52693],[41.623861,27.527524],[41.624128,27.527999],[41.624527,27.528475],[41.62474,27.529021],[41.62506,27.529306],[41.625593,27.529354],[41.62586,27.529187],[41.62618,27.52895],[41.62626,27.528593],[41.626526,27.528403],[41.627459,27.528308],[41.628258,27.52819],[41.628525,27.528118],[41.628845,27.527833],[41.628845,27.527524],[41.629458,27.527524],[41.630124,27.527405],[41.630923,27.527168],[41.63159,27.527049],[41.632123,27.527002],[41.63159,27.527049],[41.630923,27.527168],[41.630124,27.527405],[41.629458,27.527524],[41.628845,27.527524],[41.628845,27.527833],[41.628525,27.528118],[41.628258,27.52819],[41.627459,27.528308],[41.626526,27.528403],[41.62626,27.528593],[41.62618,27.52895],[41.62586,27.529187],[41.625593,27.529354],[41.62506,27.529306],[41.62474,27.529021],[41.624527,27.528475],[41.624128,27.527999],[41.623861,27.527524],[41.623781,27.52693],[41.623595,27.526574],[41.623275,27.526217],[41.623115,27.525861],[41.622848,27.525552],[41.622529,27.525267],[41.622395,27.524792],[41.622129,27.524554],[41.621996,27.524269],[41.621596,27.524127],[41.621063,27.523889],[41.620663,27.523723],[41.62013,27.523485],[41.619464,27.523485],[41.618931,27.523841],[41.618664,27.524269],[41.618398,27.524269],[41.617998,27.524507],[41.617598,27.524269],[41.617199,27.52396],[41.617012,27.523533],[41.616399,27.523746],[41.615733,27.523794],[41.615333,27.523889]]}},{"type":"Feature","properties":{"name":"start"},"geometry":{"type":"Point","coordinates":[41.615333,27.523889]}},{"type":"Feature","properties":{"name":"end"},"geometry":{"type":"Point","coordinates":[41.615333,27.523889]}}]}
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.623631,
+          27.528104,
+          1258
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#5",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "4"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.623653,
+          27.528079,
+          1258
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#10",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "9"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.621534,
+          27.52418,
+          1155
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#15",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "14"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.62785,
+          27.528359,
+          1333
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#20",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "19"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.627252,
+          27.528306,
+          1321
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#25",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "24"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.622085,
+          27.525157,
+          1179
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#30",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "29"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.622085,
+          27.525074,
+          1177
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#35",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "34"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.623609,
+          27.527579,
+          1244
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#40",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "39"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.628698,
+          27.527781,
+          1345
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#45",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "44"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.62401,
+          27.528467,
+          1268
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#50",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "49"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.623685,
+          27.528134,
+          1259
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#55",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "54"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.6233128484,
+          27.5269636145,
+          1225
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#60",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "59"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.628774,
+          27.527997,
+          1349
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#65",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "64"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.617465,
+          27.524334,
+          1101
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#70",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "69"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.617649,
+          27.5245,
+          1107
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#75",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "74"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.619876,
+          27.523701,
+          1134
+        ]
+      },
+      "properties": {
+        "name": "C",
+        "styleUrl": "#80",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "79"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.627545,
+          27.528165,
+          1325
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#85",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "84"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.623023,
+          27.526773,
+          1223
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#90",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "89"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.619691,
+          27.523667,
+          1131
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#95",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "94"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.6281,
+          27.528167,
+          1337
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#100",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "99"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.631953,
+          27.527092,
+          1315
+        ]
+      },
+      "properties": {
+        "name": "I - V",
+        "styleUrl": "#105",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "104"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.626016,
+          27.529299,
+          1313
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#110",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "109"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.616803,
+          27.523517,
+          1090
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#115",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "114"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.628629,
+          27.527578,
+          1339
+        ]
+      },
+      "properties": {
+        "name": "V",
+        "styleUrl": "#120",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "119"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.616641,
+          27.523572,
+          1090
+        ]
+      },
+      "properties": {
+        "name": "C",
+        "styleUrl": "#125",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "124"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.629268,
+          27.5276,
+          1341
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#130",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "129"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.628903,
+          27.52845,
+          1346
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#135",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "134"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.6227634446,
+          27.5264774645,
+          1214
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#140",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "139"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.622043,
+          27.525368,
+          1188
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#145",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "144"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.629124,
+          27.528286,
+          1348
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#150",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "149"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.620745,
+          27.523964,
+          1155
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#155",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "154"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.623556,
+          27.527642,
+          1245
+        ]
+      },
+      "properties": {
+        "name": "D - C",
+        "styleUrl": "#160",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "159"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.6236205386,
+          27.527154354,
+          1232
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#165",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "164"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.628555,
+          27.527627,
+          1339
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#170",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "169"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.622588,
+          27.526223,
+          1203
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#175",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "174"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.6186419417,
+          27.5240196093,
+          1112
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#180",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "179"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.623812,
+          27.528162,
+          1261
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#185",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "184"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.619113,
+          27.523497,
+          1112
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#190",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "189"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.617835,
+          27.524245,
+          1105
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#195",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "194"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.619972,
+          27.523636,
+          1133
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#200",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "199"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.624517,
+          27.529341,
+          1285
+        ]
+      },
+      "properties": {
+        "name": "C",
+        "styleUrl": "#205",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "204"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.615104,
+          27.523827,
+          1107
+        ]
+      },
+      "properties": {
+        "name": "S - P - I",
+        "styleUrl": "#210",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "known-route"
+      },
+      "id": "209"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.623573,
+          27.527176,
+          1232
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#215",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "214"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.6263287667,
+          27.5284185985,
+          1315
+        ]
+      },
+      "properties": {
+        "name": "V - R - L",
+        "styleUrl": "#220",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "219"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.6236172155,
+          27.5274363775,
+          1239
+        ]
+      },
+      "properties": {
+        "name": "C",
+        "styleUrl": "#225",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "224"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.623337,
+          27.526839,
+          1219
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#230",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "229"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.627914,
+          27.528207,
+          1333
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#235",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "234"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.623427,
+          27.526837,
+          1219
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#240",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "239"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.628419,
+          27.52803,
+          1343
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#245",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "244"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.630839,
+          27.52748,
+          1324
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#250",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "249"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.623429,
+          27.526949,
+          1224
+        ]
+      },
+      "properties": {
+        "name": "C",
+        "styleUrl": "#255",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "254"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.631521,
+          27.527003,
+          1315
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#260",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "259"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.629039,
+          27.527847,
+          1348
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#265",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "264"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.629892,
+          27.527459,
+          1332
+        ]
+      },
+      "properties": {
+        "name": "L",
+        "styleUrl": "#270",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "269"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.620959,
+          27.523935,
+          1152
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#275",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "274"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.628692,
+          27.527653,
+          1342
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#280",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "279"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.616223,
+          27.523795,
+          0
+        ]
+      },
+      "properties": {
+        "name": "D N",
+        "styleUrl": "#285",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "284"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.621953,
+          27.524537,
+          1162
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#290",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "289"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.616884,
+          27.52375,
+          1089
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#295",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "294"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.62319,
+          27.526886,
+          1223
+        ]
+      },
+      "properties": {
+        "name": "C - D",
+        "styleUrl": "#300",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "299"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.620372,
+          27.523519,
+          1134
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#305",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "304"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.629322,
+          27.528074,
+          1347
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#310",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "309"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.623537,
+          27.527054,
+          1227
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#315",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "314"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.629552,
+          27.527784,
+          1341
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#320",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "319"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.629498,
+          27.527609,
+          1340
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#325",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "324"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.618419,
+          27.524256,
+          1114
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#330",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "329"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.625035,
+          27.52949,
+          1292
+        ]
+      },
+      "properties": {
+        "name": "C",
+        "styleUrl": "#335",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "334"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.631791,
+          27.527013,
+          1315
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#340",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "339"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.630446,
+          27.527409,
+          1325
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#345",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "344"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.622017,
+          27.524785,
+          1168
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#350",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "349"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.631686,
+          27.527049,
+          1315
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#355",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "354"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.624681,
+          27.52943,
+          1287
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#360",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "359"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.627214,
+          27.52848,
+          1323
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#365",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "364"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.619556,
+          27.523475,
+          1119
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#370",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "369"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.622228,
+          27.525316,
+          1180
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#375",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "374"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.63112,
+          27.527353,
+          1321
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#380",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "379"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.616805,
+          27.523766,
+          1089
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#385",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "384"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.621899,
+          27.524554,
+          1162
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#390",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "389"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.623791,
+          27.528187,
+          1261
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#395",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "394"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.6263622943,
+          27.5285268217,
+          1317
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#400",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "399"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.623483,
+          27.527075,
+          1229
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#405",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "404"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.6169160117,
+          27.5239512871,
+          1090
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#410",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "409"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.62224,
+          27.525592,
+          1189
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#415",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "414"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.624261,
+          27.529043,
+          1279
+        ]
+      },
+      "properties": {
+        "name": "D - C",
+        "styleUrl": "#420",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "419"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.628389,
+          27.528817,
+          1338
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#425",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "424"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.627871,
+          27.528671,
+          1333
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#430",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "429"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.625374,
+          27.529509,
+          1298
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#435",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "434"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.62357,
+          27.527932,
+          1254
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#440",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "439"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.622967,
+          27.526731,
+          1222
+        ]
+      },
+      "properties": {
+        "name": "C",
+        "styleUrl": "#445",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "444"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.618621,
+          27.523849,
+          1108
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#450",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "449"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.625774,
+          27.529473,
+          1307
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#455",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "454"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.62980251811046,
+          27.514535387547184,
+          1062
+        ]
+      },
+      "properties": {
+        "name": "My Photo - 22/08/2026, 12:01:03PM",
+        "styleUrl": "#460",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "camera-24"
+      },
+      "id": "459"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.628142,
+          27.528897,
+          1334
+        ]
+      },
+      "properties": {
+        "name": "D",
+        "styleUrl": "#465",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "464"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "GeometryCollection",
+        "geometries": [
+          {
+            "type": "LineString",
+            "coordinates": [
+              [
+                41.615104,
+                27.523828,
+                1082.9
+              ],
+              [
+                41.615182,
+                27.523873,
+                1081
+              ],
+              [
+                41.615578,
+                27.52383,
+                1080
+              ],
+              [
+                41.615708,
+                27.523739,
+                1080
+              ],
+              [
+                41.615881,
+                27.523686,
+                1080
+              ],
+              [
+                41.616256,
+                27.523652,
+                1080
+              ],
+              [
+                41.61647,
+                27.523591,
+                1080
+              ],
+              [
+                41.616631,
+                27.523593,
+                1079
+              ],
+              [
+                41.616804,
+                27.523508,
+                1078
+              ],
+              [
+                41.616636,
+                27.523576,
+                1082
+              ],
+              [
+                41.6168,
+                27.523516,
+                1084
+              ],
+              [
+                41.616785,
+                27.523725,
+                1089
+              ],
+              [
+                41.616806,
+                27.523765,
+                1090
+              ],
+              [
+                41.616876,
+                27.523749,
+                1073
+              ],
+              [
+                41.616867,
+                27.52386,
+                1095.5
+              ],
+              [
+                41.616928,
+                27.52397,
+                1096
+              ],
+              [
+                41.617205,
+                27.524168,
+                1102
+              ],
+              [
+                41.617433,
+                27.524282,
+                1104
+              ],
+              [
+                41.617644,
+                27.524501,
+                1092
+              ],
+              [
+                41.617777,
+                27.524375,
+                1113
+              ],
+              [
+                41.617829,
+                27.524245,
+                1114
+              ],
+              [
+                41.617883,
+                27.524217,
+                1107
+              ],
+              [
+                41.618152,
+                27.5242,
+                1115
+              ],
+              [
+                41.618421,
+                27.524254,
+                1122
+              ],
+              [
+                41.61847,
+                27.524107,
+                1116
+              ],
+              [
+                41.618626,
+                27.523848,
+                1115
+              ],
+              [
+                41.61864,
+                27.524023,
+                1120
+              ],
+              [
+                41.618679,
+                27.524017,
+                1124
+              ],
+              [
+                41.618738,
+                27.523976,
+                1125
+              ],
+              [
+                41.618912,
+                27.523634,
+                1129
+              ],
+              [
+                41.619109,
+                27.523501,
+                1130
+              ],
+              [
+                41.619228,
+                27.523496,
+                1134
+              ],
+              [
+                41.619336,
+                27.52345,
+                1138
+              ],
+              [
+                41.619557,
+                27.523475,
+                1140
+              ],
+              [
+                41.619689,
+                27.523663,
+                1147
+              ],
+              [
+                41.619967,
+                27.523633,
+                1152
+              ],
+              [
+                41.620075,
+                27.523558,
+                1150
+              ],
+              [
+                41.620372,
+                27.523521,
+                1152
+              ],
+              [
+                41.620534,
+                27.52362,
+                1149
+              ],
+              [
+                41.620622,
+                27.523853,
+                1156
+              ],
+              [
+                41.620748,
+                27.523964,
+                1158
+              ],
+              [
+                41.620919,
+                27.523915,
+                1156
+              ],
+              [
+                41.621075,
+                27.523977,
+                1156
+              ],
+              [
+                41.621365,
+                27.52416,
+                1150
+              ],
+              [
+                41.621757,
+                27.524241,
+                1158
+              ],
+              [
+                41.621757,
+                27.524241,
+                1158
+              ]
+            ]
+          },
+          {
+            "type": "LineString",
+            "coordinates": [
+              [
+                41.621757,
+                27.524241,
+                1158
+              ],
+              [
+                41.621757,
+                27.524241,
+                1158
+              ],
+              [
+                41.621883,
+                27.524353,
+                1160
+              ],
+              [
+                41.621939,
+                27.524453,
+                1160
+              ],
+              [
+                41.621951,
+                27.524538,
+                1164
+              ],
+              [
+                41.621895,
+                27.52455,
+                1164
+              ],
+              [
+                41.622021,
+                27.524757,
+                1168
+              ],
+              [
+                41.62203,
+                27.524941,
+                1170
+              ],
+              [
+                41.622101,
+                27.525119,
+                1170
+              ],
+              [
+                41.622083,
+                27.52516,
+                1176
+              ],
+              [
+                41.622228,
+                27.525317,
+                1175
+              ],
+              [
+                41.622092,
+                27.525326,
+                1180
+              ],
+              [
+                41.622044,
+                27.52537,
+                1184
+              ],
+              [
+                41.622299,
+                27.525675,
+                1192
+              ],
+              [
+                41.622391,
+                27.525894,
+                1196
+              ],
+              [
+                41.622381,
+                27.525984,
+                1200.5
+              ],
+              [
+                41.62259,
+                27.526218,
+                1207
+              ],
+              [
+                41.622596,
+                27.526276,
+                1206
+              ],
+              [
+                41.622681,
+                27.526396,
+                1209
+              ],
+              [
+                41.622871,
+                27.52655,
+                1210
+              ],
+              [
+                41.622886,
+                27.526615,
+                1211
+              ],
+              [
+                41.623089,
+                27.526855,
+                1214
+              ],
+              [
+                41.6232,
+                27.526883,
+                1211
+              ],
+              [
+                41.623191,
+                27.526849,
+                1212
+              ],
+              [
+                41.623247,
+                27.526891,
+                1212
+              ],
+              [
+                41.623328,
+                27.526832,
+                1208
+              ],
+              [
+                41.623359,
+                27.526879,
+                1212
+              ],
+              [
+                41.62343,
+                27.526842,
+                1214
+              ],
+              [
+                41.623422,
+                27.526954,
+                1218
+              ],
+              [
+                41.623478,
+                27.527073,
+                1224
+              ],
+              [
+                41.623542,
+                27.527057,
+                1225
+              ],
+              [
+                41.623522,
+                27.527195,
+                1232
+              ],
+              [
+                41.62357,
+                27.527176,
+                1232
+              ],
+              [
+                41.623564,
+                27.527307,
+                1236
+              ],
+              [
+                41.623617,
+                27.527433,
+                1239
+              ],
+              [
+                41.623607,
+                27.527579,
+                1242
+              ],
+              [
+                41.623567,
+                27.527635,
+                1242
+              ],
+              [
+                41.623588,
+                27.527894,
+                1246
+              ],
+              [
+                41.623567,
+                27.528016,
+                1253
+              ],
+              [
+                41.623624,
+                27.528105,
+                1225
+              ],
+              [
+                41.623749,
+                27.528142,
+                1257
+              ],
+              [
+                41.623781,
+                27.52819,
+                1254
+              ],
+              [
+                41.623818,
+                27.528154,
+                1260
+              ],
+              [
+                41.623857,
+                27.528171,
+                1260
+              ],
+              [
+                41.623965,
+                27.52827,
+                1264
+              ],
+              [
+                41.624024,
+                27.528519,
+                1264
+              ],
+              [
+                41.624116,
+                27.528624,
+                1268
+              ],
+              [
+                41.624124,
+                27.528772,
+                1268
+              ],
+              [
+                41.624265,
+                27.529045,
+                1272
+              ],
+              [
+                41.624512,
+                27.529338,
+                1274
+              ],
+              [
+                41.624645,
+                27.529433,
+                1274
+              ],
+              [
+                41.624645,
+                27.529433,
+                1274
+              ]
+            ]
+          },
+          {
+            "type": "LineString",
+            "coordinates": [
+              [
+                41.624645,
+                27.529433,
+                1274
+              ],
+              [
+                41.624645,
+                27.529433,
+                1274
+              ],
+              [
+                41.625176,
+                27.529505,
+                1293
+              ],
+              [
+                41.625492,
+                27.529513,
+                1299
+              ],
+              [
+                41.625841,
+                27.529468,
+                1304
+              ],
+              [
+                41.626015,
+                27.529317,
+                1288
+              ],
+              [
+                41.626054,
+                27.529031,
+                1312
+              ],
+              [
+                41.626033,
+                27.528972,
+                1312
+              ],
+              [
+                41.626085,
+                27.528783,
+                1312
+              ],
+              [
+                41.626209,
+                27.528563,
+                1316
+              ],
+              [
+                41.626374,
+                27.528448,
+                1313
+              ],
+              [
+                41.626344,
+                27.528448,
+                1317.8
+              ],
+              [
+                41.626333,
+                27.528408,
+                1316.8
+              ],
+              [
+                41.62633,
+                27.528441,
+                1316
+              ],
+              [
+                41.626685,
+                27.528464,
+                1320
+              ],
+              [
+                41.627467,
+                27.528257,
+                1335
+              ],
+              [
+                41.627546,
+                27.528165,
+                1336
+              ],
+              [
+                41.62786,
+                27.528399,
+                1341
+              ],
+              [
+                41.627884,
+                27.528208,
+                1346.2
+              ],
+              [
+                41.627952,
+                27.528238,
+                1344
+              ],
+              [
+                41.628274,
+                27.528103,
+                1333
+              ],
+              [
+                41.628315,
+                27.52811,
+                1347
+              ],
+              [
+                41.628594,
+                27.527898,
+                1356
+              ],
+              [
+                41.628718,
+                27.527757,
+                1358
+              ],
+              [
+                41.628704,
+                27.527788,
+                1358
+              ],
+              [
+                41.62873,
+                27.527647,
+                1357
+              ],
+              [
+                41.628698,
+                27.527664,
+                1358
+              ],
+              [
+                41.628555,
+                27.52763,
+                1362
+              ],
+              [
+                41.628623,
+                27.52758,
+                1359
+              ],
+              [
+                41.62864,
+                27.527634,
+                1360
+              ],
+              [
+                41.628711,
+                27.527684,
+                1355
+              ],
+              [
+                41.62864,
+                27.527857,
+                1356
+              ],
+              [
+                41.628641,
+                27.527964,
+                1354
+              ],
+              [
+                41.628674,
+                27.527999,
+                1354
+              ],
+              [
+                41.628772,
+                27.527999,
+                1354
+              ],
+              [
+                41.62905,
+                27.527842,
+                1350
+              ],
+              [
+                41.629168,
+                27.527677,
+                1344
+              ],
+              [
+                41.629262,
+                27.527606,
+                1346
+              ],
+              [
+                41.629489,
+                27.527609,
+                1340
+              ],
+              [
+                41.629666,
+                27.527501,
+                1338
+              ],
+              [
+                41.62986,
+                27.527438,
+                1335
+              ],
+              [
+                41.629893,
+                27.527459,
+                1336
+              ],
+              [
+                41.63015,
+                27.527443,
+                1334
+              ],
+              [
+                41.630338,
+                27.527391,
+                1332
+              ],
+              [
+                41.630606,
+                27.527476,
+                1333.3
+              ],
+              [
+                41.630847,
+                27.527472,
+                1331
+              ],
+              [
+                41.630975,
+                27.527394,
+                1332
+              ],
+              [
+                41.631216,
+                27.527331,
+                1328
+              ],
+              [
+                41.631521,
+                27.527003,
+                1323
+              ],
+              [
+                41.631687,
+                27.527039,
+                1328
+              ],
+              [
+                41.63179,
+                27.527012,
+                1296
+              ],
+              [
+                41.631956,
+                27.527082,
+                1328
+              ],
+              [
+                41.63195,
+                27.52712,
+                1321
+              ],
+              [
+                41.632002,
+                27.527061,
+                1326
+              ],
+              [
+                41.632002,
+                27.527061,
+                1326
+              ]
+            ]
+          },
+          {
+            "type": "LineString",
+            "coordinates": [
+              [
+                41.632002,
+                27.527061,
+                1326
+              ],
+              [
+                41.632002,
+                27.527061,
+                1326
+              ],
+              [
+                41.631932,
+                27.527119,
+                1328
+              ],
+              [
+                41.631488,
+                27.527004,
+                1325
+              ],
+              [
+                41.631366,
+                27.527124,
+                1325
+              ],
+              [
+                41.631312,
+                27.527226,
+                1328
+              ],
+              [
+                41.631114,
+                27.52739,
+                1325
+              ],
+              [
+                41.631006,
+                27.527401,
+                1330
+              ],
+              [
+                41.63104,
+                27.527425,
+                1330
+              ],
+              [
+                41.63108,
+                27.527407,
+                1331.2
+              ],
+              [
+                41.630931,
+                27.527408,
+                1326
+              ],
+              [
+                41.630635,
+                27.527533,
+                1330
+              ],
+              [
+                41.630411,
+                27.527416,
+                1336
+              ],
+              [
+                41.629883,
+                27.527483,
+                1334
+              ],
+              [
+                41.629881,
+                27.527431,
+                1334
+              ],
+              [
+                41.629883,
+                27.527495,
+                1332
+              ],
+              [
+                41.629758,
+                27.527544,
+                1336
+              ],
+              [
+                41.62964,
+                27.527637,
+                1337
+              ],
+              [
+                41.62956,
+                27.527788,
+                1336.7
+              ],
+              [
+                41.629427,
+                27.527906,
+                1335
+              ],
+              [
+                41.629215,
+                27.528218,
+                1335
+              ],
+              [
+                41.628969,
+                27.528378,
+                1335
+              ],
+              [
+                41.628739,
+                27.528629,
+                1335
+              ],
+              [
+                41.628434,
+                27.528764,
+                1335
+              ],
+              [
+                41.628378,
+                27.528831,
+                1336
+              ],
+              [
+                41.628226,
+                27.528902,
+                1336
+              ],
+              [
+                41.628144,
+                27.528897,
+                1326
+              ],
+              [
+                41.627854,
+                27.528668,
+                1333
+              ],
+              [
+                41.627667,
+                27.528594,
+                1332
+              ],
+              [
+                41.627329,
+                27.528526,
+                1330
+              ],
+              [
+                41.62723,
+                27.528475,
+                1326
+              ],
+              [
+                41.626777,
+                27.528396,
+                1324
+              ],
+              [
+                41.626586,
+                27.528438,
+                1320
+              ],
+              [
+                41.626265,
+                27.528571,
+                1317
+              ],
+              [
+                41.626062,
+                27.528993,
+                1312
+              ],
+              [
+                41.626079,
+                27.529065,
+                1305
+              ],
+              [
+                41.626039,
+                27.529286,
+                1308
+              ],
+              [
+                41.625998,
+                27.529358,
+                1288
+              ],
+              [
+                41.625791,
+                27.529488,
+                1308
+              ],
+              [
+                41.625422,
+                27.529537,
+                1296
+              ],
+              [
+                41.624916,
+                27.529486,
+                1278
+              ],
+              [
+                41.624837,
+                27.529452,
+                1290
+              ],
+              [
+                41.624671,
+                27.529457,
+                1273
+              ],
+              [
+                41.624671,
+                27.529457,
+                1273
+              ]
+            ]
+          },
+          {
+            "type": "LineString",
+            "coordinates": [
+              [
+                41.624671,
+                27.529457,
+                1273
+              ],
+              [
+                41.624671,
+                27.529457,
+                1273
+              ],
+              [
+                41.624572,
+                27.529397,
+                1282
+              ],
+              [
+                41.624497,
+                27.529272,
+                1282
+              ],
+              [
+                41.624402,
+                27.529226,
+                1280
+              ],
+              [
+                41.624346,
+                27.529148,
+                1279
+              ],
+              [
+                41.624174,
+                27.528744,
+                1274
+              ],
+              [
+                41.624171,
+                27.528668,
+                1274
+              ],
+              [
+                41.624069,
+                27.528534,
+                1268
+              ],
+              [
+                41.624014,
+                27.528319,
+                1268
+              ],
+              [
+                41.623931,
+                27.528226,
+                1264
+              ],
+              [
+                41.623716,
+                27.528169,
+                1260
+              ],
+              [
+                41.623716,
+                27.528126,
+                1259
+              ],
+              [
+                41.623689,
+                27.528135,
+                1253
+              ],
+              [
+                41.623645,
+                27.528086,
+                1255
+              ],
+              [
+                41.623635,
+                27.52774,
+                1252
+              ],
+              [
+                41.623691,
+                27.527636,
+                1250
+              ],
+              [
+                41.623687,
+                27.527502,
+                1246
+              ],
+              [
+                41.623624,
+                27.527369,
+                1242
+              ],
+              [
+                41.623637,
+                27.527252,
+                1239
+              ],
+              [
+                41.623594,
+                27.527266,
+                1238
+              ],
+              [
+                41.623607,
+                27.527109,
+                1235
+              ],
+              [
+                41.623524,
+                27.527135,
+                1232
+              ],
+              [
+                41.623475,
+                27.526908,
+                1224
+              ],
+              [
+                41.623413,
+                27.526955,
+                1224
+              ],
+              [
+                41.623411,
+                27.526913,
+                1224
+              ],
+              [
+                41.623333,
+                27.526972,
+                1216
+              ],
+              [
+                41.62312,
+                27.526896,
+                1218
+              ],
+              [
+                41.623002,
+                27.526768,
+                1214
+              ],
+              [
+                41.62292,
+                27.526606,
+                1214
+              ],
+              [
+                41.622736,
+                27.526461,
+                1208
+              ],
+              [
+                41.622674,
+                27.526294,
+                1214
+              ],
+              [
+                41.62252,
+                27.526194,
+                1208
+              ],
+              [
+                41.62247,
+                27.526075,
+                1208
+              ],
+              [
+                41.622472,
+                27.52597,
+                1199
+              ],
+              [
+                41.622307,
+                27.52564,
+                1193
+              ],
+              [
+                41.622112,
+                27.525421,
+                1188
+              ],
+              [
+                41.622146,
+                27.525368,
+                1184
+              ],
+              [
+                41.622269,
+                27.525355,
+                1180
+              ],
+              [
+                41.622158,
+                27.525225,
+                1175
+              ],
+              [
+                41.622124,
+                27.525053,
+                1176
+              ],
+              [
+                41.622054,
+                27.524954,
+                1170
+              ],
+              [
+                41.622067,
+                27.524798,
+                1170
+              ],
+              [
+                41.621969,
+                27.524612,
+                1168
+              ],
+              [
+                41.621973,
+                27.524469,
+                1164
+              ],
+              [
+                41.621913,
+                27.524375,
+                1157
+              ],
+              [
+                41.621831,
+                27.52432,
+                1166
+              ],
+              [
+                41.621831,
+                27.52432,
+                1166
+              ]
+            ]
+          },
+          {
+            "type": "LineString",
+            "coordinates": [
+              [
+                41.621831,
+                27.52432,
+                1166
+              ],
+              [
+                41.621831,
+                27.52432,
+                1166
+              ],
+              [
+                41.621412,
+                27.524223,
+                1164
+              ],
+              [
+                41.621236,
+                27.524081,
+                1161
+              ],
+              [
+                41.620985,
+                27.523939,
+                1158
+              ],
+              [
+                41.620902,
+                27.524021,
+                1160
+              ],
+              [
+                41.620762,
+                27.523999,
+                1160
+              ],
+              [
+                41.620688,
+                27.523926,
+                1160
+              ],
+              [
+                41.620572,
+                27.523627,
+                1155
+              ],
+              [
+                41.620357,
+                27.523599,
+                1156.5
+              ],
+              [
+                41.620087,
+                27.523651,
+                1155
+              ],
+              [
+                41.619968,
+                27.523718,
+                1158
+              ],
+              [
+                41.619723,
+                27.523696,
+                1152
+              ],
+              [
+                41.619582,
+                27.523558,
+                1144
+              ],
+              [
+                41.619362,
+                27.523536,
+                1143
+              ],
+              [
+                41.619087,
+                27.523611,
+                1139
+              ],
+              [
+                41.618946,
+                27.523702,
+                1134
+              ],
+              [
+                41.618865,
+                27.523849,
+                1133.8
+              ],
+              [
+                41.618914,
+                27.523851,
+                1134
+              ],
+              [
+                41.618843,
+                27.523844,
+                1131
+              ],
+              [
+                41.618779,
+                27.524036,
+                1131
+              ],
+              [
+                41.6187,
+                27.524099,
+                1126
+              ],
+              [
+                41.618673,
+                27.523919,
+                1122
+              ],
+              [
+                41.618643,
+                27.523937,
+                1125
+              ],
+              [
+                41.618502,
+                27.524179,
+                1120
+              ],
+              [
+                41.618466,
+                27.524299,
+                1124
+              ],
+              [
+                41.618434,
+                27.524318,
+                1125
+              ],
+              [
+                41.618345,
+                27.52428,
+                1127
+              ],
+              [
+                41.617971,
+                27.52428,
+                1122
+              ],
+              [
+                41.617901,
+                27.524309,
+                1120
+              ],
+              [
+                41.617809,
+                27.524444,
+                1120
+              ],
+              [
+                41.617659,
+                27.524567,
+                1105
+              ],
+              [
+                41.617456,
+                27.524335,
+                1111
+              ],
+              [
+                41.617229,
+                27.524213,
+                1104
+              ],
+              [
+                41.616951,
+                27.523996,
+                1098
+              ],
+              [
+                41.616907,
+                27.523907,
+                1092
+              ],
+              [
+                41.616907,
+                27.523794,
+                1098
+              ],
+              [
+                41.616824,
+                27.523812,
+                1091
+              ],
+              [
+                41.616805,
+                27.523771,
+                1090
+              ],
+              [
+                41.616849,
+                27.523477,
+                1088
+              ],
+              [
+                41.616828,
+                27.523405,
+                1085
+              ],
+              [
+                41.616517,
+                27.523612,
+                1084
+              ],
+              [
+                41.616184,
+                27.523704,
+                1084
+              ],
+              [
+                41.616075,
+                27.523696,
+                1083
+              ],
+              [
+                41.61591,
+                27.523736,
+                1084
+              ],
+              [
+                41.615572,
+                27.523945,
+                1084
+              ],
+              [
+                41.61528,
+                27.523945,
+                1086
+              ],
+              [
+                41.615111,
+                27.523876,
+                1087.5
+              ],
+              [
+                41.615111,
+                27.523876,
+                1087.5
+              ]
+            ]
+          }
+        ]
+      },
+      "properties": {
+        "name": "مسار عقدة",
+        "stroke-opacity": 1,
+        "stroke": "#5E7A8C",
+        "stroke-width": 1
+      },
+      "id": "469"
+    }
+  ]
+}
