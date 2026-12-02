@@ -450,6 +450,18 @@
       }
     }
   },
+  "unitKmShort": "كم",
+  "unitMiShort": "ميل",
+  "distanceUnit": "وحدة المسافة",
+  "statMilesWalked": "ميل مشي",
+  "mapDistanceFeet": "{feet} قدم",
+  "@mapDistanceFeet": {
+    "placeholders": {
+      "feet": {
+        "type": "int"
+      }
+    }
+  },
   "trailsAboutTitle": "نبذة عن المسار",
   "trailsStartPointTitle": "نقطة البداية",
   "trailsSafetyTipsTitle": "نصائح السلامة",

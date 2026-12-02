@@ -839,6 +839,23 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get unitKmShort => 'كم';
+
+  @override
+  String get unitMiShort => 'ميل';
+
+  @override
+  String get distanceUnit => 'وحدة المسافة';
+
+  @override
+  String get statMilesWalked => 'ميل مشي';
+
+  @override
+  String mapDistanceFeet(int feet) {
+    return '$feet قدم';
+  }
+
+  @override
   String get trailsAboutTitle => 'نبذة عن المسار';
 
   @override

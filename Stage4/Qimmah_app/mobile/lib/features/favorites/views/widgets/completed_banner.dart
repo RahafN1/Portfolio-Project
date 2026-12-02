@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
+import 'package:mobile/core/units/units_viewmodel.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../l10n/l10n.dart';
 
@@ -14,11 +16,11 @@ class CompletedBanner extends StatelessWidget {
     required this.distance,
   });
 
-  String get _distanceText =>
-      distance % 1 == 0 ? distance.toStringAsFixed(0) : distance.toStringAsFixed(1);
-
   @override
   Widget build(BuildContext context) {
+    final distanceText =
+        context.watch<UnitsViewModel>().format(context.l10n, distance);
+
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
       decoration: BoxDecoration(
@@ -29,7 +31,7 @@ class CompletedBanner extends StatelessWidget {
         children: [
           Expanded(
             child: Text(
-              context.l10n.favoritesCompletedBanner(count, _distanceText),
+              context.l10n.favoritesCompletedBanner(count, distanceText),
               style: const TextStyle(
                 color: Colors.white,
                 fontSize: 16,

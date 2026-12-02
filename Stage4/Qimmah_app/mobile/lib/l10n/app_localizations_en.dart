@@ -868,6 +868,23 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get unitKmShort => 'km';
+
+  @override
+  String get unitMiShort => 'mi';
+
+  @override
+  String get distanceUnit => 'Distance unit';
+
+  @override
+  String get statMilesWalked => 'miles walked';
+
+  @override
+  String mapDistanceFeet(int feet) {
+    return '$feet ft';
+  }
+
+  @override
   String get trailsAboutTitle => 'About the trail';
 
   @override

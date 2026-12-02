@@ -1,14 +1,15 @@
 import 'dart:math' as math;
-
+import 'package:provider/provider.dart';
 import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:mobile/core/utils/difficulty_label.dart';
 import '../../../../core/storage/image_cache.dart';
 // ../../../../ = نطلع 4 مجلدات (widgets ← views ← trails ← features) لين نوصل lib
 import '../../../../core/theme/app_colors.dart';
 import '../../../../l10n/l10n.dart';
 // ../../ = نطلع لـ trails، وبعدها ندخل models
 import '../../models/trail.dart';
-import 'package:mobile/core/utils/difficulty_label.dart';
+import 'package:mobile/core/units/units_viewmodel.dart';
 
 // الكرت اللي يطلع تحت لما نضغط على علامة مسار
 class MapTrailCard extends StatelessWidget {
@@ -153,7 +154,9 @@ class MapTrailCard extends StatelessWidget {
                             alignment: AlignmentDirectional.centerStart,
                             child: Text(
                               context.l10n.mapDistanceAndDuration(
-                                trail.distanceText,
+                                context
+                                    .watch<UnitsViewModel>()
+                                    .format(context.l10n, trail.distance),
                                 trail.estimatedDuration,
                               ),
                               maxLines: 1,
@@ -307,7 +310,7 @@ class _DifficultyChip extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(
         color:
-            color.withValues(alpha: isDark ? 0.2 : 0.12), // نفس اللون بس فاتح
+            color.withValues(alpha: isDark ? 0.2 : 0.12), // نفس اللون بس فاتحله
         borderRadius: BorderRadius.circular(20),
       ),
       child: Row(

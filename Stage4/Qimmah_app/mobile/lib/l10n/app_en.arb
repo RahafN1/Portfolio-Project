@@ -436,6 +436,18 @@
       }
     }
   },
+  "unitKmShort": "km",
+  "unitMiShort": "mi",
+  "distanceUnit": "Distance unit",
+  "statMilesWalked": "miles walked",
+  "mapDistanceFeet": "{feet} ft",
+  "@mapDistanceFeet": {
+    "placeholders": {
+      "feet": {
+        "type": "int"
+      }
+    }
+  },
   "trailsAboutTitle": "About the trail",
   "trailsStartPointTitle": "Starting point",
   "trailsSafetyTipsTitle": "Safety tips",

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-
+import 'package:mobile/core/units/units_viewmodel.dart';
+import 'package:provider/provider.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../models/trail.dart';
 import 'package:mobile/core/utils/difficulty_label.dart';
@@ -96,7 +97,7 @@ class TrailCard extends StatelessWidget {
                         const SizedBox(width: 10),
                         Flexible(
                           child: Text(
-                            _meta(),
+                            _meta(context),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
@@ -115,9 +116,8 @@ class TrailCard extends StatelessWidget {
     );
   }
 
-  // "9 كم · 3–4 ساعات"
-  String _meta() {
-    final km = L10n.tr.trailsKm(trail.distanceText);
+  String _meta(BuildContext context) {
+    final km = context.watch<UnitsViewModel>().format(L10n.tr, trail.distance);
     if (trail.estimatedDuration.isEmpty) return km;
     return '$km · ${trail.estimatedDuration}';
   }
