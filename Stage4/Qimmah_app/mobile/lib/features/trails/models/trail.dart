@@ -73,7 +73,7 @@ class Trail {
       durationEn:
           json['estimated_duration_en'] ?? json['estimated_duration'] ?? '',
       averageRating: double.tryParse(json['average_rating'].toString()),
-      isCertified: json['is_certified'] == true,
+      isCertified: json['is_certified'] ?? true, // كل المسارات معتمدة من الاتحاد
       coverImage:
           json['cover_image'] ?? (images.isNotEmpty ? images.first : null),
       descriptionAr: json['description_ar'] ?? json['description'] ?? '',

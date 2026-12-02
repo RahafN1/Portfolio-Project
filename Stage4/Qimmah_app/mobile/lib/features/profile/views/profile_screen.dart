@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart'; // عناصر الواجهة
 import 'package:provider/provider.dart'; // نقرأ الـ ViewModels
 import 'package:url_launcher/url_launcher.dart';
+import 'package:mobile/core/units/units_viewmodel.dart';
 
 import '../../../core/routing/app_router.dart'; // أسماء الصفحات
 import '../../../core/theme/app_colors.dart'; // الألوان
@@ -11,14 +12,14 @@ import '../../../core/locale/locale_viewmodel.dart';
 import '../../../l10n/l10n.dart';
 import '../../../core/constants/api_endpoints.dart';
 
-
 // صفحة حسابي: زائر أو مسجّلة
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
 
   // أول حرف من الاسم للدائرة
-  String _initial(String name) =>
-      name.trim().isEmpty ? L10n.tr.profileInitialFallback : name.trim().characters.first;
+  String _initial(String name) => name.trim().isEmpty
+      ? L10n.tr.profileInitialFallback
+      : name.trim().characters.first;
 
   // حوار تأكيد تسجيل الخروج
   Future<void> _confirmLogout(BuildContext context) async {
@@ -137,14 +138,14 @@ class ProfileScreen extends StatelessWidget {
     final success = await auth.deleteAccount();
     if (success) {
       auth.loginAsGuest(); // نرجع كزائر مثل تسجيل الخروج
-      messenger.showSnackBar(
-          SnackBar(content: Text(L10n.tr.deleteAccountDone)));
+      messenger
+          .showSnackBar(SnackBar(content: Text(L10n.tr.deleteAccountDone)));
     } else {
       messenger.showSnackBar(SnackBar(
           content: Text(auth.errorMessage ?? L10n.tr.deleteAccountFailed)));
     }
   }
-  
+
   // زر زجاجي (نفس اللي في السبلاش)
   Widget _glassButton({
     required bool isDark,
@@ -182,8 +183,10 @@ class ProfileScreen extends StatelessWidget {
           children: [
             _glassButton(
               isDark: isDark,
-              tooltip: context.watch<LocaleViewModel>().isEnglish ? 'العربية' : 'English',
-                onTap: () => context.read<LocaleViewModel>().toggle(),
+              tooltip: context.watch<LocaleViewModel>().isEnglish
+                  ? 'العربية'
+                  : 'English',
+              onTap: () => context.read<LocaleViewModel>().toggle(),
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
@@ -250,7 +253,7 @@ class ProfileScreen extends StatelessWidget {
             const SizedBox(height: 12),
             _stats(context), // الإحصائيات
             const SizedBox(height: 20),
-             Text( AppLocalizations.of(context).account,
+            Text(AppLocalizations.of(context).account,
                 style: const TextStyle(fontSize: 13, color: AppColors.grey)),
             const SizedBox(height: 8),
             ListTile(
@@ -259,11 +262,14 @@ class ProfileScreen extends StatelessWidget {
                 side: const BorderSide(color: AppColors.border),
               ),
               leading: const Icon(Icons.edit_outlined),
-              title:  Text(AppLocalizations.of(context).editProfile
-),
+              title: Text(AppLocalizations.of(context).editProfile),
               trailing: const Icon(Icons.chevron_right),
               onTap: () => _editSheet(context, user.name, user.email),
             ),
+
+            // وحدة المسافة تحت تعديل الملف مباشرة
+            const SizedBox(height: 8),
+            const _DistanceUnitTile(),
 
             // زر تسجيل الخروج للمسجّلة فقط
             const SizedBox(height: 16),
@@ -275,9 +281,9 @@ class ProfileScreen extends StatelessWidget {
               ),
               onPressed: () => _confirmLogout(context),
               icon: const Icon(Icons.logout),
-              label:  Text(AppLocalizations.of(context).logout),
+              label: Text(AppLocalizations.of(context).logout),
             ),
-                        const SizedBox(height: 8),
+            const SizedBox(height: 8),
             TextButton.icon(
               style: TextButton.styleFrom(
                 foregroundColor: Colors.red.shade700,
@@ -287,22 +293,57 @@ class ProfileScreen extends StatelessWidget {
               icon: const Icon(Icons.delete_forever_outlined),
               label: Text(AppLocalizations.of(context).deleteAccount),
             ),
-          ] else
+          ] else ...[
+            // الزائر: نفس الترتيب القديم
             _guestCard(context),
-                      const SizedBox(height: 16),
-          ListTile(
-            leading: const Icon(Icons.privacy_tip_outlined),
-            title: Text(context.l10n.privacyPolicy),
-            onTap: () => launchUrl(Uri.parse(ApiEndpoints.privacyPolicy),
-                mode: LaunchMode.externalApplication),
-          ),
-          ListTile(
-            leading: const Icon(Icons.mail_outline),
-            title: Text(context.l10n.contactUs),
-            subtitle: const Text(ApiEndpoints.supportEmail,
-                textDirection: TextDirection.ltr),
-            onTap: () => launchUrl(
-                Uri(scheme: 'mailto', path: ApiEndpoints.supportEmail)),
+            const SizedBox(height: 16),
+            const _DistanceUnitTile(),
+          ],
+          const SizedBox(height: 16),
+          Container(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: AppColors.border),
+            ),
+            clipBehavior: Clip.antiAlias,
+            child: Column(
+              children: [
+                ListTile(
+                  dense: true,
+                  visualDensity: VisualDensity.compact,
+                  leading: const Icon(Icons.privacy_tip_outlined, size: 20),
+                  title: Text(
+                    context.l10n.privacyPolicy,
+                    style: const TextStyle(fontSize: 14),
+                  ),
+                  trailing: const Icon(Icons.chevron_right, size: 20),
+                  onTap: () => launchUrl(Uri.parse(ApiEndpoints.privacyPolicy),
+                      mode: LaunchMode.externalApplication),
+                ),
+                const Divider(height: 1, color: AppColors.border),
+                ListTile(
+                  dense: true,
+                  visualDensity: VisualDensity.compact,
+                  leading: const Icon(Icons.mail_outline, size: 20),
+                  title: Text(
+                    context.l10n.contactUs,
+                    style: const TextStyle(fontSize: 14),
+                  ),
+                  subtitle: Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: Text(
+                      ApiEndpoints.supportEmail,
+                      textDirection: TextDirection.ltr,
+                      style: TextStyle(
+                          fontSize: 12, color: AppColors.muted(context)),
+                    ),
+                  ),
+                  trailing: const Icon(Icons.chevron_right, size: 20),
+                  onTap: () => launchUrl(
+                      Uri(scheme: 'mailto', path: ApiEndpoints.supportEmail)),
+                ),
+              ],
+            ),
           ),
         ],
       ),
@@ -353,7 +394,7 @@ class ProfileScreen extends StatelessWidget {
   // الإحصائيات من بيانات مساراتي (محفوظة، مكتملة، مجموع الكيلومترات)
   Widget _stats(BuildContext context) {
     final fav = context.watch<FavoritesViewModel>();
-
+    final units = context.watch<UnitsViewModel>();
     Widget item(String value, String label) => Expanded(
           child: Container(
             padding: const EdgeInsets.symmetric(vertical: 12),
@@ -380,15 +421,22 @@ class ProfileScreen extends StatelessWidget {
       children: [
         item('${fav.saved.length}', AppLocalizations.of(context).statSaved),
         const SizedBox(width: 8),
-        item('${fav.completed.length}', AppLocalizations.of(context).statCompleted),
+        item('${fav.completed.length}',
+            AppLocalizations.of(context).statCompleted),
         const SizedBox(width: 8),
-        item(fav.completedDistance.toStringAsFixed(1), AppLocalizations.of(context).statKmWalked),
+        item(
+          units.number(fav.completedDistance),
+          units.isMiles
+              ? AppLocalizations.of(context).statMilesWalked
+              : AppLocalizations.of(context).statKmWalked,
+        ),
       ],
     );
   }
 
   // نافذة تعديل البيانات
-  void _editSheet(BuildContext context, String name, String email) {    final parts = name.trim().split(' ');
+  void _editSheet(BuildContext context, String name, String email) {
+    final parts = name.trim().split(' ');
     final first = TextEditingController(text: parts.first);
     final last = TextEditingController(
         text: parts.length > 1 ? parts.sublist(1).join(' ') : '');
@@ -460,8 +508,9 @@ class ProfileScreen extends StatelessWidget {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
                     content: Text(ok
-                    ? AppLocalizations.of(context).changesSaved
-                    : (auth.errorMessage ?? AppLocalizations.of(context).saveFailed)),
+                        ? AppLocalizations.of(context).changesSaved
+                        : (auth.errorMessage ??
+                            AppLocalizations.of(context).saveFailed)),
                   ),
                 );
               },
@@ -489,27 +538,72 @@ class ProfileScreen extends StatelessWidget {
             backgroundColor: AppColors.primaryLight,
             child: Icon(Icons.person_outline, color: AppColors.primary),
           ),
-         const SizedBox(height: 12),
-Text(
-  AppLocalizations.of(context).guestTitle,
-  style: const TextStyle(fontSize: 17, fontWeight: FontWeight.bold),
-),
-const SizedBox(height: 6),
-Text(
-  AppLocalizations.of(context).guestMessage,
-  textAlign: TextAlign.center,
-  style: const TextStyle(color: AppColors.grey, fontSize: 13),
-),
-          
+          const SizedBox(height: 12),
+          Text(
+            AppLocalizations.of(context).guestTitle,
+            style: const TextStyle(fontSize: 17, fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            AppLocalizations.of(context).guestMessage,
+            textAlign: TextAlign.center,
+            style: const TextStyle(color: AppColors.grey, fontSize: 13),
+          ),
           const SizedBox(height: 16),
           SizedBox(
             width: double.infinity,
             height: 48,
             child: FilledButton(
               style: FilledButton.styleFrom(backgroundColor: AppColors.primary),
-onPressed: () => Navigator.pushNamed(context, AppRouter.login),
-child: Text(AppLocalizations.of(context).login),
+              onPressed: () => Navigator.pushNamed(context, AppRouter.login),
+              child: Text(AppLocalizations.of(context).login),
             ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+// اختيار وحدة المسافة: كم / ميل
+class _DistanceUnitTile extends StatelessWidget {
+  const _DistanceUnitTile();
+
+  @override
+  Widget build(BuildContext context) {
+    final units = context.watch<UnitsViewModel>();
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: AppColors.border),
+      ),
+      child: Row(
+        children: [
+          const Icon(Icons.straighten, size: 20),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(
+              context.l10n.distanceUnit,
+              style: const TextStyle(fontSize: 14),
+            ),
+          ),
+          SegmentedButton<DistanceUnit>(
+            showSelectedIcon: false,
+            style: const ButtonStyle(visualDensity: VisualDensity.compact),
+            segments: [
+              ButtonSegment(
+                value: DistanceUnit.km,
+                label: Text(context.l10n.unitKmShort),
+              ),
+              ButtonSegment(
+                value: DistanceUnit.mi,
+                label: Text(context.l10n.unitMiShort),
+              ),
+            ],
+            selected: {units.unit},
+            onSelectionChanged: (s) => units.setUnit(s.first),
           ),
         ],
       ),

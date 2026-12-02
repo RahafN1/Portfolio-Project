@@ -80,13 +80,19 @@ class _OtpScreenState extends State<OtpScreen> {
   @override
   Widget build(BuildContext context) {
     final viewModel = context.watch<AuthViewModel>();
-
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final green = isDark ? AppColors.primaryOnDark : AppColors.primary;
+    final subtle = isDark ? AppColors.textDark.withValues(alpha: 0.7) : AppColors.grey;
+    
     // شكل مربعات الأرقام
     final boxTheme = PinTheme(
       width: 52,
       height: 58,
-      textStyle: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
-      decoration: BoxDecoration(
+    textStyle: const TextStyle(
+        fontSize: 22,
+        fontWeight: FontWeight.bold,
+        color: AppColors.textLight, // المربع أبيض دائماً، فالرقم غامق دائماً
+      ),      decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: AppColors.border),
@@ -121,10 +127,10 @@ class _OtpScreenState extends State<OtpScreen> {
               Text(
                 context.l10n.authOtpTitle,
                 textAlign: TextAlign.center,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 24,
                   fontWeight: FontWeight.bold,
-                  color: AppColors.primary,
+                  color: green,
                 ),
               ),
               Text(
@@ -135,8 +141,8 @@ class _OtpScreenState extends State<OtpScreen> {
               Text(
                 viewModel.emailToVerify ?? '',
                 textAlign: TextAlign.center,
-                style: const TextStyle(fontWeight: FontWeight.bold),
-              ),
+                style: TextStyle(color: subtle),         
+                    ),
               const SizedBox(height: 24),
 
               Text(context.l10n.authOtpLabel,
@@ -184,11 +190,12 @@ class _OtpScreenState extends State<OtpScreen> {
                 onPressed: () => Navigator.pop(context),
                 child: Text(
                   context.l10n.authChangeEmail,
-                  style: const TextStyle(
-                    color: Colors.black,
-                    fontWeight: FontWeight.bold,
-                    decoration: TextDecoration.underline,
-                  ),
+                         style: TextStyle(
+                        color: AppColors.link(context),
+                        fontWeight: FontWeight.bold,
+                        decoration: TextDecoration.underline,
+                        decorationColor: AppColors.link(context),
+                      ),
                 ),
               ),
             ],

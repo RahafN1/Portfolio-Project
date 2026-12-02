@@ -24,6 +24,7 @@ class Trail(db.Model):
     end_longitude = db.Column("endLongitude", db.Numeric(9, 6))
     route_coordinates = db.Column("routeCoordinates", db.JSON)
     safety_tips = db.Column("safetyTips", db.Text)
+    terrain_type = db.Column("terrainType", db.String(100), nullable=True)
     created_at = db.Column("createdAt", db.DateTime, server_default=db.func.now())
 
     # ---------- English versions of the text fields ----------
@@ -106,6 +107,7 @@ class Trail(db.Model):
             "estimated_duration_ar": duration_ar,
             "estimated_duration_en": duration_en,
             "average_rating": average_rating,
+            "is_certified": True,
             "cover_image": images[0] if images else None,
             "start_point": self.get_location()["start_point"],
         }
@@ -135,6 +137,7 @@ class Trail(db.Model):
             "region": self._pick(region_ar, region_en, lang),
             "region_ar": region_ar,
             "region_en": region_en,
+            "terrain_type": self.terrain_type,
             "difficulty": self.difficulty,
             "distance": float(self.distance),
             "estimated_duration": self._pick(duration_ar, duration_en, lang),
@@ -147,5 +150,6 @@ class Trail(db.Model):
             "safety_tips_ar": tips_ar,
             "safety_tips_en": tips_en,
             "average_rating": self.get_average_rating(),
+            "is_certified": True,
             "created_at": self.created_at.isoformat() + "Z" if self.created_at else None,
         }

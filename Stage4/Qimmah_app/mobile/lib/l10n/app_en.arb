@@ -2,6 +2,7 @@
   "@@locale": "en",
   "appName": "Qimmah",
   "tagline": "Always at the summit",
+  "certifiedBy": "Certified by\nthe Saudi Climbing & Hiking Federation",
   "startExploring": "Start exploring",
   "haveAccount": "Already have an account?",
   "loginLink": "Log in",
@@ -432,6 +433,18 @@
     "placeholders": {
       "distance": {
         "type": "String"
+      }
+    }
+  },
+  "unitKmShort": "km",
+  "unitMiShort": "mi",
+  "distanceUnit": "Distance unit",
+  "statMilesWalked": "miles walked",
+  "mapDistanceFeet": "{feet} ft",
+  "@mapDistanceFeet": {
+    "placeholders": {
+      "feet": {
+        "type": "int"
       }
     }
   },

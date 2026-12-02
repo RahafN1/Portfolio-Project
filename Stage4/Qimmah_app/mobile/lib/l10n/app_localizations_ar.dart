@@ -15,6 +15,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get tagline => 'خلك دائماً بالقمّة';
 
   @override
+  String get certifiedBy => 'معتمد من\nالاتحاد السعودي للتسلق والهايكنج';
+
+  @override
   String get startExploring => 'ابدأ الاستكشاف';
 
   @override
@@ -833,6 +836,23 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String trailsKm(String distance) {
     return '$distance كم';
+  }
+
+  @override
+  String get unitKmShort => 'كم';
+
+  @override
+  String get unitMiShort => 'ميل';
+
+  @override
+  String get distanceUnit => 'وحدة المسافة';
+
+  @override
+  String get statMilesWalked => 'ميل مشي';
+
+  @override
+  String mapDistanceFeet(int feet) {
+    return '$feet قدم';
   }
 
   @override

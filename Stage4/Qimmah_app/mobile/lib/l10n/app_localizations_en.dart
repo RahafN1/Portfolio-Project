@@ -15,6 +15,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tagline => 'Always at the summit';
 
   @override
+  String get certifiedBy =>
+      'Certified by\nthe Saudi Climbing & Hiking Federation';
+
+  @override
   String get startExploring => 'Start exploring';
 
   @override
@@ -861,6 +865,23 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String trailsKm(String distance) {
     return '$distance km';
+  }
+
+  @override
+  String get unitKmShort => 'km';
+
+  @override
+  String get unitMiShort => 'mi';
+
+  @override
+  String get distanceUnit => 'Distance unit';
+
+  @override
+  String get statMilesWalked => 'miles walked';
+
+  @override
+  String mapDistanceFeet(int feet) {
+    return '$feet ft';
   }
 
   @override

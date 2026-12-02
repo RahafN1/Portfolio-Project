@@ -27,7 +27,18 @@ class ExploreScreen extends StatefulWidget {
 
 class _ExploreScreenState extends State<ExploreScreen> {
   final ScrollController _scrollController = ScrollController();
+  // آخر لغة شفناها: لو تغيّرت نعيد تحميل المسارات بالأسماء الجديدة
+  String? _lang;
 
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final lang = Localizations.localeOf(context).languageCode;
+    if (_lang != null && _lang != lang) {
+      context.read<ExploreViewModel>().loadTrails();
+    }
+    _lang = lang;
+  }
   @override
   void initState() {
     super.initState();

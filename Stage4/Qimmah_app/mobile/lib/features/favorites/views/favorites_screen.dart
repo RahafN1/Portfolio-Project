@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-
+import 'package:mobile/core/units/units_viewmodel.dart';
 import '../../../core/routing/app_router.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../l10n/l10n.dart';
@@ -70,10 +70,10 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
     final vm = context.watch<FavoritesViewModel>();
 
     return RefreshIndicator(
-     onRefresh: () {
-  context.read<TrailsRepository>().api.clearCache();
-  return vm.load();
-},
+      onRefresh: () {
+        context.read<TrailsRepository>().api.clearCache();
+        return vm.load();
+      },
       child: ListView(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
         // يخلي السحب للتحديث يشتغل حتى لو القائمة قصيرة
@@ -108,9 +108,9 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
           text: vm.errorMessage!,
           actionLabel: context.l10n.favoritesRetry,
           onAction: () {
-  context.read<TrailsRepository>().api.clearCache();
-  vm.load();
-},
+            context.read<TrailsRepository>().api.clearCache();
+            vm.load();
+          },
         ),
       ];
     }
@@ -161,7 +161,8 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
 
   // "8 كم · 3–4 ساعات"
   String _meta(Trail trail) {
-    final km = context.l10n.favoritesDistanceKm(trail.distanceText);
+    final km =
+        context.watch<UnitsViewModel>().format(context.l10n, trail.distance);
     if (trail.estimatedDuration.isEmpty) return km;
     return '$km · ${trail.estimatedDuration}';
   }
@@ -216,7 +217,8 @@ class _GuestState extends StatelessWidget {
           child: Text(
             context.l10n.favoritesGuestMessage,
             textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 14, color: AppColors.grey, height: 1.6),
+            style: const TextStyle(
+                fontSize: 14, color: AppColors.grey, height: 1.6),
           ),
         ),
         const SizedBox(height: 24),

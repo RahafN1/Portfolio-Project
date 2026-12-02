@@ -2,6 +2,7 @@
   "@@locale": "ar",
   "appName": "قمّة",
   "tagline": "خلك دائماً بالقمّة",
+  "certifiedBy": "معتمد من\nالاتحاد السعودي للتسلق والهايكنج",
   "startExploring": "ابدأ الاستكشاف",
   "haveAccount": "عندك حساب؟",
   "loginLink": "سجّل دخولك",
@@ -449,6 +450,18 @@
       }
     }
   },
+  "unitKmShort": "كم",
+  "unitMiShort": "ميل",
+  "distanceUnit": "وحدة المسافة",
+  "statMilesWalked": "ميل مشي",
+  "mapDistanceFeet": "{feet} قدم",
+  "@mapDistanceFeet": {
+    "placeholders": {
+      "feet": {
+        "type": "int"
+      }
+    }
+  },
   "trailsAboutTitle": "نبذة عن المسار",
   "trailsStartPointTitle": "نقطة البداية",
   "trailsSafetyTipsTitle": "نصائح السلامة",
@@ -490,6 +503,6 @@
   "reportAlready": "سبق وبلّغت عن هذا التقييم",
   "reportFailed": "ما قدرنا نرسل البلاغ، حاول مرة ثانية",
   "reportGuestLogin": "سجّل دخولك عشان تبلّغ عن تقييم",
-    "privacyPolicy": "سياسة الخصوصية",
+  "privacyPolicy": "سياسة الخصوصية",
   "contactUs": "تواصل معنا"
 }

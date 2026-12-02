@@ -1,4 +1,7 @@
+import 'package:flutter/foundation.dart';
 import 'package:geolocator/geolocator.dart';
+
+import '../../l10n/l10n.dart';
 
 // كل شي يخص موقع المستخدم
 // الموقع يبقى على الجهاز، وما نرسله لأي سيرفر
@@ -21,21 +24,60 @@ class LocationService {
       return null;
     }
 
-    // 4) نجيب الموقع، ولو صار أي خطأ نرجّع null بدل ما يطيح التطبيق
+    // 4) نجيب الموقع بأعلى دقة، ومعه مهلة عشان ما يعلّق للأبد
     try {
-      return await Geolocator.getCurrentPosition();
+      return await Geolocator.getCurrentPosition(
+        locationSettings: const LocationSettings(
+          accuracy: LocationAccuracy.best,
+          timeLimit: Duration(seconds: 15),
+        ),
+      );
     } catch (e) {
-      return null;
+      // انتهت المهلة أو صار خطأ: نجرّب آخر موقع معروف بدل ما نوقف
+      try {
+        return await Geolocator.getLastKnownPosition();
+      } catch (e) {
+        return null;
+      }
     }
   }
 
-  // موقع مستمر: يرسل موقع جديد كل ما تحرّك المستخدم 5 أمتار
+  // موقع مستمر أثناء المسار: تحديث كل ما تحرّك المستخدم مترين
   Stream<Position> positionStream() {
-    return Geolocator.getPositionStream(
-      locationSettings: const LocationSettings(
-        accuracy: LocationAccuracy.high,
-        distanceFilter: 5, // أقل مسافة حركة قبل ما يجي تحديث
-      ),
-    );
+    return Geolocator.getPositionStream(locationSettings: _trackingSettings());
+  }
+
+  // إعدادات التتبّع حسب الجهاز
+  LocationSettings _trackingSettings() {
+    switch (defaultTargetPlatform) {
+      case TargetPlatform.android:
+        return AndroidSettings(
+          accuracy: LocationAccuracy.best,
+          distanceFilter: 2,
+          intervalDuration: const Duration(seconds: 1),
+          // إشعار دائم يخلّي أندرويد ما يوقف الموقع لما تنطفي الشاشة
+          // أو يروح التطبيق للخلفية (وهذا أكثر سبب لتعليق التتبّع)
+          foregroundNotificationConfig: ForegroundNotificationConfig(
+            notificationTitle: L10n.isEnglish ? 'Qimmah' : 'قمة',
+            notificationText:
+                L10n.isEnglish ? 'Tracking your hike' : 'جارٍ تتبّع مسارك',
+            enableWakeLock: true,
+          ),
+        );
+      case TargetPlatform.iOS:
+      case TargetPlatform.macOS:
+        return AppleSettings(
+          accuracy: LocationAccuracy.best,
+          activityType: ActivityType.fitness, // مشي: نظام iOS يتعامل معه صح
+          distanceFilter: 2,
+          pauseLocationUpdatesAutomatically: false, // لا توقف التحديث لحالها
+          allowBackgroundLocationUpdates: false,
+        );
+      default:
+        return const LocationSettings(
+          accuracy: LocationAccuracy.best,
+          distanceFilter: 2,
+        );
+    }
   }
 }

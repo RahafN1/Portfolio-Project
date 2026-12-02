@@ -7,6 +7,9 @@ class AppColors {
   static const Color primary = Color(0xFF1F5233);
   static const Color primaryOnDark =
       Color(0xFF8CC3A0); // أخضر فاتح للوضع الداكن
+  // لون الروابط: أخضر غامق في الفاتح، وأخضر فاتح واضح في الداكن
+  static Color link(BuildContext context) =>
+      Theme.of(context).brightness == Brightness.dark ? primaryOnDark : primary;
   static const Color accent = Color(0xFFC97B47); // البرتقالي
 
   static const Color backgroundLight = Color(0xFFF6F5F1);
@@ -22,7 +25,11 @@ class AppColors {
   static const Color background = Color(0xFFF6F6F3);
   static const Color border = Color(0xFFDDDDDA);
   static const Color grey = Color(0xFF555555);
+  static const Color greyOnDark = Color(0xFFA9B5AE); // رمادي فاتح للدارك مود
 
+// رمادي ثانوي: غامق في الفاتح، فاتح وواضح في الداكن
+  static Color muted(BuildContext context) =>
+      Theme.of(context).brightness == Brightness.dark ? greyOnDark : grey;
   // ألوان مستويات الصعوبة (خلفية فاتحة + لون النص والنقطة)
   static const Color easyBg = primaryLight;
   static const Color easyFg = primary;

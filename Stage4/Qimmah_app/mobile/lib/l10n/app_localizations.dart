@@ -110,6 +110,12 @@ abstract class AppLocalizations {
   /// **'خلك دائماً بالقمّة'**
   String get tagline;
 
+  /// No description provided for @certifiedBy.
+  ///
+  /// In ar, this message translates to:
+  /// **'معتمد من\nالاتحاد السعودي للتسلق والهايكنج'**
+  String get certifiedBy;
+
   /// No description provided for @startExploring.
   ///
   /// In ar, this message translates to:
@@ -1585,6 +1591,36 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'{distance} كم'**
   String trailsKm(String distance);
+
+  /// No description provided for @unitKmShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'كم'**
+  String get unitKmShort;
+
+  /// No description provided for @unitMiShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'ميل'**
+  String get unitMiShort;
+
+  /// No description provided for @distanceUnit.
+  ///
+  /// In ar, this message translates to:
+  /// **'وحدة المسافة'**
+  String get distanceUnit;
+
+  /// No description provided for @statMilesWalked.
+  ///
+  /// In ar, this message translates to:
+  /// **'ميل مشي'**
+  String get statMilesWalked;
+
+  /// No description provided for @mapDistanceFeet.
+  ///
+  /// In ar, this message translates to:
+  /// **'{feet} قدم'**
+  String mapDistanceFeet(int feet);
 
   /// No description provided for @trailsAboutTitle.
   ///
