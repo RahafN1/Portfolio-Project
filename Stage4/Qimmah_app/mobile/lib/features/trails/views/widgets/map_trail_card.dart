@@ -46,7 +46,8 @@ class MapTrailCard extends StatelessWidget {
   static double heightOf(BuildContext context) {
     final scaler = MediaQuery.textScalerOf(context);
 
-    final title = scaler.scale(_titleFontSize) * _lineHeight * 2; // سطرين دايماً
+    final title =
+        scaler.scale(_titleFontSize) * _lineHeight * 2; // سطرين دايماً
     final region = scaler.scale(_smallFontSize) * _lineHeight;
     final chip = math.max(
       scaler.scale(_chipFontSize) * _lineHeight + 6, // +6 = padding الشارة
@@ -79,10 +80,11 @@ class MapTrailCard extends StatelessWidget {
       ),
       padding: const EdgeInsets.all(_cardPadding), // مسافة داخل الكرت
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: Theme.of(context).colorScheme.surface,
         borderRadius: BorderRadius.circular(20),
         boxShadow: const [
-          BoxShadow(color: Colors.black12, blurRadius: 12, offset: Offset(0, 4)),
+          BoxShadow(
+              color: Colors.black12, blurRadius: 12, offset: Offset(0, 4)),
         ],
       ),
       child: Column(
@@ -129,10 +131,10 @@ class MapTrailCard extends StatelessWidget {
                       trail.region,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: _smallFontSize,
                         height: _lineHeight,
-                        color: AppColors.grey,
+                        color: AppColors.muted(context),
                       ),
                     ),
                     const SizedBox(height: 8),
@@ -156,10 +158,10 @@ class MapTrailCard extends StatelessWidget {
                               ),
                               maxLines: 1,
                               softWrap: false,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: _smallFontSize,
                                 height: _lineHeight,
-                                color: AppColors.grey,
+                                color: AppColors.muted(context),
                               ),
                             ),
                           ),
@@ -248,16 +250,16 @@ class MapTrailCard extends StatelessWidget {
 
     if (trail.coverImage == null) return placeholder;
 
-return CachedNetworkImage(
-  imageUrl: trail.coverImage!,
-  width: _coverSize,
-  height: _coverSize,
-  fit: BoxFit.cover,
-  memCacheWidth: 300,
-  cacheManager: AppImageCache.instance,
-  placeholder: (_, __) => placeholder,
-  errorWidget: (_, __, ___) => placeholder,
-);
+    return CachedNetworkImage(
+      imageUrl: trail.coverImage!,
+      width: _coverSize,
+      height: _coverSize,
+      fit: BoxFit.cover,
+      memCacheWidth: 300,
+      cacheManager: AppImageCache.instance,
+      placeholder: (_, __) => placeholder,
+      errorWidget: (_, __, ___) => placeholder,
+    );
   }
 }
 
@@ -288,20 +290,24 @@ class _DifficultyChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // نختار اللون حسب الصعوبة
+    // نختار اللون حسب الصعوبة (ألوان أفتح في الدارك مود عشان تبان)
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     Color color;
     if (difficulty == 'easy') {
-      color = AppColors.primary; // أخضر
+      color = isDark ? AppColors.primaryOnDark : AppColors.primary; // أخضر
     } else if (difficulty == 'hard') {
-      color = AppColors.orange; // برتقالي
+      color = isDark ? const Color(0xFFE8956A) : AppColors.orange; // برتقالي
     } else {
-      color = const Color(0xFF3B6BB5); // أزرق للمتوسط
+      color = isDark
+          ? const Color(0xFF7FA6DE) // أزرق فاتح
+          : const Color(0xFF3B6BB5); // أزرق للمتوسط
     }
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.12), // نفس اللون بس فاتح
+        color:
+            color.withValues(alpha: isDark ? 0.2 : 0.12), // نفس اللون بس فاتح
         borderRadius: BorderRadius.circular(20),
       ),
       child: Row(
