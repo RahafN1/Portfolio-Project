@@ -1,1 +1,2941 @@
-{"type":"FeatureCollection","features":[{"type":"Feature","properties":{"name":"route"},"geometry":{"type":"LineString","coordinates":[[37.662306,28.450083],[37.662492,28.450113],[37.663067,28.450555],[37.664695,28.4524],[37.665519,28.4532],[37.665892,28.453713],[37.666112,28.454225],[37.666957,28.455717],[37.667413,28.456396],[37.668543,28.45767],[37.669255,28.458062],[37.669551,28.458388],[37.669683,28.458636],[37.669776,28.459126],[37.670009,28.459606],[37.669621,28.460408],[37.669626,28.460568],[37.669745,28.460648],[37.670273,28.460755],[37.670584,28.460951],[37.670924,28.461238],[37.670981,28.461475],[37.670908,28.461946],[37.67046,28.462582],[37.670387,28.462862],[37.669815,28.462974],[37.669209,28.463621],[37.668431,28.463851],[37.668213,28.464083],[37.667123,28.464281],[37.666519,28.464603],[37.665959,28.464687],[37.665511,28.465065],[37.665345,28.465038],[37.665158,28.464771],[37.66498,28.46478],[37.664684,28.465093],[37.664324,28.465933],[37.663785,28.466448],[37.663114,28.466562],[37.66151,28.466608],[37.661199,28.466405],[37.660398,28.465437],[37.660098,28.464664],[37.6598,28.462696],[37.65908,28.461853],[37.658266,28.460538],[37.658035,28.459875],[37.657369,28.45906],[37.657038,28.457932],[37.657188,28.457485],[37.658305,28.455358],[37.659424,28.45364],[37.661629,28.451027],[37.662021,28.450261],[37.662306,28.450083]]}},{"type":"Feature","properties":{"name":"start"},"geometry":{"type":"Point","coordinates":[37.662306,28.450083]}},{"type":"Feature","properties":{"name":"end"},"geometry":{"type":"Point","coordinates":[37.662306,28.450083]}}]}
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.668584,
+          28.464312,
+          936
+        ]
+      },
+      "properties": {
+        "name": "2-G",
+        "description": "حاوية نفايات ٢",
+        "styleUrl": "#5",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "4"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.665849,
+          28.465343,
+          0
+        ]
+      },
+      "properties": {
+        "name": "F-1",
+        "description": "منحدر جبلي نزول خطر -",
+        "styleUrl": "#10",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "9"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.663366,
+          28.450979,
+          886
+        ]
+      },
+      "properties": {
+        "name": "1-O",
+        "description": "قص حشاش",
+        "styleUrl": "#15",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "14"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.669684,
+          28.461021,
+          0
+        ]
+      },
+      "properties": {
+        "name": "6-D",
+        "description": "اتجاه ٦ انعطف للجبل صعود",
+        "styleUrl": "#20",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "19"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.6671,
+          28.464869,
+          0
+        ]
+      },
+      "properties": {
+        "name": "B-7",
+        "description": "وضع سلم للنزول",
+        "styleUrl": "#25",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "24"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.665051,
+          28.46534,
+          0
+        ]
+      },
+      "properties": {
+        "name": "2-F",
+        "description": "منزلق على طرف الجبل نزول وفيه رمال",
+        "styleUrl": "#30",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "29"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.658302,
+          28.460618,
+          0
+        ]
+      },
+      "properties": {
+        "name": "B-8",
+        "description": "قطع أودية",
+        "styleUrl": "#35",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "34"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.66238177039537,
+          28.450218459959046,
+          882
+        ]
+      },
+      "properties": {
+        "name": "P",
+        "description": "مواقف سيارات",
+        "styleUrl": "#40",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "parking-24"
+      },
+      "id": "39"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.664583,
+          28.452479,
+          0
+        ]
+      },
+      "properties": {
+        "name": "1-T",
+        "description": "تنظيف و ترتيب + نفايات",
+        "styleUrl": "#45",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "44"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.67114987601578,
+          28.4617395970624,
+          0
+        ]
+      },
+      "properties": {
+        "name": "8-D",
+        "description": "اتجاه ٨ انعطف يسار",
+        "styleUrl": "#50",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "49"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.668615,
+          28.464336,
+          0
+        ]
+      },
+      "properties": {
+        "name": "R-1",
+        "description": "استراحة المسار رقم ٢",
+        "styleUrl": "#55",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "54"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.6659,
+          28.453769,
+          885
+        ]
+      },
+      "properties": {
+        "name": "3-O",
+        "description": "قص حشاش",
+        "styleUrl": "#60",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "59"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.6642556043,
+          28.4520259996,
+          887
+        ]
+      },
+      "properties": {
+        "name": "2-O",
+        "description": "قص حشاش",
+        "styleUrl": "#65",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "64"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.670534,
+          28.461239,
+          0
+        ]
+      },
+      "properties": {
+        "name": "1-V",
+        "description": "إطلالة ١",
+        "styleUrl": "#70",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "69"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.663965,
+          28.467011,
+          0
+        ]
+      },
+      "properties": {
+        "name": "16-D",
+        "description": "اتجاه للمسار دوان للجبال",
+        "styleUrl": "#75",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "74"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.659352,
+          28.454271,
+          883
+        ]
+      },
+      "properties": {
+        "name": "22-D",
+        "description": "اتجاه للوصول",
+        "styleUrl": "#80",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "79"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.6705980529,
+          28.4632067174,
+          928
+        ]
+      },
+      "properties": {
+        "name": "B-6",
+        "description": "عمل جسر للصعود إلى اعلى الجبل ١",
+        "styleUrl": "#85",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "84"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.666408,
+          28.45475,
+          883
+        ]
+      },
+      "properties": {
+        "name": "5-O",
+        "description": "قص",
+        "styleUrl": "#90",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "89"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.6581271658,
+          28.4602257845,
+          888
+        ]
+      },
+      "properties": {
+        "name": "2-T",
+        "description": "شجرة - و تنظيف - استراحة",
+        "styleUrl": "#95",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "94"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.6679119736869,
+          28.457116626750608,
+          0
+        ]
+      },
+      "properties": {
+        "name": "3-D",
+        "description": "اتجاه ٣",
+        "styleUrl": "#100",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "99"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.667158,
+          28.464813,
+          0
+        ]
+      },
+      "properties": {
+        "name": "12-D",
+        "description": "اتجاه نزول رقم ١٢",
+        "styleUrl": "#105",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "104"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.666303,
+          28.454607,
+          0
+        ]
+      },
+      "properties": {
+        "name": "B-4",
+        "description": "وادي",
+        "styleUrl": "#110",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "109"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.670618,
+          28.463394,
+          0
+        ]
+      },
+      "properties": {
+        "name": "10-D",
+        "description": "١٠ اتجاه يسار إلى القمة",
+        "styleUrl": "#115",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "114"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.657986,
+          28.46011,
+          889
+        ]
+      },
+      "properties": {
+        "name": "9-O",
+        "description": "قص حشاش",
+        "styleUrl": "#120",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "119"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.657476,
+          28.459947,
+          877
+        ]
+      },
+      "properties": {
+        "name": "B-9",
+        "description": "قطع وادي",
+        "styleUrl": "#125",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "124"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.660308,
+          28.451778,
+          883
+        ]
+      },
+      "properties": {
+        "name": "23-D",
+        "description": "اتجاه للوصول",
+        "styleUrl": "#130",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "129"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.667613,
+          28.464741,
+          0
+        ]
+      },
+      "properties": {
+        "name": "1-L",
+        "description": "رجم حجري قديم ( اثار ) ١",
+        "styleUrl": "#135",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "134"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.665292,
+          28.453142,
+          886
+        ]
+      },
+      "properties": {
+        "name": "3-O",
+        "description": "تقليم حشاش",
+        "styleUrl": "#140",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "139"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.657131,
+          28.458395,
+          0
+        ]
+      },
+      "properties": {
+        "name": "21-D",
+        "description": "إتجاه مسار للعطف لنقطة النهاية",
+        "styleUrl": "#145",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "144"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.665501,
+          28.453332,
+          0
+        ]
+      },
+      "properties": {
+        "name": "B-2",
+        "description": "قطع وادي",
+        "styleUrl": "#150",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "149"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.666553,
+          28.454999,
+          0
+        ]
+      },
+      "properties": {
+        "name": "2-D",
+        "description": "علامة إتجاه",
+        "styleUrl": "#155",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "154"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.666136,
+          28.454299,
+          884
+        ]
+      },
+      "properties": {
+        "name": "4-O",
+        "description": "قص حشاش",
+        "styleUrl": "#160",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "159"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.658542,
+          28.461026,
+          875
+        ]
+      },
+      "properties": {
+        "name": "B-7",
+        "styleUrl": "#165",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "164"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.669421,
+          28.458453,
+          0
+        ]
+      },
+      "properties": {
+        "name": "4-D",
+        "description": "اتجاه",
+        "styleUrl": "#170",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "169"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.664793,
+          28.452666,
+          0
+        ]
+      },
+      "properties": {
+        "name": "B-1",
+        "description": "شعيب وادي ظروري ترتيبة",
+        "styleUrl": "#175",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "174"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.670571,
+          28.463081,
+          0
+        ]
+      },
+      "properties": {
+        "name": "9-D",
+        "description": "اتجاه ٩ صعود للجبل",
+        "styleUrl": "#180",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "179"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.6686544919,
+          28.4643417836,
+          936
+        ]
+      },
+      "properties": {
+        "name": "3-V",
+        "description": "إطلالة ٣ ٣٦٠ درجة وتعتبر بالورامية بالمسار على ارتفاع ٩٣٠",
+        "styleUrl": "#185",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "184"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.6621723993,
+          28.4501485515,
+          885
+        ]
+      },
+      "properties": {
+        "name": "E",
+        "description": "نهاية",
+        "styleUrl": "#190",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "known-route"
+      },
+      "id": "189"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.666565,
+          28.465163,
+          0
+        ]
+      },
+      "properties": {
+        "name": "2-L",
+        "description": "رجم صخري بطرف الجبل (اثار )",
+        "styleUrl": "#195",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "194"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.66586080529233,
+          28.465252788517656,
+          0
+        ]
+      },
+      "properties": {
+        "name": "13-D",
+        "description": "اتجاه نزول من الجبل",
+        "styleUrl": "#200",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "199"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.6604738449,
+          28.4659169576,
+          889
+        ]
+      },
+      "properties": {
+        "name": "X-1",
+        "styleUrl": "#205",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "204"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.670704,
+          28.462999,
+          0
+        ]
+      },
+      "properties": {
+        "name": "B-5",
+        "description": "رصف حجر جانب الجبل",
+        "styleUrl": "#210",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "209"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.6703204464,
+          28.4611670505,
+          915
+        ]
+      },
+      "properties": {
+        "name": "7-D",
+        "description": "اتجاه ٧",
+        "styleUrl": "#215",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "214"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.661684,
+          28.467269,
+          0
+        ]
+      },
+      "properties": {
+        "name": "17-D",
+        "description": "اتجاه مسار على الجبل",
+        "styleUrl": "#220",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "219"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.660207,
+          28.46497,
+          0
+        ]
+      },
+      "properties": {
+        "name": "19-D",
+        "description": "اتجاه رجوع",
+        "styleUrl": "#225",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "224"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.658324,
+          28.460791,
+          881
+        ]
+      },
+      "properties": {
+        "name": "7-O",
+        "description": "قص حشاش",
+        "styleUrl": "#230",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "229"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.658177,
+          28.4604,
+          886
+        ]
+      },
+      "properties": {
+        "name": "8-O",
+        "description": "قص حشاش",
+        "styleUrl": "#235",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "234"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.65862,
+          28.461365,
+          883
+        ]
+      },
+      "properties": {
+        "name": "6-O",
+        "description": "بداية قص حشاش",
+        "styleUrl": "#240",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "239"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.670535586752564,
+          28.46342091955825,
+          0
+        ]
+      },
+      "properties": {
+        "name": "2-V",
+        "description": "اطلالة رقم ٢",
+        "styleUrl": "#245",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "244"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.665360546,
+          28.4652223571,
+          919
+        ]
+      },
+      "properties": {
+        "name": "15-D",
+        "description": "اتجاه النزول",
+        "styleUrl": "#250",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "249"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.670207,
+          28.459952,
+          0
+        ]
+      },
+      "properties": {
+        "name": "5-D",
+        "description": "اتجاه ٥",
+        "styleUrl": "#255",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "254"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.658182,
+          28.460279,
+          888
+        ]
+      },
+      "properties": {
+        "name": "3-G",
+        "description": "نفايات بجانب الشجرة",
+        "styleUrl": "#260",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "259"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.669409,
+          28.464113,
+          0
+        ]
+      },
+      "properties": {
+        "name": "11-D",
+        "description": "اتجاه للقمة ١١",
+        "styleUrl": "#265",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "264"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.665589,
+          28.465725,
+          0
+        ]
+      },
+      "properties": {
+        "name": "14-D",
+        "description": "اتجاه غرب تحت",
+        "styleUrl": "#270",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "269"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.6622894256,
+          28.449958942,
+          886
+        ]
+      },
+      "properties": {
+        "name": "i-1",
+        "styleUrl": "#275",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "trailhead"
+      },
+      "id": "274"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.6644483031,
+          28.4523029274,
+          0
+        ]
+      },
+      "properties": {
+        "name": "D-1",
+        "styleUrl": "#280",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "279"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.66603,
+          28.454026,
+          0
+        ]
+      },
+      "properties": {
+        "name": "B-3",
+        "description": "وادي",
+        "styleUrl": "#285",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "284"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.661222,
+          28.466866,
+          891
+        ]
+      },
+      "properties": {
+        "name": "18-D",
+        "description": "اتجاه استمرار مسار",
+        "styleUrl": "#290",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "289"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.660106,
+          28.464585,
+          892
+        ]
+      },
+      "properties": {
+        "name": "20-D",
+        "description": "اتجاه للاستمرار",
+        "styleUrl": "#295",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "red-pin-down.png"
+      },
+      "id": "294"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.66265993875365,
+          28.45037032178888,
+          885
+        ]
+      },
+      "properties": {
+        "name": "S ",
+        "description": "انطلاق المسار",
+        "styleUrl": "#300",
+        "icon-scale": 1,
+        "icon-heading": 0,
+        "icon": "known-route"
+      },
+      "id": "299"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            37.662668,
+            28.450396,
+            0
+          ],
+          [
+            37.663138,
+            28.450747,
+            0
+          ],
+          [
+            37.663315,
+            28.450916,
+            0
+          ],
+          [
+            37.663443,
+            28.451058,
+            0
+          ],
+          [
+            37.663549,
+            28.451197,
+            0
+          ],
+          [
+            37.6638,
+            28.451419,
+            0
+          ],
+          [
+            37.663882,
+            28.451522,
+            0
+          ],
+          [
+            37.663974,
+            28.451696,
+            0
+          ],
+          [
+            37.664211,
+            28.451996,
+            0
+          ],
+          [
+            37.664293,
+            28.452071,
+            0
+          ],
+          [
+            37.664377,
+            28.452206,
+            0
+          ],
+          [
+            37.664546,
+            28.452427,
+            0
+          ],
+          [
+            37.664724,
+            28.452613,
+            0
+          ],
+          [
+            37.664924,
+            28.452761,
+            0
+          ],
+          [
+            37.664999,
+            28.452852,
+            0
+          ],
+          [
+            37.665214,
+            28.453041,
+            0
+          ],
+          [
+            37.665307,
+            28.453153,
+            0
+          ],
+          [
+            37.665428,
+            28.453249,
+            0
+          ],
+          [
+            37.665631,
+            28.453473,
+            0
+          ],
+          [
+            37.665713,
+            28.45354,
+            0
+          ],
+          [
+            37.665731,
+            28.453573,
+            0
+          ],
+          [
+            37.665739,
+            28.453618,
+            0
+          ],
+          [
+            37.665784,
+            28.453668,
+            0
+          ],
+          [
+            37.665869,
+            28.453731,
+            0
+          ],
+          [
+            37.6659,
+            28.45377,
+            0
+          ],
+          [
+            37.665916,
+            28.453831,
+            0
+          ],
+          [
+            37.666041,
+            28.454054,
+            0
+          ],
+          [
+            37.666068,
+            28.454075,
+            0
+          ],
+          [
+            37.666097,
+            28.454136,
+            0
+          ],
+          [
+            37.666107,
+            28.454216,
+            0
+          ],
+          [
+            37.666127,
+            28.454247,
+            0
+          ],
+          [
+            37.666141,
+            28.454306,
+            0
+          ],
+          [
+            37.666224,
+            28.454468,
+            0
+          ],
+          [
+            37.666244,
+            28.45453,
+            0
+          ],
+          [
+            37.66642,
+            28.454775,
+            0
+          ],
+          [
+            37.66642,
+            28.454807,
+            0
+          ],
+          [
+            37.666555,
+            28.455,
+            0
+          ],
+          [
+            37.666745,
+            28.455371,
+            0
+          ],
+          [
+            37.667015,
+            28.455818,
+            0
+          ],
+          [
+            37.667081,
+            28.456041,
+            0
+          ],
+          [
+            37.667112,
+            28.456095,
+            0
+          ],
+          [
+            37.667326,
+            28.456376,
+            0
+          ],
+          [
+            37.667573,
+            28.456787,
+            0
+          ],
+          [
+            37.667601,
+            28.456815,
+            0
+          ],
+          [
+            37.66773,
+            28.456879,
+            0
+          ],
+          [
+            37.667789,
+            28.456923,
+            0
+          ],
+          [
+            37.667913,
+            28.45711,
+            0
+          ],
+          [
+            37.667972,
+            28.457228,
+            0
+          ],
+          [
+            37.668077,
+            28.457383,
+            0
+          ],
+          [
+            37.668304,
+            28.457565,
+            0
+          ],
+          [
+            37.668357,
+            28.457619,
+            0
+          ],
+          [
+            37.668459,
+            28.457781,
+            0
+          ],
+          [
+            37.668606,
+            28.457934,
+            0
+          ],
+          [
+            37.668748,
+            28.458104,
+            0
+          ],
+          [
+            37.668846,
+            28.458169,
+            0
+          ],
+          [
+            37.669252,
+            28.458349,
+            0
+          ],
+          [
+            37.66954,
+            28.458536,
+            0
+          ],
+          [
+            37.6698,
+            28.458908,
+            0
+          ],
+          [
+            37.669832,
+            28.458969,
+            0
+          ],
+          [
+            37.669905,
+            28.459275,
+            0
+          ],
+          [
+            37.669895,
+            28.459419,
+            0
+          ],
+          [
+            37.669901,
+            28.459489,
+            0
+          ],
+          [
+            37.669944,
+            28.459586,
+            0
+          ],
+          [
+            37.670013,
+            28.459707,
+            0
+          ],
+          [
+            37.670138,
+            28.459853,
+            0
+          ],
+          [
+            37.670197,
+            28.459948,
+            0
+          ],
+          [
+            37.670189,
+            28.460071,
+            0
+          ],
+          [
+            37.670178,
+            28.460108,
+            0
+          ],
+          [
+            37.670091,
+            28.460298,
+            0
+          ],
+          [
+            37.670003,
+            28.46048,
+            0
+          ],
+          [
+            37.669792,
+            28.460802,
+            0
+          ],
+          [
+            37.6697,
+            28.460974,
+            0
+          ],
+          [
+            37.669689,
+            28.461021,
+            0
+          ],
+          [
+            37.669843,
+            28.461082,
+            0
+          ],
+          [
+            37.669982,
+            28.461124,
+            0
+          ],
+          [
+            37.6701,
+            28.461124,
+            0
+          ],
+          [
+            37.670165,
+            28.461144,
+            0
+          ],
+          [
+            37.67043,
+            28.461182,
+            0
+          ],
+          [
+            37.670535,
+            28.461238,
+            0
+          ],
+          [
+            37.670597,
+            28.461313,
+            0
+          ],
+          [
+            37.670778,
+            28.461411,
+            0
+          ],
+          [
+            37.670835,
+            28.461481,
+            0
+          ],
+          [
+            37.670864,
+            28.461493,
+            0
+          ],
+          [
+            37.67093,
+            28.461563,
+            0
+          ],
+          [
+            37.671146,
+            28.461741,
+            0
+          ],
+          [
+            37.671167,
+            28.461836,
+            0
+          ],
+          [
+            37.671161,
+            28.461947,
+            0
+          ],
+          [
+            37.671132,
+            28.462082,
+            0
+          ],
+          [
+            37.671138,
+            28.46215,
+            0
+          ],
+          [
+            37.6711,
+            28.46236,
+            0
+          ],
+          [
+            37.671102,
+            28.462442,
+            0
+          ],
+          [
+            37.670994,
+            28.462658,
+            0
+          ],
+          [
+            37.670829,
+            28.462824,
+            0
+          ],
+          [
+            37.670755,
+            28.46295,
+            0
+          ],
+          [
+            37.670728,
+            28.462967,
+            0
+          ],
+          [
+            37.670703,
+            28.462999,
+            0
+          ],
+          [
+            37.670673,
+            28.463008,
+            0
+          ],
+          [
+            37.670567,
+            28.463078,
+            0
+          ],
+          [
+            37.670601,
+            28.463208,
+            0
+          ],
+          [
+            37.670594,
+            28.463321,
+            0
+          ],
+          [
+            37.670616,
+            28.463394,
+            0
+          ],
+          [
+            37.670536,
+            28.463414,
+            0
+          ],
+          [
+            37.670501,
+            28.463392,
+            0
+          ],
+          [
+            37.670346,
+            28.463405,
+            0
+          ],
+          [
+            37.67029,
+            28.463395,
+            0
+          ],
+          [
+            37.670052,
+            28.463408,
+            0
+          ],
+          [
+            37.669925,
+            28.463484,
+            0
+          ],
+          [
+            37.669882,
+            28.463535,
+            0
+          ],
+          [
+            37.669793,
+            28.463599,
+            0
+          ],
+          [
+            37.669726,
+            28.463714,
+            0
+          ],
+          [
+            37.669528,
+            28.463981,
+            0
+          ],
+          [
+            37.669481,
+            28.464029,
+            0
+          ],
+          [
+            37.669467,
+            28.464061,
+            0
+          ],
+          [
+            37.669403,
+            28.464116,
+            0
+          ],
+          [
+            37.669295,
+            28.464175,
+            0
+          ],
+          [
+            37.669082,
+            28.464251,
+            0
+          ],
+          [
+            37.668906,
+            28.464297,
+            0
+          ],
+          [
+            37.668878,
+            28.464312,
+            0
+          ],
+          [
+            37.668846,
+            28.464309,
+            0
+          ],
+          [
+            37.668812,
+            28.464341,
+            0
+          ],
+          [
+            37.668735,
+            28.464356,
+            0
+          ],
+          [
+            37.668689,
+            28.464339,
+            0
+          ],
+          [
+            37.66862,
+            28.464341,
+            0
+          ],
+          [
+            37.668627,
+            28.464312,
+            0
+          ],
+          [
+            37.668589,
+            28.464314,
+            0
+          ],
+          [
+            37.668564,
+            28.464431,
+            0
+          ],
+          [
+            37.668482,
+            28.464541,
+            0
+          ],
+          [
+            37.668403,
+            28.464607,
+            0
+          ],
+          [
+            37.66828,
+            28.464626,
+            0
+          ],
+          [
+            37.668046,
+            28.464639,
+            0
+          ],
+          [
+            37.667974,
+            28.46467,
+            0
+          ],
+          [
+            37.667902,
+            28.464669,
+            0
+          ],
+          [
+            37.667789,
+            28.464706,
+            0
+          ],
+          [
+            37.667734,
+            28.464701,
+            0
+          ],
+          [
+            37.667621,
+            28.464731,
+            0
+          ],
+          [
+            37.667528,
+            28.46473,
+            0
+          ],
+          [
+            37.667503,
+            28.464754,
+            0
+          ],
+          [
+            37.667146,
+            28.464807,
+            0
+          ],
+          [
+            37.667107,
+            28.464839,
+            0
+          ],
+          [
+            37.667103,
+            28.464871,
+            0
+          ],
+          [
+            37.667055,
+            28.464869,
+            0
+          ],
+          [
+            37.666946,
+            28.464958,
+            0
+          ],
+          [
+            37.66685,
+            28.465011,
+            0
+          ],
+          [
+            37.666711,
+            28.465111,
+            0
+          ],
+          [
+            37.666563,
+            28.46516,
+            0
+          ],
+          [
+            37.666086,
+            28.465192,
+            0
+          ],
+          [
+            37.665983,
+            28.465237,
+            0
+          ],
+          [
+            37.665909,
+            28.465232,
+            0
+          ],
+          [
+            37.665863,
+            28.465246,
+            0
+          ],
+          [
+            37.665851,
+            28.465306,
+            0
+          ],
+          [
+            37.665856,
+            28.465362,
+            0
+          ],
+          [
+            37.665783,
+            28.465517,
+            0
+          ],
+          [
+            37.665591,
+            28.465726,
+            0
+          ],
+          [
+            37.665514,
+            28.465665,
+            0
+          ],
+          [
+            37.665458,
+            28.465587,
+            0
+          ],
+          [
+            37.665369,
+            28.465359,
+            0
+          ],
+          [
+            37.665359,
+            28.465223,
+            0
+          ],
+          [
+            37.665301,
+            28.465203,
+            0
+          ],
+          [
+            37.665224,
+            28.465193,
+            0
+          ],
+          [
+            37.665151,
+            28.46523,
+            0
+          ],
+          [
+            37.665073,
+            28.465294,
+            0
+          ],
+          [
+            37.664975,
+            28.465456,
+            0
+          ],
+          [
+            37.664915,
+            28.465507,
+            0
+          ],
+          [
+            37.664884,
+            28.465519,
+            0
+          ],
+          [
+            37.66479,
+            28.465689,
+            0
+          ],
+          [
+            37.664719,
+            28.465951,
+            0
+          ],
+          [
+            37.664669,
+            28.466048,
+            0
+          ],
+          [
+            37.664638,
+            28.466149,
+            0
+          ],
+          [
+            37.664571,
+            28.466302,
+            0
+          ],
+          [
+            37.664473,
+            28.46647,
+            0
+          ],
+          [
+            37.664384,
+            28.46659,
+            0
+          ],
+          [
+            37.664248,
+            28.466708,
+            0
+          ],
+          [
+            37.664103,
+            28.466879,
+            0
+          ],
+          [
+            37.664062,
+            28.466941,
+            0
+          ],
+          [
+            37.66397,
+            28.467006,
+            0
+          ],
+          [
+            37.663596,
+            28.467078,
+            0
+          ],
+          [
+            37.663348,
+            28.467101,
+            0
+          ],
+          [
+            37.663241,
+            28.467124,
+            0
+          ],
+          [
+            37.663053,
+            28.46712,
+            0
+          ],
+          [
+            37.662502,
+            28.46715,
+            0
+          ],
+          [
+            37.662395,
+            28.467142,
+            0
+          ],
+          [
+            37.662196,
+            28.467164,
+            0
+          ],
+          [
+            37.661835,
+            28.467146,
+            0
+          ],
+          [
+            37.661761,
+            28.467155,
+            0
+          ],
+          [
+            37.661692,
+            28.467267,
+            0
+          ],
+          [
+            37.661617,
+            28.467201,
+            0
+          ],
+          [
+            37.661566,
+            28.467185,
+            0
+          ],
+          [
+            37.661472,
+            28.467116,
+            0
+          ],
+          [
+            37.661435,
+            28.467057,
+            0
+          ],
+          [
+            37.661227,
+            28.46685,
+            0
+          ],
+          [
+            37.661192,
+            28.466795,
+            0
+          ],
+          [
+            37.661077,
+            28.466686,
+            0
+          ],
+          [
+            37.660881,
+            28.466411,
+            0
+          ],
+          [
+            37.660856,
+            28.466396,
+            0
+          ],
+          [
+            37.660825,
+            28.466332,
+            0
+          ],
+          [
+            37.660658,
+            28.466177,
+            0
+          ],
+          [
+            37.660527,
+            28.466007,
+            0
+          ],
+          [
+            37.660511,
+            28.465948,
+            0
+          ],
+          [
+            37.660295,
+            28.465443,
+            0
+          ],
+          [
+            37.66028,
+            28.465375,
+            0
+          ],
+          [
+            37.660234,
+            28.465255,
+            0
+          ],
+          [
+            37.660201,
+            28.46497,
+            0
+          ],
+          [
+            37.6602,
+            28.464792,
+            0
+          ],
+          [
+            37.660183,
+            28.464759,
+            0
+          ],
+          [
+            37.660142,
+            28.464609,
+            0
+          ],
+          [
+            37.660106,
+            28.464302,
+            0
+          ],
+          [
+            37.660082,
+            28.464209,
+            0
+          ],
+          [
+            37.66002,
+            28.463643,
+            0
+          ],
+          [
+            37.659989,
+            28.463494,
+            0
+          ],
+          [
+            37.65999,
+            28.463361,
+            0
+          ],
+          [
+            37.659943,
+            28.463209,
+            0
+          ],
+          [
+            37.659852,
+            28.46304,
+            0
+          ],
+          [
+            37.65962,
+            28.462817,
+            0
+          ],
+          [
+            37.659529,
+            28.462686,
+            0
+          ],
+          [
+            37.659312,
+            28.462446,
+            0
+          ],
+          [
+            37.659238,
+            28.462389,
+            0
+          ],
+          [
+            37.6592,
+            28.462308,
+            0
+          ],
+          [
+            37.659087,
+            28.462147,
+            0
+          ],
+          [
+            37.658969,
+            28.461943,
+            0
+          ],
+          [
+            37.658932,
+            28.461904,
+            0
+          ],
+          [
+            37.658854,
+            28.461755,
+            0
+          ],
+          [
+            37.658793,
+            28.461678,
+            0
+          ],
+          [
+            37.658721,
+            28.461534,
+            0
+          ],
+          [
+            37.658485,
+            28.461184,
+            0
+          ],
+          [
+            37.65846,
+            28.461094,
+            0
+          ],
+          [
+            37.658367,
+            28.460974,
+            0
+          ],
+          [
+            37.658343,
+            28.460843,
+            0
+          ],
+          [
+            37.658317,
+            28.460792,
+            0
+          ],
+          [
+            37.658316,
+            28.460693,
+            0
+          ],
+          [
+            37.658346,
+            28.460655,
+            0
+          ],
+          [
+            37.658306,
+            28.460629,
+            0
+          ],
+          [
+            37.658313,
+            28.4606,
+            0
+          ],
+          [
+            37.658229,
+            28.460492,
+            0
+          ],
+          [
+            37.658182,
+            28.460403,
+            0
+          ],
+          [
+            37.65817,
+            28.460372,
+            0
+          ],
+          [
+            37.658175,
+            28.460275,
+            0
+          ],
+          [
+            37.658112,
+            28.460234,
+            0
+          ],
+          [
+            37.657972,
+            28.460098,
+            0
+          ],
+          [
+            37.657902,
+            28.460002,
+            0
+          ],
+          [
+            37.657803,
+            28.45991,
+            0
+          ],
+          [
+            37.657751,
+            28.459823,
+            0
+          ],
+          [
+            37.657717,
+            28.4598,
+            0
+          ],
+          [
+            37.657675,
+            28.459722,
+            0
+          ],
+          [
+            37.657602,
+            28.459651,
+            0
+          ],
+          [
+            37.657527,
+            28.45953,
+            0
+          ],
+          [
+            37.657463,
+            28.459459,
+            0
+          ],
+          [
+            37.657447,
+            28.45942,
+            0
+          ],
+          [
+            37.657442,
+            28.459357,
+            0
+          ],
+          [
+            37.657403,
+            28.459198,
+            0
+          ],
+          [
+            37.657387,
+            28.459065,
+            0
+          ],
+          [
+            37.657294,
+            28.458811,
+            0
+          ],
+          [
+            37.657253,
+            28.458658,
+            0
+          ],
+          [
+            37.657192,
+            28.458571,
+            0
+          ],
+          [
+            37.657167,
+            28.45847,
+            0
+          ],
+          [
+            37.657129,
+            28.458396,
+            0
+          ],
+          [
+            37.657148,
+            28.45823,
+            0
+          ],
+          [
+            37.657177,
+            28.458164,
+            0
+          ],
+          [
+            37.657204,
+            28.458066,
+            0
+          ],
+          [
+            37.657225,
+            28.458039,
+            0
+          ],
+          [
+            37.657246,
+            28.457976,
+            0
+          ],
+          [
+            37.657446,
+            28.457599,
+            0
+          ],
+          [
+            37.657546,
+            28.457356,
+            0
+          ],
+          [
+            37.657653,
+            28.457188,
+            0
+          ],
+          [
+            37.657753,
+            28.456966,
+            0
+          ],
+          [
+            37.657859,
+            28.456772,
+            0
+          ],
+          [
+            37.657914,
+            28.456633,
+            0
+          ],
+          [
+            37.65796,
+            28.456573,
+            0
+          ],
+          [
+            37.658176,
+            28.456219,
+            0
+          ],
+          [
+            37.6582,
+            28.456142,
+            0
+          ],
+          [
+            37.658303,
+            28.455964,
+            0
+          ],
+          [
+            37.658306,
+            28.455929,
+            0
+          ],
+          [
+            37.658375,
+            28.455779,
+            0
+          ],
+          [
+            37.658432,
+            28.455689,
+            0
+          ],
+          [
+            37.658443,
+            28.455642,
+            0
+          ],
+          [
+            37.658519,
+            28.45557,
+            0
+          ],
+          [
+            37.658761,
+            28.455205,
+            0
+          ],
+          [
+            37.658851,
+            28.455058,
+            0
+          ],
+          [
+            37.658874,
+            28.454994,
+            0
+          ],
+          [
+            37.658946,
+            28.454868,
+            0
+          ],
+          [
+            37.659177,
+            28.454535,
+            0
+          ],
+          [
+            37.659293,
+            28.454327,
+            0
+          ],
+          [
+            37.659365,
+            28.454231,
+            0
+          ],
+          [
+            37.65939,
+            28.454214,
+            0
+          ],
+          [
+            37.659568,
+            28.453893,
+            0
+          ],
+          [
+            37.659782,
+            28.453663,
+            0
+          ],
+          [
+            37.659863,
+            28.453542,
+            0
+          ],
+          [
+            37.660083,
+            28.453263,
+            0
+          ],
+          [
+            37.660483,
+            28.45281,
+            0
+          ],
+          [
+            37.660847,
+            28.452342,
+            0
+          ],
+          [
+            37.660901,
+            28.452296,
+            0
+          ],
+          [
+            37.660916,
+            28.452267,
+            0
+          ],
+          [
+            37.660974,
+            28.45221,
+            0
+          ],
+          [
+            37.661114,
+            28.452037,
+            0
+          ],
+          [
+            37.661195,
+            28.451958,
+            0
+          ],
+          [
+            37.661214,
+            28.451926,
+            0
+          ],
+          [
+            37.661359,
+            28.451766,
+            0
+          ],
+          [
+            37.661371,
+            28.45174,
+            0
+          ],
+          [
+            37.66169,
+            28.451336,
+            0
+          ],
+          [
+            37.661769,
+            28.451265,
+            0
+          ],
+          [
+            37.661839,
+            28.451158,
+            0
+          ],
+          [
+            37.661874,
+            28.451051,
+            0
+          ],
+          [
+            37.661966,
+            28.450879,
+            0
+          ],
+          [
+            37.662267,
+            28.450179,
+            0
+          ],
+          [
+            37.662305,
+            28.450169,
+            0
+          ],
+          [
+            37.662305,
+            28.450189,
+            0
+          ],
+          [
+            37.66227,
+            28.450223,
+            0
+          ],
+          [
+            37.662235,
+            28.450216,
+            0
+          ],
+          [
+            37.662215,
+            28.450185,
+            0
+          ],
+          [
+            37.662232,
+            28.450137,
+            0
+          ],
+          [
+            37.662235,
+            28.450145,
+            0
+          ]
+        ]
+      },
+      "properties": {
+        "name": "مسار وادي القليبه",
+        "stroke-opacity": 1,
+        "stroke": "#A726BC",
+        "stroke-width": 1
+      },
+      "id": "304"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            37.662126,
+            28.449972,
+            902.3324145821578
+          ],
+          [
+            37.662041,
+            28.449892,
+            902.887406108057
+          ],
+          [
+            37.66198,
+            28.449811,
+            903.2615053453072
+          ],
+          [
+            37.661896,
+            28.44965,
+            903.564587548917
+          ],
+          [
+            37.661875,
+            28.449583,
+            903.6170834509932
+          ],
+          [
+            37.661807,
+            28.449275,
+            903.646370891698
+          ],
+          [
+            37.661641,
+            28.448841,
+            903.6345513477917
+          ],
+          [
+            37.661607,
+            28.448741,
+            903.6728074343584
+          ],
+          [
+            37.66149,
+            28.448433,
+            903.7410510668923
+          ],
+          [
+            37.661335,
+            28.448115,
+            903.8749109431186
+          ],
+          [
+            37.661202,
+            28.447912,
+            903.9923387653338
+          ],
+          [
+            37.661122,
+            28.447821,
+            904.0619963471025
+          ],
+          [
+            37.661039,
+            28.447736,
+            904.1368867963192
+          ],
+          [
+            37.66062,
+            28.447339,
+            904.4211532432408
+          ],
+          [
+            37.660242,
+            28.447052,
+            904.8512780167852
+          ],
+          [
+            37.660142,
+            28.446984,
+            904.9546181245784
+          ],
+          [
+            37.659943,
+            28.446859,
+            905.1144567639782
+          ],
+          [
+            37.659718,
+            28.446745,
+            905.4050857782279
+          ],
+          [
+            37.659672,
+            28.446704,
+            905.5599575119569
+          ],
+          [
+            37.659628,
+            28.44658,
+            905.8585655540692
+          ],
+          [
+            37.659591,
+            28.44656,
+            905.8676632245512
+          ],
+          [
+            37.659555,
+            28.446559,
+            905.8793109230216
+          ],
+          [
+            37.659437,
+            28.446591,
+            905.9010700961381
+          ],
+          [
+            37.659354,
+            28.446586,
+            905.9217982345012
+          ],
+          [
+            37.659333,
+            28.446588,
+            905.9161163701332
+          ],
+          [
+            37.659239,
+            28.446621,
+            905.9182689459146
+          ],
+          [
+            37.659188,
+            28.446657,
+            905.9649908429675
+          ],
+          [
+            37.659131,
+            28.446718,
+            906.0341563775935
+          ],
+          [
+            37.659008,
+            28.44689,
+            906.1813075298564
+          ],
+          [
+            37.658902,
+            28.447112,
+            906.2315972550913
+          ],
+          [
+            37.658852,
+            28.447229,
+            906.1922942574901
+          ],
+          [
+            37.658751,
+            28.447486,
+            906.078696832905
+          ]
+        ]
+      },
+      "properties": {
+        "name": "القليبة بالسيارة",
+        "stroke-opacity": 1,
+        "stroke": "#00DAE1",
+        "stroke-width": 1
+      },
+      "id": "310"
+    }
+  ]
+}
