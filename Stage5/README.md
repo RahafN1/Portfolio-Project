@@ -27,10 +27,10 @@
 
 | Team Member | Role |
 |---|---|
-| Rahaf Alabdalh | Project Manager / Frontend Developer |
-| Alzahraa Alhussain | Backend Developer |
-| Sarah Alkhubaizy | Backend Developer |
-| <!-- Add 4th Team Member Name --> | Frontend Developer |
+| Rahaf Alabdalh | Project Manager / Backend & Frontend Contributor |
+| Sarah Alkhubaizy | Backend & Testing Contributor |
+| Dhay Aldhwayan | Frontend Developer |
+| Zahraa Ali Alhussain | Backend & Testing Developer |
 
 ---
 
@@ -49,9 +49,9 @@
 | Team Member | GitHub Profile |
 |---|---|
 | Rahaf Alabdalh | [RahafN1](https://github.com/RahafN1) |
-| Alzahraa Alhussain | [alzahra3ali-bit](https://github.com/alzahra3ali-bit) |
 | Sarah Alkhubaizy | <!-- Add Sarah's GitHub username/link --> |
-| <!-- Add 4th Team Member Name --> | <!-- Add GitHub username/link --> |
+| Dhay Aldhwayan | <!-- Add Dhay's GitHub username/link --> |
+| Zahraa Ali Alhussain | [alzahra3ali-bit](https://github.com/alzahra3ali-bit) |
 
 The landing-page About section contains the project story and team details.
 
@@ -83,11 +83,11 @@ The MVP focuses on providing a reliable, localized, and structured trail discove
 The Qimmah project progressed through five structured stages, starting from initial ideation and ending with a deployed full-stack MVP and final project reflection.
 
 * **Stage 1: Ideation**  
-  The team identified a gap in centralized, bilingual information for hiking trails across Saudi Arabia. The idea focused on helping hikers discover verified trails, difficulty levels, safety tips, and exact route coordinates in one mobile app.
+  The team identified a need for a centralized, bilingual information hub for hiking trails across Saudi Arabia. The idea focused on helping hikers discover verified trails, difficulty levels, safety tips, and exact route coordinates in one mobile app.
 * **Stage 2: Planning**  
   During the planning stage, the team defined the project scope, user personas (guest, registered hiker, admin), MVP objectives, risks, and feature priorities. The team also prepared the Project Charter and organized task tracking on Trello.
 * **Stage 3: Technical Documentation**  
-  The team documented the technical foundation of the project, including system architecture, MySQL database schema, REST API specifications, authentication flows, and MVVM mobile structure.
+  The team documented the technical foundation of the project, including system architecture, database schema, REST API specifications, authentication flows, and MVVM mobile structure.
 * **Stage 4: Development and Testing**  
   The MVP was implemented using **Flutter** (MVVM, feature-first structure), **Python / Flask**, **MySQL**, **SQLAlchemy**, **JWT**, **Resend**, and **Cloudinary**, hosted on **Railway** and **Aiven**. Core features were developed and verified through **137 automated `pytest` tests**, Swagger production checks, and end-to-end mobile testing.
 * **Stage 5: Closure and Reflection**  
@@ -209,7 +209,7 @@ The Qimmah project progressed through five structured stages, starting from init
   * **Lesson Learned:** Wrapping external integrations in service layers keeps business logic clean and makes automated testing fast and reliable.
 
 * **Challenge 5: Team Coordination Across Mobile and Backend**  
-  Team members worked concurrently on Flutter screens, Flask routes, database migrations, and documentation.  
+  Team members worked concurrently on Flutter screens, Flask routes, database setup, and testing.  
   * **Solution:** Used feature branches, Pull Request reviews on GitHub, Swagger API docs as a shared contract, and Trello boards to track tasks.  
   * **Lesson Learned:** Keeping API contracts (Swagger) and task boards updated prevents integration mismatches.
 
@@ -233,7 +233,7 @@ The team conducted a retrospective to reflect on the project experience, evaluat
 ### What Worked Well as a Team
 
 - The team successfully delivered a complete, deployed mobile MVP across all five stages.
-- Clear division of ownership between backend, frontend, database/seed data, and testing kept progress steady.
+- Clear division of work across database design, backend models/APIs, Flutter frontend screens, and testing kept progress structured.
 - GitHub Pull Requests and peer code reviews maintained code quality and prevented regressions on `main` and `develop`.
 - Trello boards kept tasks, priorities, and blockers visible across the team.
 - **137 automated `pytest` tests** and Swagger production verification ensured high reliability before the final demo.
@@ -251,10 +251,10 @@ The team conducted a retrospective to reflect on the project experience, evaluat
 
 | Member | Primary Contributions |
 |---|---|
-| Rahaf Alabdalh | Project management, Flutter frontend architecture, UI/UX implementation, and presentation preparation |
-| Alzahraa Alhussain | Backend Flask API development, authentication & OTP/password recovery, role-based access, database/seed scripts, and `pytest` test suite |
-| Sarah Alkhubaizy | Backend API endpoints (trails, reviews, admin, Cloudinary uploads), database integration, and API testing |
-| <!-- Add 4th Team Member Name --> | Flutter frontend screens, state management, API integration, and end-to-end testing |
+| Rahaf Alabdalh | Project management, database setup, and Flutter frontend development |
+| Sarah Alkhubaizy | Backend testing and quality verification |
+| Dhay Aldhwayan | Flutter frontend development |
+| Zahraa Ali Alhussain | Backend models, REST API implementation, and automated testing (`pytest`) |
 
 ---
 
