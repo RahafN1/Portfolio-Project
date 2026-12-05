@@ -103,4 +103,3 @@ All secrets and credentials are configured through environment variables and are
 | Develop History | [Develop Commits](https://github.com/RahafN1/Portfolio-Project/commits/develop) |
 | Trello Board | [Trello Board](https://trello.com/b/r5Y44lqR) |
 | Stage 4 Test Plan | [STAGE4_TEST_PLAN.md](https://github.com/RahafN1/Portfolio-Project/blob/develop/Stage4/Qimmah_app/docs/STAGE4_TEST_PLAN.md) |
-| Sprint Docs | [Sprint 1](Qimmah_app/docs/project-management/sprint-01/) · [Sprint 2](Qimmah_app/docs/project-management/sprint-02/) · [Sprint 3](Qimmah_app/docs/project-management/sprint-03/) |
