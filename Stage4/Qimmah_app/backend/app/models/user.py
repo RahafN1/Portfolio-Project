@@ -18,8 +18,7 @@ OTP_MAX_ATTEMPTS = 5
 RESEND_WAIT = timedelta(minutes=1)
 MAX_PASSWORD_LENGTH = 128
 # Unverified accounts older than this are deleted automatically.
-UNVERIFIED_LIFETIME = timedelta(hours=1)
-
+UNVERIFIED_LIFETIME = timedelta(minutes=0)
 
 def _now():
     """Current UTC time without timezone info (MySQL DATETIME has none)."""
