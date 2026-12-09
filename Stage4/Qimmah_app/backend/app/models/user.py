@@ -3,6 +3,7 @@ import secrets
 from datetime import datetime, timedelta, timezone
 
 from flask_jwt_extended import create_access_token
+from sqlalchemy import or_
 from werkzeug.security import check_password_hash, generate_password_hash
 
 from app.errors import APIError
@@ -16,6 +17,9 @@ OTP_LIFETIME = timedelta(minutes=10)
 OTP_MAX_ATTEMPTS = 5
 RESEND_WAIT = timedelta(minutes=1)
 MAX_PASSWORD_LENGTH = 128
+# Unverified accounts older than this are deleted automatically.
+UNVERIFIED_LIFETIME = timedelta(hours=1)
+
 
 def _now():
     """Current UTC time without timezone info (MySQL DATETIME has none)."""
@@ -75,6 +79,25 @@ class User(db.Model):
             raise APIError("Account not found", 404)
         return user
 
+    @classmethod
+    def purge_unverified(cls):
+        """Delete accounts that never confirmed their email (e.g. a mistyped
+        email, so the OTP never reached the user). Only accounts whose code
+        expired more than UNVERIFIED_LIFETIME ago are removed, so someone who
+        is entering the code right now is never touched."""
+        cutoff = _now() - UNVERIFIED_LIFETIME
+        deleted = (
+            User.query
+            .filter(
+                User.is_verified.is_(False),
+                User.role == "user",
+                or_(User.otp_expires_at.is_(None), User.otp_expires_at < cutoff),
+            )
+            .delete(synchronize_session=False)
+        )
+        db.session.commit()
+        return deleted
+
     # ---------- Methods (UML) ----------
     @classmethod
     def register(cls, name, email, password):
@@ -88,6 +111,10 @@ class User(db.Model):
         if not EMAIL_PATTERN.match(email):
             raise APIError("Invalid email", 400)
         cls._validate_password(password)
+
+        # Remove old unverified accounts (mistyped emails) before continuing.
+        cls.purge_unverified()
+
         user = User.query.filter_by(email=email).first()
         if user and user.is_verified:
             raise APIError("Email already registered", 409)
@@ -154,7 +181,7 @@ class User(db.Model):
         """UML: logout() — done in the app: it deletes the JWT from the device.
         The server keeps no session, so there is nothing to do here."""
         return None
-    
+
     def update_name(self, name):
         """Edit profile — change the user's name (email can't be changed)."""
         name = _text(name).strip()
@@ -164,7 +191,7 @@ class User(db.Model):
         self.name = check_clean(name)
         db.session.commit()
         return self
-    
+
     # These work once Review, Favorite and CompletedTrail are built.
     def view_favorites(self):
         """UML: viewFavorites()."""
@@ -197,6 +224,7 @@ class User(db.Model):
         from app.models import CompletedTrail
         return CompletedTrail.get_completed_trails(self.id)
 
+    @staticmethod
     def _validate_password(password):
         """Raise APIError(400) if password does not meet strength rules."""
         if len(password) < MIN_PASSWORD_LENGTH:
@@ -227,7 +255,7 @@ class User(db.Model):
             raise APIError("New password must be different from current password", 400)
 
         self.password = generate_password_hash(new_password)
-        db.session.commit()   
+        db.session.commit()
 
     @classmethod
     def request_password_reset(cls, email):
@@ -275,4 +303,4 @@ class User(db.Model):
         user.otp_expires_at = None
         user.otp_attempts = 0
         db.session.commit()
-        return user     
+        return user
