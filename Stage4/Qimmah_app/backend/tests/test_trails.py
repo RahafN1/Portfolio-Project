@@ -16,6 +16,7 @@ SUMMARY_FIELDS = {
     "average_rating",
     "cover_image",
     "start_point",
+    "is_certified",
 }
 
 
@@ -74,6 +75,8 @@ DETAIL_FIELDS = {
     "safety_tips_en",
     "average_rating",
     "created_at",
+    "is_certified",
+    "terrain_type",
 }
 
 

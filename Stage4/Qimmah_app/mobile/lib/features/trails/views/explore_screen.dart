@@ -35,10 +35,14 @@ class _ExploreScreenState extends State<ExploreScreen> {
     super.didChangeDependencies();
     final lang = Localizations.localeOf(context).languageCode;
     if (_lang != null && _lang != lang) {
-      context.read<ExploreViewModel>().loadTrails();
+      // نأجّل التحميل لبعد ما ينتهي البناء، عشان ما نغيّر الحالة وسط build
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) context.read<ExploreViewModel>().loadTrails();
+      });
     }
     _lang = lang;
   }
+
   @override
   void initState() {
     super.initState();
@@ -84,21 +88,22 @@ class _ExploreScreenState extends State<ExploreScreen> {
       );
     }
   }
+
   @override
   Widget build(BuildContext context) {
     final user = context.watch<AuthViewModel>().user;
     final explore = context.watch<ExploreViewModel>();
     final isGuest = user?.isGuest == true;
     final name = (isGuest || (user?.name ?? '').isEmpty)
-    ? context.l10n.trailsExplorerName
-    : user!.name.trim().split(' ').first;
+        ? context.l10n.trailsExplorerName
+        : user!.name.trim().split(' ').first;
 
     return SafeArea(
       child: RefreshIndicator(
         onRefresh: () {
-  context.read<TrailsRepository>().api.clearCache();
-  return explore.loadTrails();
-},
+          context.read<TrailsRepository>().api.clearCache();
+          return explore.loadTrails();
+        },
         child: ListView(
           controller: _scrollController,
           physics: const AlwaysScrollableScrollPhysics(),
@@ -131,7 +136,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
   }
 
   List<Widget> _buildContent(ExploreViewModel explore) {
-      if (explore.isLoading) {
+    if (explore.isLoading) {
       return const [
         // Shimmer واحد يلف الكروت كلها عشان اللمعان يمشي عليها مع بعض
         Shimmer(
@@ -156,10 +161,10 @@ class _ExploreScreenState extends State<ExploreScreen> {
               children: [
                 Text(explore.errorMessage!),
                 TextButton(
-                onPressed: () {
-  context.read<TrailsRepository>().api.clearCache();
-  explore.loadTrails();
-},
+                  onPressed: () {
+                    context.read<TrailsRepository>().api.clearCache();
+                    explore.loadTrails();
+                  },
                   child: Text(context.l10n.trailsRetry),
                 ),
               ],
@@ -169,7 +174,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
       ];
     }
 
-    if (explore.trails.isEmpty) {   // ← صارت: explore.trails.isEmpty 
+    if (explore.trails.isEmpty) {
+      // ← صارت: explore.trails.isEmpty
       return [
         SizedBox(
           height: 260,
@@ -179,11 +185,10 @@ class _ExploreScreenState extends State<ExploreScreen> {
               children: [
                 Text(AppLocalizations.of(context).noTrailsMatch),
                 if (explore.hasActiveFilters || explore.searchQuery.isNotEmpty)
-  TextButton(
-    onPressed: explore.resetFilters,
-    child: Text(AppLocalizations.of(context).resetFilters),
-  ),
-                
+                  TextButton(
+                    onPressed: explore.resetFilters,
+                    child: Text(AppLocalizations.of(context).resetFilters),
+                  ),
               ],
             ),
           ),
@@ -191,14 +196,15 @@ class _ExploreScreenState extends State<ExploreScreen> {
       ];
     }
 
-    final trails = explore.trails;   // ← صارت: explore.trails
+    final trails = explore.trails; // ← صارت: explore.trails
 
     return [
       // كل المسارات (عمودي)
       _SectionTitle(title: AppLocalizations.of(context).trailsSection),
       for (final trail in trails)
         Padding(
-          key: ValueKey(trail.id), // عشان الأنيميشن ما يختلط لو تغيّرت القائمة بالفلتر
+          key: ValueKey(
+              trail.id), // عشان الأنيميشن ما يختلط لو تغيّرت القائمة بالفلتر
           padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
           child: OpenableTrailCard(
             trail: trail,
@@ -206,14 +212,15 @@ class _ExploreScreenState extends State<ExploreScreen> {
             onSaveTap: () => _onSaveTap(trail),
           ),
         ),
-        //تحميل الزياده بعد شمر
+      //تحميل الزياده بعد شمر
       if (explore.isLoadingMore)
         const Shimmer(child: TrailCardSkeleton())
       else if (explore.loadMoreError != null)
         Center(
           child: TextButton(
             onPressed: explore.loadMore,
-            child: Text(context.l10n.trailsLoadMoreRetry(explore.loadMoreError!)),
+            child:
+                Text(context.l10n.trailsLoadMoreRetry(explore.loadMoreError!)),
           ),
         ),
     ];
