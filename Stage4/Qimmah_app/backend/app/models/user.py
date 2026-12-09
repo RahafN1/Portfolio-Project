@@ -3,7 +3,6 @@ import secrets
 from datetime import datetime, timedelta, timezone
 
 from flask_jwt_extended import create_access_token
-from sqlalchemy import or_
 from werkzeug.security import check_password_hash, generate_password_hash
 
 from app.errors import APIError
@@ -17,8 +16,9 @@ OTP_LIFETIME = timedelta(minutes=10)
 OTP_MAX_ATTEMPTS = 5
 RESEND_WAIT = timedelta(minutes=1)
 MAX_PASSWORD_LENGTH = 128
-# Unverified accounts older than this are deleted automatically.
-UNVERIFIED_LIFETIME = timedelta(minutes=0)
+# Pending registrations are deleted this long after their code expires.
+PENDING_LIFETIME = timedelta(hours=1)
+
 
 def _now():
     """Current UTC time without timezone info (MySQL DATETIME has none)."""
@@ -30,7 +30,43 @@ def _text(value):
     return value if isinstance(value, str) else ""
 
 
-class User(db.Model):
+class _OtpMixin:
+    """Shared OTP logic for User (password reset) and PendingUser (sign up)."""
+
+    def _new_otp(self):
+        """Create a new 6-digit code, store only its hash, return the plain code."""
+        code = f"{secrets.randbelow(1_000_000):06d}"
+        self.otp_code_hash = generate_password_hash(code)
+        self.otp_expires_at = _now() + OTP_LIFETIME
+        self.otp_attempts = 0
+        return code
+
+
+class PendingUser(_OtpMixin, db.Model):
+    """Sign-up waiting for email confirmation. Moved to users only after the OTP."""
+    __tablename__ = "pending_users"
+
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String(100), nullable=False)
+    email = db.Column(db.String(255), unique=True, nullable=False)
+    password = db.Column(db.String(255), nullable=False)
+    otp_code_hash = db.Column("otpCodeHash", db.String(255))
+    otp_expires_at = db.Column("otpExpiresAt", db.DateTime)
+    otp_attempts = db.Column("otpAttempts", db.Integer, nullable=False, default=0)
+
+    def to_dict(self):
+        """Same shape as User.to_dict(), so the API response does not change."""
+        return {"id": self.id, "name": self.name, "email": self.email, "role": "user"}
+
+    @classmethod
+    def purge_expired(cls):
+        """Delete pending sign-ups whose code expired more than PENDING_LIFETIME ago."""
+        cutoff = _now() - PENDING_LIFETIME
+        cls.query.filter(cls.otp_expires_at < cutoff).delete(synchronize_session=False)
+        db.session.commit()
+
+
+class User(_OtpMixin, db.Model):
     """A registered user (UML: User). Admin inherits from it."""
     __tablename__ = "users"
 
@@ -59,14 +95,6 @@ class User(db.Model):
         return create_access_token(identity=str(self.id),
                                    additional_claims={"role": self.role})
 
-    def _new_otp(self):
-        """Create a new 6-digit code, store only its hash, return the plain code."""
-        code = f"{secrets.randbelow(1_000_000):06d}"
-        self.otp_code_hash = generate_password_hash(code)
-        self.otp_expires_at = _now() + OTP_LIFETIME
-        self.otp_attempts = 0
-        return code
-
     @staticmethod
     def _clean_email(email):
         return _text(email).strip().lower()
@@ -79,28 +107,17 @@ class User(db.Model):
         return user
 
     @classmethod
-    def purge_unverified(cls):
-        """Delete accounts that never confirmed their email (e.g. a mistyped
-        email, so the OTP never reached the user). Only accounts whose code
-        expired more than UNVERIFIED_LIFETIME ago are removed, so someone who
-        is entering the code right now is never touched."""
-        cutoff = _now() - UNVERIFIED_LIFETIME
-        deleted = (
-            User.query
-            .filter(
-                User.is_verified.is_(False),
-                User.role == "user",
-                or_(User.otp_expires_at.is_(None), User.otp_expires_at < cutoff),
-            )
-            .delete(synchronize_session=False)
-        )
-        db.session.commit()
-        return deleted
+    def _get_pending(cls, email):
+        pending = PendingUser.query.filter_by(email=cls._clean_email(email)).first()
+        if pending is None:
+            raise APIError("Registration not found or expired, please register again", 404)
+        return pending
 
     # ---------- Methods (UML) ----------
     @classmethod
     def register(cls, name, email, password):
-        """UML: register() — create an unverified account and send a code."""
+        """UML: register() — save the sign-up as pending and send a code.
+        Nothing is added to the users table until the code is confirmed."""
         name = _text(name).strip()
         email = cls._clean_email(email)
         password = _text(password)
@@ -111,58 +128,68 @@ class User(db.Model):
             raise APIError("Invalid email", 400)
         cls._validate_password(password)
 
-        # Remove old unverified accounts (mistyped emails) before continuing.
-        cls.purge_unverified()
+        PendingUser.purge_expired()
 
-        user = User.query.filter_by(email=email).first()
-        if user and user.is_verified:
+        existing = User.query.filter_by(email=email).first()
+        if existing and existing.is_verified:
             raise APIError("Email already registered", 409)
-        if user is None:
-            user = User(email=email)
-            db.session.add(user)
-        user.name = name
-        user.password = generate_password_hash(password)
+        if existing:
+            # Old unverified row from before pending_users existed.
+            db.session.delete(existing)
+            db.session.flush()
 
-        code = user._new_otp()
+        pending = PendingUser.query.filter_by(email=email).first()
+        if pending is None:
+            pending = PendingUser(email=email)
+            db.session.add(pending)
+        pending.name = name
+        pending.password = generate_password_hash(password)
+
+        code = pending._new_otp()
         db.session.commit()
-        send_otp_email(user.email, code)
-        return user
+        send_otp_email(pending.email, code)
+        return pending
 
     @classmethod
     def verify_email(cls, email, code):
-        """UML: verifyEmail() — check the code; on success return (user, token)."""
-        user = cls._get_by_email(email)
-        if user.is_verified:
+        """UML: verifyEmail() — check the code; on success create the real
+        user and return (user, token)."""
+        email = cls._clean_email(email)
+        if User.query.filter_by(email=email).first():
             raise APIError("Email already verified", 400)
-        if user.otp_attempts >= OTP_MAX_ATTEMPTS:
+
+        pending = cls._get_pending(email)
+        if pending.otp_attempts >= OTP_MAX_ATTEMPTS:
             raise APIError("Too many wrong attempts, request a new code", 429)
-        if not user.otp_code_hash or _now() > user.otp_expires_at:
+        if not pending.otp_code_hash or _now() > pending.otp_expires_at:
             raise APIError("Code expired, request a new code", 400)
-        if not check_password_hash(user.otp_code_hash, _text(code).strip()):
-            user.otp_attempts += 1
+        if not check_password_hash(pending.otp_code_hash, _text(code).strip()):
+            pending.otp_attempts += 1
             db.session.commit()
             raise APIError("Wrong verification code", 400)
 
-        user.is_verified = True
-        user.otp_code_hash = None
-        user.otp_expires_at = None
-        user.otp_attempts = 0
+        user = User(name=pending.name, email=pending.email,
+                    password=pending.password, is_verified=True)
+        db.session.add(user)
+        db.session.delete(pending)
         db.session.commit()
         return user, user.create_token()
 
     @classmethod
     def resend_code(cls, email):
         """UML: resendCode() — new code, at most once per minute."""
-        user = cls._get_by_email(email)
-        if user.is_verified:
+        email = cls._clean_email(email)
+        if User.query.filter_by(email=email).first():
             raise APIError("Email already verified", 409)
-        if user.otp_expires_at:
-            sent_at = user.otp_expires_at - OTP_LIFETIME
+
+        pending = cls._get_pending(email)
+        if pending.otp_expires_at:
+            sent_at = pending.otp_expires_at - OTP_LIFETIME
             if _now() < sent_at + RESEND_WAIT:
                 raise APIError("Please wait a minute before requesting a new code", 429)
-        code = user._new_otp()
+        code = pending._new_otp()
         db.session.commit()
-        send_otp_email(user.email, code)
+        send_otp_email(pending.email, code)
 
     @classmethod
     def login(cls, email, password):

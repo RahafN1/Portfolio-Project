@@ -5,7 +5,7 @@ import pytest
 
 from app.errors import APIError
 from app.extensions import db
-from app.models.user import User
+from app.models.user import PendingUser, User, _now
 
 USER = {
     "name": "Zahra",
@@ -36,9 +36,15 @@ def register_and_verify(client, mock_send):
 
 
 def get_user():
-    """Read the user fresh from the database."""
+    """Read the user fresh from the database (None until the email is verified)."""
     db.session.expire_all()
     return User.query.filter_by(email=USER["email"]).first()
+
+
+def get_pending():
+    """Read the pending sign-up fresh from the database."""
+    db.session.expire_all()
+    return PendingUser.query.filter_by(email=USER["email"]).first()
 
 
 def wrong_code(code):
@@ -81,7 +87,9 @@ def test_register_when_email_fails(client, mock_send):
     mock_send.side_effect = APIError("Could not send the verification code", 502)
     response = client.post("/api/auth/register", json=USER)
     assert response.status_code == 502
-    assert get_user() is not None
+    assert get_pending() is not None
+    assert get_user() is None
+
 
 def test_register_password_missing_uppercase(client, mock_send):
     response = client.post("/api/auth/register", json={**USER, "password": "password123"})
@@ -110,7 +118,36 @@ def test_register_password_too_long(client, mock_send):
     assert response.status_code == 400
     assert "error" in response.get_json()
     mock_send.assert_not_called()
-    
+
+
+# ---------- Pending sign-ups ----------
+
+def test_register_does_not_create_user(client, mock_send):
+    """Nothing goes into the users table until the code is confirmed."""
+    register(client, mock_send)
+    assert get_user() is None
+    assert get_pending() is not None
+
+
+def test_verify_moves_pending_to_users(client, mock_send):
+    register_and_verify(client, mock_send)
+    assert get_pending() is None
+    user = get_user()
+    assert user is not None
+    assert user.is_verified is True
+
+
+def test_register_purges_old_pending(client, mock_send):
+    register(client, mock_send)
+    pending = get_pending()
+    pending.otp_expires_at = _now() - timedelta(hours=2)
+    db.session.commit()
+
+    other = {**USER, "email": "other@example.com"}
+    client.post("/api/auth/register", json=other)
+    assert get_pending() is None
+
+
 # ---------- Verify email ----------
 
 def test_verify_wrong_code(client, mock_send):
@@ -118,13 +155,13 @@ def test_verify_wrong_code(client, mock_send):
     response = client.post("/api/auth/verify-email",
                            json={"email": USER["email"], "code": wrong_code(code)})
     assert response.status_code == 400
-    assert get_user().otp_attempts == 1
+    assert get_pending().otp_attempts == 1
 
 
 def test_verify_expired_code(client, mock_send):
     code = register(client, mock_send)
-    user = get_user()
-    user.otp_expires_at = user.otp_expires_at - timedelta(minutes=11)
+    pending = get_pending()
+    pending.otp_expires_at = pending.otp_expires_at - timedelta(minutes=11)
     db.session.commit()
 
     response = client.post("/api/auth/verify-email",
@@ -134,8 +171,8 @@ def test_verify_expired_code(client, mock_send):
 
 def test_verify_too_many_attempts(client, mock_send):
     code = register(client, mock_send)
-    user = get_user()
-    user.otp_attempts = 5
+    pending = get_pending()
+    pending.otp_attempts = 5
     db.session.commit()
 
     response = client.post("/api/auth/verify-email",
@@ -153,8 +190,8 @@ def test_verify_unknown_email(client, mock_send):
 
 def test_resend_success(client, mock_send):
     register(client, mock_send)
-    user = get_user()
-    user.otp_expires_at = user.otp_expires_at - timedelta(minutes=2)
+    pending = get_pending()
+    pending.otp_expires_at = pending.otp_expires_at - timedelta(minutes=2)
     db.session.commit()
 
     response = client.post("/api/auth/resend-code", json={"email": USER["email"]})
@@ -197,10 +234,11 @@ def test_login_unknown_email(client, mock_send):
 
 
 def test_login_not_verified(client, mock_send):
+    """An unverified sign-up is not in the users table, so login fails with 401."""
     register(client, mock_send)
     response = client.post("/api/auth/login",
                            json={"email": USER["email"], "password": USER["password"]})
-    assert response.status_code == 403
+    assert response.status_code == 401
 
 
 def test_login_suspended(client, mock_send):
@@ -243,6 +281,7 @@ def test_me_suspended_after_login(client, mock_send):
     response = client.get("/api/users/me",
                           headers={"Authorization": f"Bearer {token}"})
     assert response.status_code == 403
+
 
 def _auth_headers(client, mock_send):
     register_and_verify(client, mock_send)
@@ -306,6 +345,7 @@ def test_change_password_same_as_current(client, mock_send):
     )
     assert response.status_code == 400
 
+
 def test_reset_password_wrong_code(client, mock_send):
     register_and_verify(client, mock_send)
     client.post("/api/auth/forgot-password", json={"email": USER["email"]})
@@ -324,10 +364,6 @@ def test_reset_password_expired_code(client, mock_send, app):
     reset_code = mock_send.call_args.args[1]
 
     with app.app_context():
-        from datetime import timedelta
-        from app.extensions import db
-        from app.models.user import User, _now
-
         user = User.query.filter_by(email=USER["email"]).first()
         user.otp_expires_at = _now() - timedelta(minutes=1)
         db.session.commit()
