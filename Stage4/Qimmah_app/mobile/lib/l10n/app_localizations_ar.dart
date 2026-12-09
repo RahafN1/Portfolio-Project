@@ -987,4 +987,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get contactUs => 'تواصل معنا';
+
+  @override
+  String get trailSaved => 'تمت إضافة المسار للمحفوظات';
+
+  @override
+  String get trailUnsaved => 'تمت إزالة الحفظ';
+
+  @override
+  String get trailUnsavedHint => 'تقدرين تضيفينه مرة ثانية';
 }

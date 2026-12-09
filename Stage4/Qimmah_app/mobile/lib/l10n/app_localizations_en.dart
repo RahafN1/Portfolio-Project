@@ -1017,4 +1017,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get contactUs => 'Contact us';
+
+  @override
+  String get trailSaved => 'Trail added to saved';
+
+  @override
+  String get trailUnsaved => 'Removed from saved';
+
+  @override
+  String get trailUnsavedHint => 'You can save it again anytime';
 }

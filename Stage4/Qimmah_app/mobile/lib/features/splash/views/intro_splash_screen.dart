@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../l10n/l10n.dart';
 import '../../../core/routing/app_router.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../auth/viewmodels/auth_viewmodel.dart';
@@ -20,9 +19,6 @@ class IntroSplashScreen extends StatefulWidget {
 class _IntroSplashScreenState extends State<IntroSplashScreen>
     with SingleTickerProviderStateMixin {
   static const String _logoImage = 'assets/images/logo_mountains.png';
-  static const String _fedLogo = 'assets/images/federation_logo.png';
-  static const String _fedLogoWhite = 'assets/images/federation_logo_white.png';
-
   late final AnimationController _controller;
   late final Animation<double> _draw; // رسم خط الجبل
   late final Animation<double> _fill; // ظهور الشعار الحقيقي فوق الخط
@@ -72,8 +68,6 @@ class _IntroSplashScreenState extends State<IntroSplashScreen>
     // تحميل الصور مسبقاً عشان ما تومض لما تظهر
     precacheImage(const AssetImage(_logoImage), context);
     precacheImage(const AssetImage(SplashScreen.heroImage), context);
-    precacheImage(const AssetImage(_fedLogo), context);
-    precacheImage(const AssetImage(_fedLogoWhite), context);
 
     if (_started) return;
     _started = true;
@@ -133,6 +127,7 @@ class _IntroSplashScreenState extends State<IntroSplashScreen>
       );
     }
   }
+
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
@@ -170,8 +165,8 @@ class _IntroSplashScreenState extends State<IntroSplashScreen>
                             // الشعار الحقيقي يظهر فوقه
                             Opacity(
                               opacity: _fill.value,
-                              child: Image.asset(_logoImage,
-                                  fit: BoxFit.contain),
+                              child:
+                                  Image.asset(_logoImage, fit: BoxFit.contain),
                             ),
                           ],
                         ),
@@ -199,8 +194,8 @@ class _IntroSplashScreenState extends State<IntroSplashScreen>
                               Container(
                                 width: 1.5,
                                 height: 28,
-                                margin: const EdgeInsets.symmetric(
-                                    horizontal: 12),
+                                margin:
+                                    const EdgeInsets.symmetric(horizontal: 12),
                                 color: green,
                               ),
                               Text(
@@ -219,57 +214,6 @@ class _IntroSplashScreenState extends State<IntroSplashScreen>
                   ],
                 );
               },
-            ),
-          ),
-
-          // شارة الاعتماد أسفل الشاشة
-          Positioned(
-            left: 24,
-            right: 24,
-            bottom: 0,
-            child: SafeArea(
-              top: false,
-              child: Padding(
-                padding: const EdgeInsets.only(bottom: 32),
-                child: AnimatedBuilder(
-                  animation: _controller,
-                  builder: (context, _) => Opacity(
-                    opacity: _fill.value, // تظهر مع ظهور الشعار
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        SizedBox(
-                          width: 64,
-                          height: 64,
-                          child: ClipOval(
-                            child: Transform.scale(
-                              scale: 1.8, // يكبّر الشعار ويقص الفراغ الشفاف حوله
-                              child: Image.asset(
-                                _fedLogo,
-                                fit: BoxFit.contain,
-                              ),
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: 12),
-                        Flexible(
-                          child: Text(
-                            context.l10n.certifiedBy,
-                            textAlign: TextAlign.start,
-                            style: TextStyle(
-                              fontSize: 13,
-                              height: 1.5,
-                              fontWeight: FontWeight.w600,
-                              color: green,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
             ),
           ),
         ],

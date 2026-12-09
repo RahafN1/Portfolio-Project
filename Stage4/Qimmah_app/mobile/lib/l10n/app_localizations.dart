@@ -1879,6 +1879,24 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تواصل معنا'**
   String get contactUs;
+
+  /// No description provided for @trailSaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمت إضافة المسار للمحفوظات'**
+  String get trailSaved;
+
+  /// No description provided for @trailUnsaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمت إزالة الحفظ'**
+  String get trailUnsaved;
+
+  /// No description provided for @trailUnsavedHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقدرين تضيفينه مرة ثانية'**
+  String get trailUnsavedHint;
 }
 
 class _AppLocalizationsDelegate

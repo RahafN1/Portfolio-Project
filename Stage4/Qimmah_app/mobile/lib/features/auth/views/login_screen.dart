@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-
+import 'package:toastification/toastification.dart';
+import '../../../core/widgets/app_toast.dart';
 import '../../../core/routing/app_router.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/primary_button.dart';
@@ -48,13 +49,14 @@ class _LoginScreenState extends State<LoginScreen> {
       _showMessage(viewModel.errorMessage!);
     }
   }
+
   void _browseAsGuest() {
     context.read<AuthViewModel>().loginAsGuest();
     Navigator.pushReplacementNamed(context, AppRouter.explore);
   }
 
   void _showMessage(String text) {
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
+    showAppToast(context, text, type: ToastificationType.error);
   }
 
   // العنوان الصغير فوق كل حقل

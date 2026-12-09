@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-
+import 'package:toastification/toastification.dart';
 import 'core/units/units_viewmodel.dart';
 import 'core/locale/locale_viewmodel.dart';
 import 'core/network/api_client.dart';
@@ -93,28 +93,31 @@ class _QimmahAppState extends State<QimmahApp> {
       ],
       child: Consumer2<ThemeViewModel, LocaleViewModel>(
         builder: (context, themeVm, localeVm, _) {
-          return MaterialApp(
-            navigatorKey: _navigatorKey,
-            onGenerateTitle: (context) => AppLocalizations.of(context).appName,
-            debugShowCheckedModeBanner: false,
-            theme: AppTheme.lightTheme,
-            darkTheme: AppTheme.darkTheme,
-            themeMode: themeVm.mode,
+          return ToastificationWrapper(
+            child: MaterialApp(
+              navigatorKey: _navigatorKey,
+              onGenerateTitle: (context) =>
+                  AppLocalizations.of(context).appName,
+              debugShowCheckedModeBanner: false,
+              theme: AppTheme.lightTheme,
+              darkTheme: AppTheme.darkTheme,
+              themeMode: themeVm.mode,
 
-            // اتجاه الواجهة (RTL/LTR) يتبع اللغة تلقائياً
-            locale: localeVm.locale,
-            supportedLocales: AppLocalizations.supportedLocales,
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
+              // اتجاه الواجهة (RTL/LTR) يتبع اللغة تلقائياً
+              locale: localeVm.locale,
+              supportedLocales: AppLocalizations.supportedLocales,
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
 
-            routes: AppRouter.routes,
-            onGenerateInitialRoutes: (String initialRoute) {
-              return [
-                MaterialPageRoute(
-                  builder: (context) => const IntroSplashScreen(),
-                  settings: const RouteSettings(name: AppRouter.splash),
-                ),
-              ];
-            },
+              routes: AppRouter.routes,
+              onGenerateInitialRoutes: (String initialRoute) {
+                return [
+                  MaterialPageRoute(
+                    builder: (context) => const IntroSplashScreen(),
+                    settings: const RouteSettings(name: AppRouter.splash),
+                  ),
+                ];
+              },
+            ),
           );
         },
       ),

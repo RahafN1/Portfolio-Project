@@ -490,5 +490,8 @@
   "reportFailed": "We couldn't send your report. Please try again.",
   "reportGuestLogin": "Log in to report a review",
     "privacyPolicy": "Privacy policy",
-  "contactUs": "Contact us"
+  "contactUs": "Contact us",
+    "trailSaved": "Trail added to saved",
+  "trailUnsaved": "Removed from saved",
+  "trailUnsavedHint": "You can save it again anytime"
 }

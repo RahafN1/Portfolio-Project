@@ -504,5 +504,8 @@
   "reportFailed": "ما قدرنا نرسل البلاغ، حاول مرة ثانية",
   "reportGuestLogin": "سجّل دخولك عشان تبلّغ عن تقييم",
   "privacyPolicy": "سياسة الخصوصية",
-  "contactUs": "تواصل معنا"
+  "contactUs": "تواصل معنا",
+    "trailSaved": "تمت إضافة المسار للمحفوظات",
+  "trailUnsaved": "تمت إزالة الحفظ",
+  "trailUnsavedHint": "تقدرين تضيفينه مرة ثانية"
 }

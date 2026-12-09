@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mobile/core/widgets/app_toast.dart';
 import 'package:provider/provider.dart';
 
 import '../../../core/routing/app_router.dart';
@@ -83,9 +84,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
     }
     final ok = await context.read<FavoritesViewModel>().toggleSaved(trail);
     if (!ok && mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(context.l10n.trailsSaveFailed)),
-      );
+      AppToast.success(context, context.l10n.trailSaved);
+      (SnackBar(content: Text(context.l10n.trailsSaveFailed)),);
     }
   }
 
