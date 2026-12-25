@@ -464,6 +464,8 @@ class ProfileScreen extends StatelessWidget {
                   child: TextField(
                     controller: first,
                     inputFormatters: [
+                      FilteringTextInputFormatter.allow(
+                          RegExp(r'[a-zA-Z\u0600-\u06FF\s]')),
                       FilteringTextInputFormatter.deny(RegExp(r'[0-9٠-٩۰-۹]')),
                     ],
                     decoration: InputDecoration(
@@ -476,6 +478,8 @@ class ProfileScreen extends StatelessWidget {
                   child: TextField(
                     controller: last,
                     inputFormatters: [
+                      FilteringTextInputFormatter.allow(
+                          RegExp(r'[a-zA-Z\u0600-\u06FF\s]')),
                       FilteringTextInputFormatter.deny(RegExp(r'[0-9٠-٩۰-۹]')),
                     ],
                     decoration: InputDecoration(
@@ -508,7 +512,10 @@ class ProfileScreen extends StatelessWidget {
                 final auth = context.read<AuthViewModel>();
                 final ok = await auth.updateName(newName);
                 if (!context.mounted) return;
-                Navigator.pop(sheetCtx);
+                if (sheetCtx.mounted &&
+                    (ModalRoute.of(sheetCtx)?.isCurrent ?? false)) {
+                  Navigator.pop(sheetCtx);
+                }
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
                     content: Text(ok

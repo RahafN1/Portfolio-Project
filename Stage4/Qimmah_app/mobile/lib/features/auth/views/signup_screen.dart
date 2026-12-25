@@ -108,6 +108,8 @@ class _SignupScreenState extends State<SignupScreen> {
                         TextField(
                           controller: firstNameController,
                           inputFormatters: [
+                            FilteringTextInputFormatter.allow(
+                                RegExp(r'[a-zA-Z\u0600-\u06FF\s]')),
                             FilteringTextInputFormatter.deny(
                                 RegExp(r'[0-9٠-٩۰-۹]')),
                           ],
@@ -124,6 +126,8 @@ class _SignupScreenState extends State<SignupScreen> {
                         TextField(
                           controller: lastNameController,
                           inputFormatters: [
+                            FilteringTextInputFormatter.allow(
+                                RegExp(r'[a-zA-Z\u0600-\u06FF\s]')),
                             FilteringTextInputFormatter.deny(
                                 RegExp(r'[0-9٠-٩۰-۹]')),
                           ],

@@ -8,6 +8,7 @@ import 'package:latlong2/latlong.dart';
 import 'package:mobile/core/units/units_viewmodel.dart';
 import '../../../core/storage/image_cache.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/widgets/collapsible_section.dart';
 import '../../../core/widgets/guest_login_sheet.dart';
 import '../../auth/viewmodels/auth_viewmodel.dart';
 import '../../favorites/viewmodels/favorites_viewmodel.dart';
@@ -203,9 +204,11 @@ class _DetailsView extends StatelessWidget {
                     ),
                   ],
                   if (trail.safetyTips.isNotEmpty) ...[
-                    const SizedBox(height: 24),
-                    _SectionTitle(context.l10n.trailsSafetyTipsTitle),
-                    SafetyTipsCard(tips: trail.safetyTips),
+                    const SizedBox(height: 16),
+                    CollapsibleSection(
+                      title: context.l10n.trailsSafetyTipsTitle,
+                      child: SafetyTipsCard(tips: trail.safetyTips),
+                    ),
                   ],
                   const SizedBox(height: 24),
                   ReviewsSection(trailName: trail.name),

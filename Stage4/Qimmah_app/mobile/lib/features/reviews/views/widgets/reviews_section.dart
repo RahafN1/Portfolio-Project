@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/widgets/collapsible_section.dart';
 import '../../../../core/widgets/guest_login_sheet.dart';
 import '../../../../l10n/l10n.dart';
 import '../../../auth/viewmodels/auth_viewmodel.dart';
@@ -82,9 +83,7 @@ class ReviewsSection extends StatelessWidget {
     if (!context.mounted) return;
     _toast(
       context,
-      ok
-          ? context.l10n.reviewsDeleted
-          : context.l10n.reviewsDeleteFailed,
+      ok ? context.l10n.reviewsDeleted : context.l10n.reviewsDeleteFailed,
     );
   }
 
@@ -93,70 +92,62 @@ class ReviewsSection extends StatelessWidget {
     final vm = context.watch<ReviewsViewModel>();
     final mine = vm.myReview;
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          children: [
-            Expanded(
-              child: Text(
-                vm.total > 0
-                    ? context.l10n.reviewsTitleWithCount(vm.total)
-                    : context.l10n.reviewsTitle,
-                style:
-                    const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-              ),
-            ),
-            // زر الكتابة يختفي لو كتبت تقييم من قبل
-            if (vm.hasLoaded && mine == null)
-              TextButton.icon(
-                onPressed: () => _onWrite(context),
-                icon: const Icon(Icons.edit_outlined, size: 18),
-                label: Text(context.l10n.reviewsWriteTitle),
-              ),
-          ],
-        ),
-        const SizedBox(height: 6),
-        if (vm.isLoading)
-          const Padding(
-            padding: EdgeInsets.symmetric(vertical: 16),
-            child: Center(child: CircularProgressIndicator()),
-          )
-        else if (vm.errorMessage != null && vm.reviews.isEmpty)
-          Row(
-            children: [
-              Text(
-                vm.errorMessage!,
-                style: const TextStyle(color: AppColors.grey, fontSize: 14),
-              ),
-              TextButton(
-                onPressed: vm.retry,
-                child: Text(context.l10n.reviewsRetry),
-              ),
-            ],
-          )
-        else if (vm.reviews.isEmpty)
-          Text(
-            context.l10n.reviewsEmpty,
-            style: const TextStyle(color: AppColors.grey, fontSize: 14),
-          )
-        else ...[
-          // تقييمي أول القائمة
-          if (mine != null)
-            ReviewTile(
-              review: mine,
-              isMine: true,
-              onEdit: () => _onEdit(context, mine),
-              onDelete: () => _onDelete(context, mine),
-            ),
-          for (final review in vm.reviews)
-              if (review.id != mine?.id)
+    return CollapsibleSection(
+      title: vm.total > 0
+          ? context.l10n.reviewsTitleWithCount(vm.total)
+          : context.l10n.reviewsTitle,
+      // زر الكتابة يختفي لو كتبت تقييم من قبل
+      action: vm.hasLoaded && mine == null
+          ? TextButton.icon(
+              onPressed: () => _onWrite(context),
+              icon: const Icon(Icons.edit_outlined, size: 18),
+              label: Text(context.l10n.reviewsWriteTitle),
+            )
+          : null,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (vm.isLoading)
+            const Padding(
+              padding: EdgeInsets.symmetric(vertical: 16),
+              child: Center(child: CircularProgressIndicator()),
+            )
+          else if (vm.errorMessage != null && vm.reviews.isEmpty)
+            Row(
+              children: [
+                Text(
+                  vm.errorMessage!,
+                  style: const TextStyle(color: AppColors.grey, fontSize: 14),
+                ),
+                TextButton(
+                  onPressed: vm.retry,
+                  child: Text(context.l10n.reviewsRetry),
+                ),
+              ],
+            )
+          else if (vm.reviews.isEmpty)
+            Text(
+              context.l10n.reviewsEmpty,
+              style: const TextStyle(color: AppColors.grey, fontSize: 14),
+            )
+          else ...[
+            // تقييمي أول القائمة
+            if (mine != null)
               ReviewTile(
-                review: review,
-                onReport: () => _onReport(context, review),
+                review: mine,
+                isMine: true,
+                onEdit: () => _onEdit(context, mine),
+                onDelete: () => _onDelete(context, mine),
               ),
+            for (final review in vm.reviews)
+              if (review.id != mine?.id)
+                ReviewTile(
+                  review: review,
+                  onReport: () => _onReport(context, review),
+                ),
+          ],
         ],
-      ],
+      ),
     );
   }
 }
