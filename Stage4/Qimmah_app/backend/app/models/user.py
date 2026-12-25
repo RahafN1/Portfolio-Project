@@ -1,8 +1,9 @@
+import hashlib
 import re
 import secrets
 from datetime import datetime, timedelta, timezone
 
-from flask_jwt_extended import create_access_token
+from flask_jwt_extended import create_access_token, create_refresh_token
 from werkzeug.security import check_password_hash, generate_password_hash
 
 from app.errors import APIError
@@ -94,7 +95,15 @@ class User(_OtpMixin, db.Model):
         """JWT valid for 24 hours (set in config.py), with the role inside."""
         return create_access_token(identity=str(self.id),
                                    additional_claims={"role": self.role})
+    def password_version(self):
+        """Changes with the password, so old refresh tokens stop working."""
+        return hashlib.sha256(self.password.encode()).hexdigest()[:16]
 
+    def create_refresh_token(self):
+        """JWT valid for 30 days, only usable on /api/auth/refresh."""
+        return create_refresh_token(identity=str(self.id),
+                                    additional_claims={"pv": self.password_version()})
+    
     @staticmethod
     def _clean_email(email):
         return _text(email).strip().lower()

@@ -1,5 +1,7 @@
 from flask import Blueprint, jsonify, request
-from flask_jwt_extended import get_jwt, get_jwt_identity, jwt_required
+from flask_jwt_extended import decode_token, get_jwt, get_jwt_identity, jwt_required
+from flask_jwt_extended.exceptions import JWTExtendedException
+from jwt import PyJWTError
 
 from app.errors import APIError
 from app.extensions import db
@@ -89,8 +91,9 @@ def verify_email():
     """
     data = _body()
     user, token = User.verify_email(data.get("email"), data.get("code"))
-    return jsonify({"token": token, "user": user.to_dict()}), 200
-
+    return jsonify({"token": token,
+                    "refresh_token": user.create_refresh_token(),
+                    "user": user.to_dict()}), 200
 
 @auth_bp.post("/resend-code")
 def resend_code():
@@ -157,8 +160,48 @@ def login():
     """
     data = _body()
     user, token = User.login(data.get("email"), data.get("password"))
-    return jsonify({"token": token, "user": user.to_dict()}), 200
+    return jsonify({"token": token,
+                    "refresh_token": user.create_refresh_token(),
+                    "user": user.to_dict()}), 200
 
+@auth_bp.post("/refresh")
+@jwt_required(refresh=True)
+def refresh():
+    """
+    Get a new access token using the refresh token
+    ---
+    tags:
+      - Auth
+    security:
+      - Bearer: []
+    responses:
+      200:
+        description: New access token
+      401:
+        description: Refresh token missing, expired or revoked
+      403:
+        description: Account suspended
+    """
+    user = db.session.get(User, int(get_jwt_identity()))
+    if user is None or get_jwt().get("pv") != user.password_version():
+        raise APIError("Session expired, please log in again", 401)
+    if user.is_suspended:
+        raise APIError("Account suspended", 403)
+    return jsonify({"token": user.create_token()}), 200
+
+
+def _revoke_refresh_token(token):
+    """Block the refresh token sent with logout, if it belongs to this user."""
+    if not isinstance(token, str) or not token:
+        return
+    try:
+        claims = decode_token(token)
+    except (PyJWTError, JWTExtendedException):
+        return  # expired or invalid: it can't be used anyway
+    if claims["type"] != "refresh" or claims["sub"] != get_jwt_identity():
+        return
+    if not TokenBlocklist.query.filter_by(jti=claims["jti"]).first():
+        db.session.add(TokenBlocklist(jti=claims["jti"]))
 
 @auth_bp.post("/logout")
 @jwt_required()
@@ -170,6 +213,15 @@ def logout():
       - Auth
     security:
       - Bearer: []
+    parameters:
+      - in: body
+        name: body
+        required: false
+        schema:
+          type: object
+          properties:
+            refresh_token:
+              type: string
     responses:
       200:
         description: Logged out successfully
@@ -178,6 +230,7 @@ def logout():
     """
     jti = get_jwt()["jti"]
     db.session.add(TokenBlocklist(jti=jti))
+    _revoke_refresh_token(_body().get("refresh_token"))
     db.session.commit()
     return jsonify({"message": "Logged out successfully"}), 200
 

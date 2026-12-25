@@ -13,6 +13,7 @@ class Config:
     SQLALCHEMY_ENGINE_OPTIONS = {"pool_pre_ping": True, "pool_recycle": 280}
     JWT_SECRET_KEY = os.environ.get("JWT_SECRET", "change-me")
     JWT_ACCESS_TOKEN_EXPIRES = timedelta(hours=24)  # Stage 3: tokens expire after 24h
+    JWT_REFRESH_TOKEN_EXPIRES = timedelta(days=30)  # stay logged in for 30 days
     JSON_AS_ASCII = False  # return Arabic text as-is
     JSON_SORT_KEYS = False
 
