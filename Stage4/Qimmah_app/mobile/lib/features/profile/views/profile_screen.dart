@@ -2,7 +2,7 @@ import 'package:flutter/material.dart'; // عناصر الواجهة
 import 'package:provider/provider.dart'; // نقرأ الـ ViewModels
 import 'package:url_launcher/url_launcher.dart';
 import 'package:mobile/core/units/units_viewmodel.dart';
-
+import 'package:flutter/services.dart';
 import '../../../core/routing/app_router.dart'; // أسماء الصفحات
 import '../../../core/theme/app_colors.dart'; // الألوان
 import '../../../core/theme/theme_viewmodel.dart'; // الوضع الداكن
@@ -284,14 +284,13 @@ class ProfileScreen extends StatelessWidget {
               label: Text(AppLocalizations.of(context).logout),
             ),
             const SizedBox(height: 8),
-            TextButton.icon(
+            TextButton(
               style: TextButton.styleFrom(
                 foregroundColor: Colors.red.shade700,
                 minimumSize: const Size.fromHeight(44),
               ),
               onPressed: () => _confirmDeleteAccount(context),
-              icon: const Icon(Icons.delete_forever_outlined),
-              label: Text(AppLocalizations.of(context).deleteAccount),
+              child: Text(AppLocalizations.of(context).deleteAccount),
             ),
           ] else ...[
             // الزائر: نفس الترتيب القديم
@@ -464,6 +463,9 @@ class ProfileScreen extends StatelessWidget {
                 Expanded(
                   child: TextField(
                     controller: first,
+                    inputFormatters: [
+                      FilteringTextInputFormatter.deny(RegExp(r'[0-9٠-٩۰-۹]')),
+                    ],
                     decoration: InputDecoration(
                       labelText: AppLocalizations.of(context).firstName,
                     ),
@@ -473,6 +475,9 @@ class ProfileScreen extends StatelessWidget {
                 Expanded(
                   child: TextField(
                     controller: last,
+                    inputFormatters: [
+                      FilteringTextInputFormatter.deny(RegExp(r'[0-9٠-٩۰-۹]')),
+                    ],
                     decoration: InputDecoration(
                       labelText: AppLocalizations.of(context).lastName,
                     ),
@@ -487,7 +492,6 @@ class ProfileScreen extends StatelessWidget {
               textDirection: TextDirection.ltr,
               decoration: InputDecoration(
                 labelText: AppLocalizations.of(context).email,
-                helperText: AppLocalizations.of(context).emailCannotChange,
               ),
             ),
             const SizedBox(height: 20),

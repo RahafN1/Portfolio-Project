@@ -123,6 +123,8 @@ class User(_OtpMixin, db.Model):
         password = _text(password)
         if not name:
             raise APIError("Name is required", 400)
+        if any(c.isdigit() for c in name):
+            raise APIError("Name cannot contain numbers", 400)
         check_clean(name)
         if not EMAIL_PATTERN.match(email):
             raise APIError("Invalid email", 400)
@@ -213,6 +215,8 @@ class User(_OtpMixin, db.Model):
         name = _text(name).strip()
         if not name:
             raise APIError("Name is required", 400)
+        if any(c.isdigit() for c in name):
+            raise APIError("Name cannot contain numbers", 400)
 
         self.name = check_clean(name)
         db.session.commit()

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-
+import 'package:flutter/services.dart';
 import '../../../core/routing/app_router.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/primary_button.dart';
@@ -28,7 +28,10 @@ class _SignupScreenState extends State<SignupScreen> {
     final email = emailController.text.trim();
     final password = passwordController.text;
 
-    if (firstName.isEmpty || lastName.isEmpty || email.isEmpty || password.isEmpty) {
+    if (firstName.isEmpty ||
+        lastName.isEmpty ||
+        email.isEmpty ||
+        password.isEmpty) {
       _showMessage(context.l10n.authFillAllFields);
       return;
     }
@@ -102,7 +105,13 @@ class _SignupScreenState extends State<SignupScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         _label(context.l10n.firstName),
-                        TextField(controller: firstNameController),
+                        TextField(
+                          controller: firstNameController,
+                          inputFormatters: [
+                            FilteringTextInputFormatter.deny(
+                                RegExp(r'[0-9٠-٩۰-۹]')),
+                          ],
+                        ),
                       ],
                     ),
                   ),
@@ -112,7 +121,13 @@ class _SignupScreenState extends State<SignupScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         _label(context.l10n.lastName),
-                        TextField(controller: lastNameController),
+                        TextField(
+                          controller: lastNameController,
+                          inputFormatters: [
+                            FilteringTextInputFormatter.deny(
+                                RegExp(r'[0-9٠-٩۰-۹]')),
+                          ],
+                        ),
                       ],
                     ),
                   ),
@@ -147,7 +162,8 @@ class _SignupScreenState extends State<SignupScreen> {
                 padding: const EdgeInsets.only(top: 6),
                 child: Text(
                   context.l10n.authPasswordHint,
-                  style: const TextStyle(color: AppColors.primary, fontSize: 12),
+                  style:
+                      const TextStyle(color: AppColors.primary, fontSize: 12),
                 ),
               ),
               const SizedBox(height: 24),
