@@ -4,6 +4,7 @@
 17. POST   /api/trails/{id}/reviews   🔒  (done)
 18. PUT    /api/reviews/{id}          🔒  owner only (done)
 19. DELETE /api/reviews/{id}          🔒  owner only (done)
+    POST   /api/reviews/{id}/images   🔒  owner only, up to 3 photos
 
 The blueprint is registered with url_prefix="/api" in app/__init__.py.
 """
@@ -16,6 +17,11 @@ from app.models.review import Review
 from app.models.review_report import ReviewReport
 from app.models.trail import Trail
 from app.models.user import User
+from app.services.cloudinary_service import (
+    delete_review_images,
+    upload_review_image,
+    validate_review_image,
+)
 from app.utils.decorators import login_required
 
 reviews_bp = Blueprint("reviews", __name__)
@@ -178,6 +184,11 @@ def update_review(current_user, review_id):
             comment:
               type: string
               example: مسار جميل لكنه مزدحم في الإجازات
+            images:
+              type: array
+              description: The photo URLs to keep (missing ones are removed)
+              items:
+                type: string
     responses:
       200:
         description: The updated review
@@ -193,8 +204,11 @@ def update_review(current_user, review_id):
     data = request.get_json(silent=True) or {}
 
     # لازم يرسل شي واحد على الأقل يتعدل
-    if "rating" not in data and "comment" not in data:
-        raise APIError("Send rating or comment to update", 400)
+    if not any(key in data for key in ("rating", "comment", "images")):
+        raise APIError("Send rating, comment or images to update", 400)
+
+    # الصور اللي انحذفت من التقييم نحذفها بعد من Cloudinary
+    before = Review.get_review(review_id).image_list
 
     # update_review (في الـ model) يتأكد إنه صاحب التقييم
     review = Review.update_review(
@@ -202,7 +216,9 @@ def update_review(current_user, review_id):
         current_user.id,
         rating=data.get("rating"),
         comment=data.get("comment"),
+        images=data.get("images"),
     )
+    delete_review_images([url for url in before if url not in review.image_list])
     return jsonify(review.to_dict()), 200
 
 
@@ -232,9 +248,70 @@ def delete_review(current_user, review_id):
       404:
         description: Review not found
     """
+    images = Review.get_review(review_id).image_list
+
     # delete_review (في الـ model) يتأكد إنه صاحب التقييم
     Review.delete_review(review_id, current_user.id)
+    delete_review_images(images)
     return "", 204
+
+
+# ---------- Review photos ----------
+
+@reviews_bp.post("/reviews/<int:review_id>/images")
+@login_required
+def add_review_images(current_user, review_id):
+    """Add photos to your own review (max 3 per review, 5 MB each).
+    ---
+    tags:
+      - Reviews
+    security:
+      - Bearer: []
+    consumes:
+      - multipart/form-data
+    parameters:
+      - in: path
+        name: review_id
+        type: integer
+        required: true
+      - in: formData
+        name: images
+        type: array
+        items:
+          type: file
+        collectionFormat: multi
+        required: true
+        description: One or more JPEG, PNG or WebP photos
+    responses:
+      200:
+        description: The updated review, with all its photos
+      400:
+        description: No files, bad file type, too big, or more than 3 photos
+      401:
+        description: Missing or expired token
+      403:
+        description: Not the review's owner
+      404:
+        description: Review not found
+    """
+    files = [f for f in request.files.getlist("images") if f and f.filename]
+    if not files:
+        raise APIError("images must be sent as files", 400)
+
+    # نتأكد من صاحب التقييم وعدد الصور ونوعها وحجمها قبل ما نرفع أي شي
+    Review.check_image_slots(review_id, current_user.id, len(files))
+    for file in files:
+        validate_review_image(file)
+
+    urls = []
+    try:
+        for file in files:
+            urls.append(upload_review_image(file))
+        review = Review.add_images(review_id, current_user.id, urls)
+    except Exception:
+        delete_review_images(urls)  # ما نخلي صور يتيمة على Cloudinary
+        raise
+    return jsonify(review.to_dict()), 200
 
 
 # ---------- Report a review ----------
