@@ -12,6 +12,7 @@ from app.services.email_service import send_otp_email
 from app.services.content_filter import check_clean
 
 EMAIL_PATTERN = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+USERNAME_PATTERN = re.compile(r"^[a-z0-9_]{3,30}$")
 MIN_PASSWORD_LENGTH = 8
 OTP_LIFETIME = timedelta(minutes=10)
 OTP_MAX_ATTEMPTS = 5
@@ -49,6 +50,7 @@ class PendingUser(_OtpMixin, db.Model):
 
     id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String(100), nullable=False)
+    username = db.Column(db.String(30), nullable=True)
     email = db.Column(db.String(255), unique=True, nullable=False)
     password = db.Column(db.String(255), nullable=False)
     otp_code_hash = db.Column("otpCodeHash", db.String(255))
@@ -57,7 +59,8 @@ class PendingUser(_OtpMixin, db.Model):
 
     def to_dict(self):
         """Same shape as User.to_dict(), so the API response does not change."""
-        return {"id": self.id, "name": self.name, "email": self.email, "role": "user"}
+        return {"id": self.id, "name": self.name, "username": self.username,
+                "email": self.email, "role": "user"}
 
     @classmethod
     def purge_expired(cls):
@@ -74,6 +77,7 @@ class User(_OtpMixin, db.Model):
     # ---------- Attributes ----------
     id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String(100), nullable=False)
+    username = db.Column(db.String(30), unique=True, nullable=True)
     email = db.Column(db.String(255), unique=True, nullable=False)
     password = db.Column(db.String(255), nullable=False)
     role = db.Column(db.Enum("user", "admin"), nullable=False, default="user")
@@ -89,7 +93,8 @@ class User(_OtpMixin, db.Model):
     # ---------- Helpers ----------
     def to_dict(self):
         """The user object returned by the API (password and OTP never included)."""
-        return {"id": self.id, "name": self.name, "email": self.email, "role": self.role}
+        return {"id": self.id, "name": self.name, "username": self.username,
+                "email": self.email, "role": self.role}
 
     def create_token(self):
         """JWT valid for 24 hours (set in config.py), with the role inside."""
@@ -124,17 +129,23 @@ class User(_OtpMixin, db.Model):
 
     # ---------- Methods (UML) ----------
     @classmethod
-    def register(cls, name, email, password):
+    def register(cls, name, email, password, username=None):
         """UML: register() — save the sign-up as pending and send a code.
         Nothing is added to the users table until the code is confirmed."""
         name = _text(name).strip()
         email = cls._clean_email(email)
         password = _text(password)
+        # Optional for now, so older app versions can still sign up.
+        username = _text(username).strip().lower() or None
         if not name:
             raise APIError("Name is required", 400)
         if any(c.isdigit() for c in name):
             raise APIError("Name cannot contain numbers", 400)
         check_clean(name)
+        if username:
+            if not USERNAME_PATTERN.fullmatch(username):
+                raise APIError("Username must be 3-30 letters, numbers or _", 400)
+            check_clean(username)
         if not EMAIL_PATTERN.match(email):
             raise APIError("Invalid email", 400)
         cls._validate_password(password)
@@ -144,6 +155,8 @@ class User(_OtpMixin, db.Model):
         existing = User.query.filter_by(email=email).first()
         if existing and existing.is_verified:
             raise APIError("Email already registered", 409)
+        if username and User.query.filter_by(username=username).first():
+            raise APIError("Username already taken", 409)
         if existing:
             # Old unverified row from before pending_users existed.
             db.session.delete(existing)
@@ -154,6 +167,7 @@ class User(_OtpMixin, db.Model):
             pending = PendingUser(email=email)
             db.session.add(pending)
         pending.name = name
+        pending.username = username
         pending.password = generate_password_hash(password)
 
         code = pending._new_otp()
@@ -179,7 +193,10 @@ class User(_OtpMixin, db.Model):
             db.session.commit()
             raise APIError("Wrong verification code", 400)
 
-        user = User(name=pending.name, email=pending.email,
+        if pending.username and User.query.filter_by(username=pending.username).first():
+            raise APIError("Username already taken, please register again", 409)
+
+        user = User(name=pending.name, email=pending.email, username=pending.username,
                     password=pending.password, is_verified=True)
         db.session.add(user)
         db.session.delete(pending)
@@ -203,11 +220,16 @@ class User(_OtpMixin, db.Model):
         send_otp_email(pending.email, code)
 
     @classmethod
-    def login(cls, email, password):
-        """UML: login() — on success return (user, token)."""
-        user = User.query.filter_by(email=cls._clean_email(email)).first()
+    def login(cls, identifier, password):
+        """UML: login() — by email or username; on success return (user, token)."""
+        identifier = _text(identifier).strip().lower()
+        user = None
+        if "@" in identifier:  # usernames can't contain @
+            user = User.query.filter_by(email=identifier).first()
+        elif identifier:
+            user = User.query.filter_by(username=identifier).first()
         if user is None or not check_password_hash(user.password, _text(password)):
-            raise APIError("Invalid email or password", 401)
+            raise APIError("Invalid email, username or password", 401)
         if not user.is_verified:
             raise APIError("Email not verified", 403)
         if user.is_suspended:

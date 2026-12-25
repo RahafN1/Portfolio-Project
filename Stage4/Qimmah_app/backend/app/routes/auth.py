@@ -38,6 +38,9 @@ def register():
             name:
               type: string
               example: Sara
+            username:
+              type: string
+              example: sara_1
             email:
               type: string
               example: sara@example.com
@@ -50,10 +53,11 @@ def register():
       400:
         description: Missing or invalid data
       409:
-        description: Email already registered
+        description: Email already registered or username taken
     """
     data = _body()
-    user = User.register(data.get("name"), data.get("email"), data.get("password"))
+    user = User.register(data.get("name"), data.get("email"),
+                         data.get("password"), data.get("username"))
     return jsonify({"message": "Verification code sent to your email",
                     "user": user.to_dict()}), 201
 
@@ -141,12 +145,13 @@ def login():
         schema:
           type: object
           required:
-            - email
+            - identifier
             - password
           properties:
-            email:
+            identifier:
               type: string
-              example: sara@example.com
+              description: Email or username
+              example: sara_1
             password:
               type: string
               example: Pass1234
@@ -159,7 +164,8 @@ def login():
         description: Email not verified or account suspended
     """
     data = _body()
-    user, token = User.login(data.get("email"), data.get("password"))
+    user, token = User.login(data.get("identifier") or data.get("email"),
+                             data.get("password"))
     return jsonify({"token": token,
                     "refresh_token": user.create_refresh_token(),
                     "user": user.to_dict()}), 200
