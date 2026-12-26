@@ -23,13 +23,29 @@ class AuthViewModel extends ChangeNotifier {
   Future<bool> checkSavedLogin() async {
     user = await repository.getSavedUser();
     notifyListeners();
+    if (user != null &&
+        (user!.username == null || user!.canChangeUsername == null)) {
+      _refreshUser();
+    }
     return user != null;
   }
 
-  Future<bool> register(String name, String email, String password) async {
+  Future<void> _refreshUser() async {
+    try {
+      final fresh = await repository.fetchMe();
+      if (user == null) return; // طلع من الحساب أثناء الطلب
+      user = fresh;
+      notifyListeners();
+    } catch (_) {
+      // بدون نت: نكمل بالبيانات المحفوظة ونحاول المرة الجاية
+    }
+  }
+
+  Future<bool> register(
+      String name, String username, String email, String password) async {
     _startLoading();
     try {
-      await repository.register(name, email, password);
+      await repository.register(name, username, email, password);
       emailToVerify = email;
       _stopLoading();
       return true;
@@ -62,6 +78,7 @@ class AuthViewModel extends ChangeNotifier {
       return false;
     }
   }
+
   Future<bool> forgotPassword(String email) async {
     _startLoading();
     try {
@@ -87,10 +104,11 @@ class AuthViewModel extends ChangeNotifier {
       return false;
     }
   }
-  Future<bool> login(String email, String password) async {
+
+  Future<bool> login(String identifier, String password) async {
     _startLoading();
     try {
-      user = await repository.login(email, password);
+      user = await repository.login(identifier, password);
       _stopLoading();
       return true;
     } catch (e) {
@@ -112,6 +130,24 @@ class AuthViewModel extends ChangeNotifier {
     }
   }
 
+  Future<bool> updateUsername(String username) async {
+    _startLoading();
+    try {
+      user = await repository.updateUsername(username);
+      _stopLoading();
+      return true;
+    } catch (e) {
+      if (e is ApiException && e.statusCode == 409) {
+        errorMessage = L10n.tr.usernameTaken;
+        isLoading = false;
+        notifyListeners();
+      } else {
+        _showError(e);
+      }
+      return false;
+    }
+  }
+
   // الضيف ما يكلم السيرفر، بس نعطيه اسم "ضيف"
   void loginAsGuest() {
     user = User(id: 0, name: L10n.tr.authGuestName, email: '', role: 'guest');
@@ -123,7 +159,7 @@ class AuthViewModel extends ChangeNotifier {
     user = null;
     notifyListeners();
   }
-  
+
   Future<bool> deleteAccount() async {
     try {
       await repository.deleteAccount();

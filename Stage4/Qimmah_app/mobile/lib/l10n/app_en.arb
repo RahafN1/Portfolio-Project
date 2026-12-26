@@ -232,7 +232,7 @@
   "coreNotNow": "Not now",
   "authGuestName": "Guest",
   "authCheckConnection": "Check your internet connection",
-  "authFillEmailPassword": "Enter your email and password",
+  "authFillEmailPassword": "Enter your email or username and password",
   "authLoginTitle": "Welcome back",
   "authLoginSubtitle": "Log in to save your trails and rate them.",
   "authPassword": "Password",
@@ -495,5 +495,11 @@
   "trailUnsaved": "Removed from saved",
   "trailUnsavedHint": "You can save it again anytime",
     "reviewsAddPhotos": "Add photos",
-  "reviewsPhotosFailed": "Your review was saved, but the photos didn't upload. Try adding them by editing it."
+  "reviewsPhotosFailed": "Your review was saved, but the photos didn't upload. Try adding them by editing it.",
+  "username": "Username",
+  "emailOrUsername": "Email or username",
+  "usernameRules": "3-30 characters, starts with a letter, then letters, numbers or _",
+  "changeUsername": "Change username",
+  "changeUsernameWarning": "You can change it only once, so check it before saving.",
+  "usernameTaken": "That username is taken, try another one"
 }

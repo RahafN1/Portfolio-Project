@@ -545,7 +545,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authCheckConnection => 'Check your internet connection';
 
   @override
-  String get authFillEmailPassword => 'Enter your email and password';
+  String get authFillEmailPassword =>
+      'Enter your email or username and password';
 
   @override
   String get authLoginTitle => 'Welcome back';
@@ -1033,4 +1034,24 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get reviewsPhotosFailed =>
       'Your review was saved, but the photos didn\'t upload. Try adding them by editing it.';
+
+  @override
+  String get username => 'Username';
+
+  @override
+  String get emailOrUsername => 'Email or username';
+
+  @override
+  String get usernameRules =>
+      '3-30 characters, starts with a letter, then letters, numbers or _';
+
+  @override
+  String get changeUsername => 'Change username';
+
+  @override
+  String get changeUsernameWarning =>
+      'You can change it only once, so check it before saving.';
+
+  @override
+  String get usernameTaken => 'That username is taken, try another one';
 }

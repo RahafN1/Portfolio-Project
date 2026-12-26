@@ -11,6 +11,7 @@ import '../../favorites/viewmodels/favorites_viewmodel.dart'; // أرقام مس
 import '../../../core/locale/locale_viewmodel.dart';
 import '../../../l10n/l10n.dart';
 import '../../../core/constants/api_endpoints.dart';
+import 'change_username_dialog.dart';
 
 // صفحة حسابي: زائر أو مسجّلة
 class ProfileScreen extends StatelessWidget {
@@ -249,7 +250,8 @@ class ProfileScreen extends StatelessWidget {
           const SizedBox(height: 16),
 
           if (loggedIn) ...[
-            _userCard(context, user.name, user.email), // الاسم والإيميل
+            _userCard(context, user.name, user.username,
+                user.email), // الاسم واليوزر والإيميل
             const SizedBox(height: 12),
             _stats(context), // الإحصائيات
             const SizedBox(height: 20),
@@ -266,6 +268,24 @@ class ProfileScreen extends StatelessWidget {
               trailing: const Icon(Icons.chevron_right),
               onTap: () => _editSheet(context, user.name, user.email),
             ),
+
+            // تغيير اليوزر يظهر بس للي ما غيره قبل
+            if (user.canChangeUsername == true) ...[
+              const SizedBox(height: 8),
+              ListTile(
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14),
+                  side: const BorderSide(color: AppColors.border),
+                ),
+                leading: const Icon(Icons.alternate_email),
+                title: Text(AppLocalizations.of(context).changeUsername),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => showDialog(
+                  context: context,
+                  builder: (_) => const ChangeUsernameDialog(),
+                ),
+              ),
+            ],
 
             // وحدة المسافة تحت تعديل الملف مباشرة
             const SizedBox(height: 8),
@@ -350,7 +370,8 @@ class ProfileScreen extends StatelessWidget {
   }
 
   // بطاقة المسجّلة
-  Widget _userCard(BuildContext context, String name, String email) {
+  Widget _userCard(
+      BuildContext context, String name, String? username, String email) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -377,6 +398,13 @@ class ProfileScreen extends StatelessWidget {
                 Text(name,
                     style: const TextStyle(
                         fontSize: 18, fontWeight: FontWeight.bold)),
+                if (username != null) ...[
+                  const SizedBox(height: 2),
+                  Text('@$username',
+                      textDirection: TextDirection.ltr,
+                      style: const TextStyle(
+                          fontSize: 14, fontWeight: FontWeight.w600)),
+                ],
                 const SizedBox(height: 2),
                 Text(email,
                     textDirection: TextDirection.ltr,

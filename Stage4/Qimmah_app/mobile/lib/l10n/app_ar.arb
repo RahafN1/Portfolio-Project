@@ -246,7 +246,7 @@
   "coreNotNow": "ليس الآن",
   "authGuestName": "ضيف",
   "authCheckConnection": "تأكد من اتصالك بالإنترنت",
-  "authFillEmailPassword": "عبّ الإيميل وكلمة المرور",
+  "authFillEmailPassword": "عبّ الإيميل أو اليوزر وكلمة المرور",
   "authLoginTitle": "أهلًا من جديد",
   "authLoginSubtitle": "سجّل دخولك عشان تحفظ مساراتك وتقيّمها.",
   "authPassword": "كلمة المرور",
@@ -509,5 +509,11 @@
   "trailUnsaved": "تمت إزالة الحفظ",
   "trailUnsavedHint": "تقدرين تضيفينه مرة ثانية",
     "reviewsAddPhotos": "إضافة صور",
-  "reviewsPhotosFailed": "انحفظ تقييمك بس الصور ما انرفعت، جرّب تضيفها من التعديل"
+  "reviewsPhotosFailed": "انحفظ تقييمك بس الصور ما انرفعت، جرّب تضيفها من التعديل",
+  "username": "اسم المستخدم",
+  "emailOrUsername": "الإيميل أو اسم المستخدم",
+  "usernameRules": "من 3 إلى 30، يبدأ بحرف إنجليزي، وبعده حروف أو أرقام أو _",
+  "changeUsername": "تغيير اسم المستخدم",
+  "changeUsernameWarning": "تقدر تغيره مرة وحدة بس، فتأكد منه قبل الحفظ.",
+  "usernameTaken": "اسم المستخدم محجوز، جرب غيره"
 }

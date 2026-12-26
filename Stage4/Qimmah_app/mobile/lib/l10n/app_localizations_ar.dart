@@ -516,7 +516,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get authCheckConnection => 'تأكد من اتصالك بالإنترنت';
 
   @override
-  String get authFillEmailPassword => 'عبّ الإيميل وكلمة المرور';
+  String get authFillEmailPassword => 'عبّ الإيميل أو اليوزر وكلمة المرور';
 
   @override
   String get authLoginTitle => 'أهلًا من جديد';
@@ -1003,4 +1003,24 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get reviewsPhotosFailed =>
       'انحفظ تقييمك بس الصور ما انرفعت، جرّب تضيفها من التعديل';
+
+  @override
+  String get username => 'اسم المستخدم';
+
+  @override
+  String get emailOrUsername => 'الإيميل أو اسم المستخدم';
+
+  @override
+  String get usernameRules =>
+      'من 3 إلى 30، يبدأ بحرف إنجليزي، وبعده حروف أو أرقام أو _';
+
+  @override
+  String get changeUsername => 'تغيير اسم المستخدم';
+
+  @override
+  String get changeUsernameWarning =>
+      'تقدر تغيره مرة وحدة بس، فتأكد منه قبل الحفظ.';
+
+  @override
+  String get usernameTaken => 'اسم المستخدم محجوز، جرب غيره';
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:toastification/toastification.dart';
 import '../../../core/widgets/app_toast.dart';
@@ -35,6 +36,7 @@ class _LoginScreenState extends State<LoginScreen> {
     if (!mounted) return;
 
     if (success) {
+      TextInput.finishAutofillContext(); // يطلع سؤال حفظ كلمة المرور
       if (viewModel.isAdmin) {
         // نمسح كل الصفحات اللي قبلها، فما فيه رجوع لواجهة اليوزر
         Navigator.pushNamedAndRemoveUntil(
@@ -73,113 +75,122 @@ class _LoginScreenState extends State<LoginScreen> {
 
     return Scaffold(
       body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(20),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              const AuthHeader(),
+        // يخلي آيفون يعرض حفظ كلمة المرور وتعبئتها
+        child: AutofillGroup(
+          // ما نحفظ إلا لما ينجح الطلب
+          onDisposeAction: AutofillContextAction.cancel,
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const AuthHeader(),
 
-              Text(
-                context.l10n.authLoginTitle,
-                style: const TextStyle(
-                  fontSize: 24,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.primary,
-                ),
-              ),
-              Text(
-                context.l10n.authLoginSubtitle,
-                style: const TextStyle(color: AppColors.grey),
-              ),
-
-              _label(context.l10n.email),
-              TextField(
-                controller: emailController,
-                keyboardType: TextInputType.emailAddress,
-                textDirection: TextDirection.ltr,
-                decoration: const InputDecoration(hintText: 'name@example.com'),
-              ),
-
-              _label(context.l10n.authPassword),
-              TextField(
-                controller: passwordController,
-                obscureText: hidePassword,
-                textDirection: TextDirection.ltr,
-                decoration: InputDecoration(
-                  // زر العين يظهر ويخفي كلمة المرور
-                  suffixIcon: IconButton(
-                    icon: Icon(hidePassword
-                        ? Icons.visibility_outlined
-                        : Icons.visibility_off_outlined),
-                    onPressed: () {
-                      setState(() => hidePassword = !hidePassword);
-                    },
+                Text(
+                  context.l10n.authLoginTitle,
+                  style: const TextStyle(
+                    fontSize: 24,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.primary,
                   ),
                 ),
-              ),
+                Text(
+                  context.l10n.authLoginSubtitle,
+                  style: const TextStyle(color: AppColors.grey),
+                ),
 
-              // رابط نسيت كلمة المرور
-              Align(
-                alignment: AlignmentDirectional.centerEnd,
-                child: TextButton(
-                  onPressed: () =>
-                      Navigator.pushNamed(context, AppRouter.forgotPassword),
-                  child: Text(
-                    context.l10n.authForgotPassword,
-                    style: const TextStyle(
-                      color: AppColors.primary,
-                      fontWeight: FontWeight.bold,
+                _label(context.l10n.emailOrUsername),
+                TextField(
+                  controller: emailController,
+                  autofillHints: const [AutofillHints.username],
+                  keyboardType: TextInputType.emailAddress,
+                  autocorrect: false,
+                  textDirection: TextDirection.ltr,
+                  decoration: const InputDecoration(
+                      hintText: 'name@example.com / username'),
+                ),
+
+                _label(context.l10n.authPassword),
+                TextField(
+                  controller: passwordController,
+                  autofillHints: const [AutofillHints.password],
+                  obscureText: hidePassword,
+                  textDirection: TextDirection.ltr,
+                  decoration: InputDecoration(
+                    // زر العين يظهر ويخفي كلمة المرور
+                    suffixIcon: IconButton(
+                      icon: Icon(hidePassword
+                          ? Icons.visibility_outlined
+                          : Icons.visibility_off_outlined),
+                      onPressed: () {
+                        setState(() => hidePassword = !hidePassword);
+                      },
                     ),
                   ),
                 ),
-              ),
-              const SizedBox(height: 12),
-              PrimaryButton(
-                text: context.l10n.login,
-                isLoading: viewModel.isLoading,
-                onPressed: _login,
-              ),
-              const SizedBox(height: 12),
 
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(context.l10n.authNoAccount),
-                  TextButton(
+                // رابط نسيت كلمة المرور
+                Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: TextButton(
                     onPressed: () =>
-                        Navigator.pushNamed(context, AppRouter.signup),
+                        Navigator.pushNamed(context, AppRouter.forgotPassword),
                     child: Text(
-                      context.l10n.authCreateAccount,
-                      style: TextStyle(
-                        color: AppColors.link(context),
+                      context.l10n.authForgotPassword,
+                      style: const TextStyle(
+                        color: AppColors.primary,
                         fontWeight: FontWeight.bold,
-                        decoration: TextDecoration.underline,
-                        decorationColor: AppColors.link(context),
                       ),
                     ),
                   ),
-                ],
-              ),
+                ),
+                const SizedBox(height: 12),
+                PrimaryButton(
+                  text: context.l10n.login,
+                  isLoading: viewModel.isLoading,
+                  onPressed: _login,
+                ),
+                const SizedBox(height: 12),
 
-              // خط "أو"
-              Row(
-                children: [
-                  const Expanded(child: Divider()),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 12),
-                    child: Text(context.l10n.authOr),
-                  ),
-                  const Expanded(child: Divider()),
-                ],
-              ),
-              const SizedBox(height: 12),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(context.l10n.authNoAccount),
+                    TextButton(
+                      onPressed: () =>
+                          Navigator.pushNamed(context, AppRouter.signup),
+                      child: Text(
+                        context.l10n.authCreateAccount,
+                        style: TextStyle(
+                          color: AppColors.link(context),
+                          fontWeight: FontWeight.bold,
+                          decoration: TextDecoration.underline,
+                          decorationColor: AppColors.link(context),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
 
-              OutlinedButton(
-                onPressed: _browseAsGuest,
-                child: Text(context.l10n.authBrowseAsGuest),
-              ),
-            ],
+                // خط "أو"
+                Row(
+                  children: [
+                    const Expanded(child: Divider()),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      child: Text(context.l10n.authOr),
+                    ),
+                    const Expanded(child: Divider()),
+                  ],
+                ),
+                const SizedBox(height: 12),
+
+                OutlinedButton(
+                  onPressed: _browseAsGuest,
+                  child: Text(context.l10n.authBrowseAsGuest),
+                ),
+              ],
+            ),
           ),
         ),
       ),

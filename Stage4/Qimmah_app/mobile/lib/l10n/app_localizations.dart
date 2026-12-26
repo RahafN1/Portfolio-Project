@@ -1031,7 +1031,7 @@ abstract class AppLocalizations {
   /// No description provided for @authFillEmailPassword.
   ///
   /// In ar, this message translates to:
-  /// **'عبّ الإيميل وكلمة المرور'**
+  /// **'عبّ الإيميل أو اليوزر وكلمة المرور'**
   String get authFillEmailPassword;
 
   /// No description provided for @authLoginTitle.
@@ -1909,6 +1909,42 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'انحفظ تقييمك بس الصور ما انرفعت، جرّب تضيفها من التعديل'**
   String get reviewsPhotosFailed;
+
+  /// No description provided for @username.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم المستخدم'**
+  String get username;
+
+  /// No description provided for @emailOrUsername.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإيميل أو اسم المستخدم'**
+  String get emailOrUsername;
+
+  /// No description provided for @usernameRules.
+  ///
+  /// In ar, this message translates to:
+  /// **'من 3 إلى 30، يبدأ بحرف إنجليزي، وبعده حروف أو أرقام أو _'**
+  String get usernameRules;
+
+  /// No description provided for @changeUsername.
+  ///
+  /// In ar, this message translates to:
+  /// **'تغيير اسم المستخدم'**
+  String get changeUsername;
+
+  /// No description provided for @changeUsernameWarning.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقدر تغيره مرة وحدة بس، فتأكد منه قبل الحفظ.'**
+  String get changeUsernameWarning;
+
+  /// No description provided for @usernameTaken.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم المستخدم محجوز، جرب غيره'**
+  String get usernameTaken;
 }
 
 class _AppLocalizationsDelegate
