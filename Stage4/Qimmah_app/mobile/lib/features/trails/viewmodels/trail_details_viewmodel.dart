@@ -13,6 +13,19 @@ class TrailDetailsViewModel extends ChangeNotifier {
   String? errorMessage;
 
   TrailDetailsViewModel(this.repository, this.trail);
+  // ما نحدّث الشاشة بعد ما تنقفل
+  bool _disposed = false;
+
+  @override
+  void dispose() {
+    _disposed = true;
+    super.dispose();
+  }
+
+  @override
+  void notifyListeners() {
+    if (!_disposed) super.notifyListeners();
+  }
 
   Future<void> load() async {
     try {

@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../../../core/routing/app_router.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../l10n/l10n.dart';
 import '../../auth/viewmodels/auth_viewmodel.dart';
 import 'splash_screen.dart';
 
@@ -214,6 +215,26 @@ class _IntroSplashScreenState extends State<IntroSplashScreen>
                   ],
                 );
               },
+            ),
+          ),
+          // زر تخطي: يوقف الرسم ويروح للشاشة اللي بعدها على طول
+          SafeArea(
+            child: Align(
+              alignment: AlignmentDirectional.topEnd,
+              child: Padding(
+                padding: const EdgeInsets.all(12),
+                child: TextButton(
+                  onPressed: _goNext,
+                  child: Text(
+                    L10n.isEnglish ? 'Skip' : 'تخطي',
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                      color: green,
+                    ),
+                  ),
+                ),
+              ),
             ),
           ),
         ],

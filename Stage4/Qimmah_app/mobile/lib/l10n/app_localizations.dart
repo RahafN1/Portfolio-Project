@@ -1897,6 +1897,18 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تقدرين تضيفينه مرة ثانية'**
   String get trailUnsavedHint;
+
+  /// No description provided for @reviewsAddPhotos.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة صور'**
+  String get reviewsAddPhotos;
+
+  /// No description provided for @reviewsPhotosFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'انحفظ تقييمك بس الصور ما انرفعت، جرّب تضيفها من التعديل'**
+  String get reviewsPhotosFailed;
 }
 
 class _AppLocalizationsDelegate

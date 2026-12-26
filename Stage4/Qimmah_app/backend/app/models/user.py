@@ -12,6 +12,7 @@ from app.services.email_service import send_otp_email
 from app.services.content_filter import check_clean
 
 EMAIL_PATTERN = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+NAME_PATTERN = re.compile(r"^[a-zA-Z\u0621-\u063A\u0641-\u0652 ]+$")
 USERNAME_PATTERN = re.compile(r"^[a-z0-9_]{3,30}$")
 MIN_PASSWORD_LENGTH = 8
 OTP_LIFETIME = timedelta(minutes=10)
@@ -139,8 +140,8 @@ class User(_OtpMixin, db.Model):
         username = _text(username).strip().lower() or None
         if not name:
             raise APIError("Name is required", 400)
-        if any(c.isdigit() for c in name):
-            raise APIError("Name cannot contain numbers", 400)
+        if not NAME_PATTERN.match(name):
+            raise APIError("Name can only contain letters", 400)
         check_clean(name)
         if username:
             if not USERNAME_PATTERN.fullmatch(username):
@@ -246,8 +247,8 @@ class User(_OtpMixin, db.Model):
         name = _text(name).strip()
         if not name:
             raise APIError("Name is required", 400)
-        if any(c.isdigit() for c in name):
-            raise APIError("Name cannot contain numbers", 400)
+        if not NAME_PATTERN.match(name):
+            raise APIError("Name can only contain letters", 400)
 
         self.name = check_clean(name)
         db.session.commit()

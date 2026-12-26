@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 
 import '../../../core/network/api_exception.dart';
@@ -12,6 +14,19 @@ class ReviewsViewModel extends ChangeNotifier {
   final int currentUserId; // 0 = ضيف
 
   ReviewsViewModel(this.repository, this.trailId, this.currentUserId);
+  // ما نحدّث الشاشة بعد ما تنقفل
+  bool _disposed = false;
+
+  @override
+  void dispose() {
+    _disposed = true;
+    super.dispose();
+  }
+
+  @override
+  void notifyListeners() {
+    if (!_disposed) super.notifyListeners();
+  }
 
   List<Review> reviews = [];
   double? averageRating;
@@ -19,6 +34,7 @@ class ReviewsViewModel extends ChangeNotifier {
   bool isLoading = true;
   bool hasLoaded = false; // صار عندنا بيانات من السيرفر
   String? errorMessage;
+  bool photosFailed = false; // التقييم انحفظ بس الصور ما انرفعت
 
   // تقييمي أنا (لو كتبت تقييم لهذا المسار)
   Review? get myReview {
@@ -27,6 +43,15 @@ class ReviewsViewModel extends ChangeNotifier {
       if (r.userId == currentUserId) return r;
     }
     return null;
+  }
+
+  Future<void> _upload(int reviewId, List<Uint8List> images) async {
+    if (images.isEmpty) return;
+    try {
+      await repository.uploadImages(reviewId, images);
+    } catch (_) {
+      photosFailed = true;
+    }
   }
 
   Future<void> load() async {
@@ -52,9 +77,15 @@ class ReviewsViewModel extends ChangeNotifier {
   }
 
   // ينشر التقييم. يرجّع null لو نجح، أو رسالة الخطأ لو فشل
-  Future<String?> submit({required int rating, required String comment}) async {
+  Future<String?> submit({
+    required int rating,
+    required String comment,
+    List<Uint8List> newImages = const [],
+  }) async {
+    photosFailed = false;
     try {
-      await repository.addReview(trailId, rating, comment);
+      final id = await repository.addReview(trailId, rating, comment);
+      await _upload(id, newImages);
     } on ApiException catch (e) {
       if (e.statusCode == 401) return L10n.tr.reviewsSessionExpired;
       return e.message;
@@ -70,9 +101,13 @@ class ReviewsViewModel extends ChangeNotifier {
     required Review review,
     required int rating,
     required String comment,
+    required List<String> keepImages,
+    List<Uint8List> newImages = const [],
   }) async {
+    photosFailed = false;
     try {
-      await repository.updateReview(review.id, rating, comment);
+      await repository.updateReview(review.id, rating, comment, keepImages);
+      await _upload(review.id, newImages);
     } on ApiException catch (e) {
       if (e.statusCode == 401) return L10n.tr.reviewsSessionExpired;
       return e.message;

@@ -17,6 +17,7 @@ import '../models/trail.dart';
 import '../viewmodels/trail_details_viewmodel.dart';
 import 'widgets/details_bottom_bar.dart';
 import 'widgets/details_hero.dart';
+import 'widgets/offline_download_button.dart';
 import 'widgets/safety_tips_card.dart';
 import 'widgets/start_point_card.dart';
 import 'widgets/trail_stats_row.dart';
@@ -26,7 +27,7 @@ import '../../reviews/views/widgets/reviews_section.dart';
 import 'widgets/photo_viewer.dart';
 import 'trail_map_screen.dart';
 import '../../../l10n/l10n.dart';
-
+import 'widgets/weather_icon.dart';
 // مؤقت للرسالة، عشان تطلع مرة وحدة بعد ما يسكت المستخدم
 
 Timer? _saveToastTimer;
@@ -190,6 +191,10 @@ class _DetailsView extends StatelessWidget {
                     StartPointCard(
                       point: LatLng(trail.startLat!, trail.startLng!),
                       route: trail.routePoints,
+                      // يطلع بعد ما يوصل خط المسار
+                      mapAction: trail.routePoints.length > 1
+                          ? OfflineDownloadButton(trail: trail)
+                          : null,
                       onDirections: () => _onDirections(context, trail),
                       // الضغط على الخريطة: نفتح التتبّع على نفس المسار
                       onMapTap: () => Navigator.push(
@@ -206,12 +211,25 @@ class _DetailsView extends StatelessWidget {
                   if (trail.safetyTips.isNotEmpty) ...[
                     const SizedBox(height: 16),
                     CollapsibleSection(
+                      storageKey: 'safety_tips',
                       title: context.l10n.trailsSafetyTipsTitle,
                       child: SafetyTipsCard(tips: trail.safetyTips),
                     ),
                   ],
                   const SizedBox(height: 24),
                   ReviewsSection(trailName: trail.name),
+                  Center(
+                    child: TextButton(
+                      onPressed: () => launchUrl(
+                        Uri.parse('https://open-meteo.com/'),
+                        mode: LaunchMode.externalApplication,
+                      ),
+                      child: const Text(
+                        'Weather data by Open-Meteo.com',
+                        style: TextStyle(fontSize: 11, color: AppColors.grey),
+                      ),
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -275,6 +293,8 @@ class _TitleRow extends StatelessWidget {
               trail.region,
               style: const TextStyle(color: AppColors.grey, fontSize: 14),
             ),
+            if (trail.hasStartPoint)
+              WeatherIcon(lat: trail.startLat!, lng: trail.startLng!),
           ],
         ),
       ],

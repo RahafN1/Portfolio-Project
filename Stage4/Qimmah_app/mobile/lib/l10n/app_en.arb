@@ -493,5 +493,7 @@
   "contactUs": "Contact us",
     "trailSaved": "Trail added to saved",
   "trailUnsaved": "Removed from saved",
-  "trailUnsavedHint": "You can save it again anytime"
+  "trailUnsavedHint": "You can save it again anytime",
+    "reviewsAddPhotos": "Add photos",
+  "reviewsPhotosFailed": "Your review was saved, but the photos didn't upload. Try adding them by editing it."
 }

@@ -93,6 +93,7 @@ class ReviewsSection extends StatelessWidget {
     final mine = vm.myReview;
 
     return CollapsibleSection(
+      storageKey: 'reviews',
       title: vm.total > 0
           ? context.l10n.reviewsTitleWithCount(vm.total)
           : context.l10n.reviewsTitle,

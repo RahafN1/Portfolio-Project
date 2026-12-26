@@ -465,8 +465,7 @@ class ProfileScreen extends StatelessWidget {
                     controller: first,
                     inputFormatters: [
                       FilteringTextInputFormatter.allow(
-                          RegExp(r'[a-zA-Z\u0600-\u06FF\s]')),
-                      FilteringTextInputFormatter.deny(RegExp(r'[0-9٠-٩۰-۹]')),
+                          RegExp(r'[a-zA-Z\u0621-\u063A\u0641-\u0652 ]')),
                     ],
                     decoration: InputDecoration(
                       labelText: AppLocalizations.of(context).firstName,
@@ -479,8 +478,7 @@ class ProfileScreen extends StatelessWidget {
                     controller: last,
                     inputFormatters: [
                       FilteringTextInputFormatter.allow(
-                          RegExp(r'[a-zA-Z\u0600-\u06FF\s]')),
-                      FilteringTextInputFormatter.deny(RegExp(r'[0-9٠-٩۰-۹]')),
+                          RegExp(r'[a-zA-Z\u0621-\u063A\u0641-\u0652 ]')),
                     ],
                     decoration: InputDecoration(
                       labelText: AppLocalizations.of(context).lastName,

@@ -996,4 +996,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get trailUnsavedHint => 'تقدرين تضيفينه مرة ثانية';
+
+  @override
+  String get reviewsAddPhotos => 'إضافة صور';
+
+  @override
+  String get reviewsPhotosFailed =>
+      'انحفظ تقييمك بس الصور ما انرفعت، جرّب تضيفها من التعديل';
 }

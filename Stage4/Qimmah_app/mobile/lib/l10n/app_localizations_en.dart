@@ -1026,4 +1026,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get trailUnsavedHint => 'You can save it again anytime';
+
+  @override
+  String get reviewsAddPhotos => 'Add photos';
+
+  @override
+  String get reviewsPhotosFailed =>
+      'Your review was saved, but the photos didn\'t upload. Try adding them by editing it.';
 }

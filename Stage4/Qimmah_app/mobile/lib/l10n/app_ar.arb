@@ -507,5 +507,7 @@
   "contactUs": "تواصل معنا",
     "trailSaved": "تمت إضافة المسار للمحفوظات",
   "trailUnsaved": "تمت إزالة الحفظ",
-  "trailUnsavedHint": "تقدرين تضيفينه مرة ثانية"
+  "trailUnsavedHint": "تقدرين تضيفينه مرة ثانية",
+    "reviewsAddPhotos": "إضافة صور",
+  "reviewsPhotosFailed": "انحفظ تقييمك بس الصور ما انرفعت، جرّب تضيفها من التعديل"
 }
