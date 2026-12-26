@@ -57,11 +57,13 @@ class PendingUser(_OtpMixin, db.Model):
     otp_code_hash = db.Column("otpCodeHash", db.String(255))
     otp_expires_at = db.Column("otpExpiresAt", db.DateTime)
     otp_attempts = db.Column("otpAttempts", db.Integer, nullable=False, default=0)
+    privacy_accepted_at = db.Column(db.DateTime, nullable=True)
 
     def to_dict(self):
         """Same shape as User.to_dict(), so the API response does not change."""
         return {"id": self.id, "name": self.name, "username": self.username,
-                "email": self.email, "role": "user"}
+                "email": self.email, "role": "user",
+                "privacy_accepted": self.privacy_accepted_at is not None}
 
     @classmethod
     def purge_expired(cls):
@@ -87,6 +89,7 @@ class User(_OtpMixin, db.Model):
     otp_expires_at = db.Column("otpExpiresAt", db.DateTime)
     otp_attempts = db.Column("otpAttempts", db.Integer, nullable=False, default=0)
     is_suspended = db.Column("isSuspended", db.Boolean, nullable=False, default=False)
+    privacy_accepted_at = db.Column(db.DateTime, nullable=True)
 
     # UML: Admin inherits from User (the role column says which one)
     __mapper_args__ = {"polymorphic_on": role, "polymorphic_identity": "user"}
@@ -95,7 +98,8 @@ class User(_OtpMixin, db.Model):
     def to_dict(self):
         """The user object returned by the API (password and OTP never included)."""
         return {"id": self.id, "name": self.name, "username": self.username,
-                "email": self.email, "role": self.role}
+                "email": self.email, "role": self.role,
+                "privacy_accepted": self.privacy_accepted_at is not None}
 
     def create_token(self):
         """JWT valid for 24 hours (set in config.py), with the role inside."""
@@ -130,7 +134,8 @@ class User(_OtpMixin, db.Model):
 
     # ---------- Methods (UML) ----------
     @classmethod
-    def register(cls, name, email, password, username=None):
+    def register(cls, name, email, password, username=None,
+                 privacy_accepted=None):
         """UML: register() — save the sign-up as pending and send a code.
         Nothing is added to the users table until the code is confirmed."""
         name = _text(name).strip()
@@ -170,6 +175,7 @@ class User(_OtpMixin, db.Model):
         pending.name = name
         pending.username = username
         pending.password = generate_password_hash(password)
+        pending.privacy_accepted_at = _now() if privacy_accepted is True else None
 
         code = pending._new_otp()
         db.session.commit()
@@ -198,7 +204,8 @@ class User(_OtpMixin, db.Model):
             raise APIError("Username already taken, please register again", 409)
 
         user = User(name=pending.name, email=pending.email, username=pending.username,
-                    password=pending.password, is_verified=True)
+                    password=pending.password, is_verified=True,
+                    privacy_accepted_at=pending.privacy_accepted_at)
         db.session.add(user)
         db.session.delete(pending)
         db.session.commit()
@@ -251,6 +258,12 @@ class User(_OtpMixin, db.Model):
             raise APIError("Name can only contain letters", 400)
 
         self.name = check_clean(name)
+        db.session.commit()
+        return self
+
+    def accept_privacy(self):
+        """Save when the user accepted the privacy policy (server time)."""
+        self.privacy_accepted_at = _now()
         db.session.commit()
         return self
 
