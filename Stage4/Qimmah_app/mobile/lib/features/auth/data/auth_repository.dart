@@ -107,7 +107,10 @@ class AuthRepository {
   Future<void> logout() async {
     try {
       // نلغي التوكن في الباكند (ApiClient يرسل التوكن في الـ headers)
-      await api.post(ApiEndpoints.logout, {});
+      // ونرسل الـ refresh token عشان يلغيه بعد
+      await api.post(ApiEndpoints.logout, {
+        'refresh_token': await storage.getRefreshToken(),
+      });
     } catch (_) {
       // حتى لو فشل الطلب (نت ضعيف أو توكن منتهي) نطلع المستخدم محلياً
     } finally {
@@ -128,6 +131,8 @@ class AuthRepository {
     api.clearCache();
     final user = User.fromJson(data['user']);
     await storage.saveToken(data['token']);
+    final refreshToken = data['refresh_token'];
+    if (refreshToken != null) await storage.saveRefreshToken(refreshToken);
     await storage.saveUser(jsonEncode(user.toJson()));
     return user;
   }

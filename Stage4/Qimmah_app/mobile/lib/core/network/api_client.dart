@@ -70,6 +70,40 @@ class ApiClient {
 
   ApiClient(this.tokenStorage);
 
+  // تجديد شغال حالياً (عشان الطلبات المتزامنة ما تجدد أكثر من مرة)
+  Future<bool>? _refreshing;
+
+  // true: فيه توكن جديد ونعيد الطلب. false: الجلسة انتهت فعلاً
+  Future<bool> _refreshToken(String usedAuth) async {
+    final current = await tokenStorage.getToken();
+    // طلب ثاني سبقنا وجدد التوكن
+    if (current != null && usedAuth != 'Bearer $current') return true;
+    return _refreshing ??= _doRefresh().whenComplete(() => _refreshing = null);
+  }
+
+  Future<bool> _doRefresh() async {
+    final refreshToken = await tokenStorage.getRefreshToken();
+    if (refreshToken == null) return false;
+
+    final response = await _client.post(
+      _uri(ApiEndpoints.refresh),
+      headers: {'Authorization': 'Bearer $refreshToken'},
+    ).timeout(_timeout);
+
+    if (response.statusCode == 401 || response.statusCode == 403) return false;
+    // خطأ مؤقت في السيرفر: ما نطلع المستخدم
+    if (response.statusCode != 200) {
+      throw ApiException(L10n.tr.coreGenericError, response.statusCode);
+    }
+
+    // لو سجل خروج أثناء التجديد ما نحفظ شي
+    if (await tokenStorage.getRefreshToken() != refreshToken) return false;
+
+    final data = jsonDecode(response.body) as Map<String, dynamic>;
+    await tokenStorage.saveToken(data['token'] as String);
+    return true;
+  }
+
   Future<Map<String, String>> _headers() async {
     final token = await tokenStorage.getToken();
     return {
@@ -137,9 +171,18 @@ class ApiClient {
     bool mutates = true, // الطلب يعدّل بيانات؟ (غير GET)
   }) async {
     // نقرأ الهيدر مرة وحدة، ونعرف منه هل الطلب انرسل بتوكن
-    final headers = await _headers();
+    var headers = await _headers();
     try {
-      final response = await request(headers).timeout(_timeout);
+      var response = await request(headers).timeout(_timeout);
+      // انتهى التوكن: نجدده ونعيد الطلب مرة وحدة
+      final auth = headers['Authorization'];
+      if (response.statusCode == 401 &&
+          auth != null &&
+          !_authPaths.any((p) => path.contains(p)) &&
+          await _refreshToken(auth)) {
+        headers = await _headers();
+        response = await request(headers).timeout(_timeout);
+      }
       final result = await _handleResponse(
         response,
         path: path,
@@ -158,29 +201,35 @@ class ApiClient {
     String fieldName,
     List<Uint8List> files,
   ) async {
-    final request = http.MultipartRequest(
-      'POST',
-      Uri.parse(ApiEndpoints.baseUrl + path),
-    );
-
-    final token = await tokenStorage.getToken();
-    final auth = token != null ? 'Bearer $token' : null;
-    if (auth != null) {
-      request.headers['Authorization'] = auth;
-    }
-
-    for (int i = 0; i < files.length; i++) {
-      request.files.add(http.MultipartFile.fromBytes(
-        fieldName,
-        files[i],
-        filename: 'image_$i.jpg',
-      ));
-    }
-
-    try {
+    // الطلب ما ينرسل مرتين، فنبنيه من جديد عند الإعادة
+    Future<http.Response> send(String? auth) async {
+      final request = http.MultipartRequest(
+        'POST',
+        Uri.parse(ApiEndpoints.baseUrl + path),
+      );
+      if (auth != null) {
+        request.headers['Authorization'] = auth;
+      }
+      for (int i = 0; i < files.length; i++) {
+        request.files.add(http.MultipartFile.fromBytes(
+          fieldName,
+          files[i],
+          filename: 'image_$i.jpg',
+        ));
+      }
       final streamed = await request.send().timeout(_uploadTimeout);
-      final response =
-          await http.Response.fromStream(streamed).timeout(_uploadTimeout);
+      return http.Response.fromStream(streamed).timeout(_uploadTimeout);
+    }
+
+    var auth = (await _headers())['Authorization'];
+    try {
+      var response = await send(auth);
+      if (response.statusCode == 401 &&
+          auth != null &&
+          await _refreshToken(auth)) {
+        auth = (await _headers())['Authorization'];
+        response = await send(auth);
+      }
       final result = await _handleResponse(response, path: path, auth: auth);
       clearCache(); // رفع الصور تعديل
       return result;
