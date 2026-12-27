@@ -1284,4 +1284,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String adminRegionAddNew(String name) {
     return 'Add \"$name\" as a new region';
   }
+
+  @override
+  String trailsAddedBy(String name) {
+    return 'by $name';
+  }
+
+  @override
+  String get adminAddedBy => 'Added by (optional)';
+
+  @override
+  String get adminAddedByHelp => 'Shown to users with the trail';
+
+  @override
+  String get hikerAllow => 'Allow adding trails';
+
+  @override
+  String get hikerRemove => 'Remove trail adding permission';
+
+  @override
+  String get descriptionEnLabel => 'About (English)';
+
+  @override
+  String get descriptionEnInvalid => 'Write this description in English';
 }

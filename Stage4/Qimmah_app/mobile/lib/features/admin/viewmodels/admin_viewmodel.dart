@@ -12,7 +12,10 @@ class AdminViewModel extends ChangeNotifier {
   final AdminRepository repository;
   final TrailsRepository trailsRepository;
 
-  AdminViewModel(this.repository, this.trailsRepository);
+  final bool hikerMode; // الهايكر ما يحمّل بيانات لوحة التحكم
+
+  AdminViewModel(this.repository, this.trailsRepository,
+      {this.hikerMode = false});
 
   int trailsCount = 0;
   int reviewsCount = 0;
@@ -72,7 +75,7 @@ class AdminViewModel extends ChangeNotifier {
       lastError = e;
       return false;
     }
-    await load(silent: true);
+    if (!hikerMode) await load(silent: true);
     return true;
   }
 
@@ -119,6 +122,18 @@ class AdminViewModel extends ChangeNotifier {
       return false;
     }
     user.isSuspended = suspend;
+    notifyListeners();
+    return true;
+  }
+
+  Future<bool> toggleTrailPermission(AdminUser user) async {
+    final allowed = !user.canAddTrails;
+    try {
+      await repository.setTrailPermission(user.id, allowed);
+    } catch (_) {
+      return false;
+    }
+    user.canAddTrails = allowed;
     notifyListeners();
     return true;
   }

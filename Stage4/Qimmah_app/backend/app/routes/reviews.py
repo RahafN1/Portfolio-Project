@@ -95,7 +95,8 @@ def get_trail_reviews(trail_id):
     reviews = []
     for review, user in rows:
         data = review.to_dict()
-        data["user"] = {"id": user.id, "name": user.name}
+        data["user"] = {"id": user.id, "name": user.name,
+                        "avatar": user.avatar}
         reviews.append(data)
 
     return jsonify({

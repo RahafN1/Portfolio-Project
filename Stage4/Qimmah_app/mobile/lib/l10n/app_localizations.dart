@@ -2371,6 +2371,48 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'إضافة «{name}» كمنطقة جديدة'**
   String adminRegionAddNew(String name);
+
+  /// No description provided for @trailsAddedBy.
+  ///
+  /// In ar, this message translates to:
+  /// **'بواسطة {name}'**
+  String trailsAddedBy(String name);
+
+  /// No description provided for @adminAddedBy.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم مضيف المسار (اختياري)'**
+  String get adminAddedBy;
+
+  /// No description provided for @adminAddedByHelp.
+  ///
+  /// In ar, this message translates to:
+  /// **'يظهر للمستخدمين مع المسار'**
+  String get adminAddedByHelp;
+
+  /// No description provided for @hikerAllow.
+  ///
+  /// In ar, this message translates to:
+  /// **'السماح بإضافة المسارات'**
+  String get hikerAllow;
+
+  /// No description provided for @hikerRemove.
+  ///
+  /// In ar, this message translates to:
+  /// **'سحب صلاحية إضافة المسارات'**
+  String get hikerRemove;
+
+  /// No description provided for @descriptionEnLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'نبذة بالإنجليزي'**
+  String get descriptionEnLabel;
+
+  /// No description provided for @descriptionEnInvalid.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب النبذة بالإنجليزي'**
+  String get descriptionEnInvalid;
 }
 
 class _AppLocalizationsDelegate

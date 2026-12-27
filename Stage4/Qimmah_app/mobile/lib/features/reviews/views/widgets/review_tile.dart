@@ -6,6 +6,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../l10n/l10n.dart';
 import '../../models/review.dart';
 import 'star_rating.dart';
+import '../../../profile/views/widgets/user_avatar.dart';
 
 // كرت تقييم واحد. زر التعديل والحذف يطلعون بس لو التقييم تقييمي
 class ReviewTile extends StatelessWidget {
@@ -43,7 +44,14 @@ class ReviewTile extends StatelessWidget {
         children: [
           Row(
             children: [
-              CircleAvatar(
+              if (review.userAvatar != null)
+                UserAvatar(
+                  avatar: review.userAvatar,
+                  initial: name.characters.first,
+                  radius: 18,
+                )
+              else
+                CircleAvatar(
                 radius: 18,
                 backgroundColor: AppColors.primaryLight,
                 child: Text(

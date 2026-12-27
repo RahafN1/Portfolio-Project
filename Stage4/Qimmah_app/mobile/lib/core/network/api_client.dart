@@ -120,17 +120,17 @@ class ApiClient {
     });
   }
 
-  Future<Map<String, dynamic>> get(String path) async {
+  Future<Map<String, dynamic>> get(String path, {bool fresh = false}) async {
     final key = '${L10n.languageCode}|$path'; // اللغة جزء من المفتاح
 
     // ١) الذاكرة
     final inMemory = _cache[key];
-    if (inMemory != null) return inMemory;
+    if (!fresh && inMemory != null) return inMemory;
 
     // ٢) الجهاز (ننتظر أي مسح جاري عشان ما نقرأ نسخة قديمة)
     await _diskClearing;
     final onDisk = await _readDisk(key);
-    if (onDisk != null) {
+    if (!fresh && onDisk != null) {
       _cache[key] = onDisk;
       return onDisk;
     }

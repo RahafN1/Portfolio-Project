@@ -117,7 +117,7 @@ class AuthRepository {
 
   // نجيب بياناتي من السيرفر ونحفظها (للي سجل دخوله قبل ما ينضاف اليوزر)
   Future<User> fetchMe() async {
-    final data = await api.get(ApiEndpoints.updateMe); // GET /api/users/me
+    final data = await api.get(ApiEndpoints.updateMe, fresh: true); // GET /api/users/me
     final user = User.fromJson(data['user']);
     await storage.saveUser(jsonEncode(user.toJson()));
     return user;

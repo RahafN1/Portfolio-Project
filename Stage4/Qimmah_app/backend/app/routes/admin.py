@@ -424,3 +424,40 @@ def unsuspend_user(current_user, user_id):
         "message": "User unsuspended",
         "user": {**user.to_dict(), "isSuspended": user.is_suspended},
     }), 200
+
+
+@admin_bp.patch("/users/<int:user_id>/trail-permission")
+@admin_required
+def set_trail_permission(current_user, user_id):
+    """
+    Allow or stop a user from adding trails (admin only)
+    ---
+    tags:
+      - Admin
+    security:
+      - Bearer: []
+    parameters:
+      - in: path
+        name: user_id
+        type: integer
+        required: true
+      - in: body
+        name: body
+        required: true
+        schema:
+          type: object
+          properties:
+            can_add_trails:
+              type: boolean
+    responses:
+      200:
+        description: Permission saved
+      400:
+        description: Invalid value
+      403:
+        description: Admin only
+      404:
+        description: User not found
+    """
+    user = current_user.set_trail_permission(user_id, _body().get("can_add_trails"))
+    return jsonify({"user": user.to_dict()}), 200

@@ -1,5 +1,3 @@
-import 'dart:typed_data';
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
@@ -38,6 +36,7 @@ class _AddTrailScreenState extends State<AddTrailScreen> {
   final _distanceController = TextEditingController();
   final _durationController = TextEditingController();
   final _descriptionController = TextEditingController();
+  final _descriptionEnController = TextEditingController();
   final _mapController = TextEditingController();
   final _addedByController = TextEditingController(); // اختياري
 
@@ -48,7 +47,6 @@ class _AddTrailScreenState extends State<AddTrailScreen> {
 
   // ترتيب الحقول في الصفحة
   static const _fields = [
-    'images',
     'nameAr',
     'nameEn',
     'region',
@@ -58,6 +56,8 @@ class _AddTrailScreenState extends State<AddTrailScreen> {
     'distance',
     'duration',
     'description',
+    'descriptionEn',
+    'images',
   ];
 
   // ما نطلع الأخطاء إلا بعد أول محاولة نشر
@@ -160,6 +160,10 @@ class _AddTrailScreenState extends State<AddTrailScreen> {
       _distanceController.text = trail.distanceText;
       _durationController.text = trail.durationAr;
       _descriptionController.text = trail.descriptionAr;
+      // السيرفر يرجّع العربي مكان الإنجليزي إذا ما فيه
+      if (trail.descriptionEn != trail.descriptionAr) {
+        _descriptionEnController.text = trail.descriptionEn;
+      }
       _mapController.text = trail.mapUrl ?? '';
       _addedByController.text = trail.addedBy ?? '';
       _existingImages.addAll(trail.images);
@@ -182,6 +186,10 @@ class _AddTrailScreenState extends State<AddTrailScreen> {
         }
         if (_descriptionController.text.isEmpty) {
           _descriptionController.text = full.descriptionAr;
+        }
+        if (_descriptionEnController.text.isEmpty &&
+            full.descriptionEn != full.descriptionAr) {
+          _descriptionEnController.text = full.descriptionEn;
         }
         if (_mapController.text.isEmpty) {
           _mapController.text = full.mapUrl ?? '';
@@ -210,6 +218,7 @@ class _AddTrailScreenState extends State<AddTrailScreen> {
     _distanceController.dispose();
     _durationController.dispose();
     _descriptionController.dispose();
+    _descriptionEnController.dispose();
     _mapController.dispose();
     _addedByController.dispose();
     super.dispose();
@@ -258,13 +267,17 @@ class _AddTrailScreenState extends State<AddTrailScreen> {
       if (_durationController.text.trim().isEmpty) 'duration': required,
       if (!unknown && _descriptionController.text.trim().isEmpty)
         'description': required,
+      if (!unknown && _descriptionEnController.text.trim().isEmpty)
+        'descriptionEn': required
+      else if (hasArabic(_descriptionEnController.text))
+        'descriptionEn': l10n.descriptionEnInvalid,
     };
   }
 
   // replaceAll عشان لو انكتبت الفاصلة "،" أو "," بدل النقطة
   double? _parseDistance() => double.tryParse(
-    _distanceController.text.trim().replaceAll(RegExp('[,،٫]'), '.'),
-  );
+        _distanceController.text.trim().replaceAll(RegExp('[,،٫]'), '.'),
+      );
 
   // نعيد رسم الأخطاء وهو يكتب (بعد أول محاولة)
   void _onChanged(String _) {
@@ -315,6 +328,7 @@ class _AddTrailScreenState extends State<AddTrailScreen> {
     }
 
     final description = _descriptionController.text.trim();
+    final descriptionEn = _descriptionEnController.text.trim();
 
     // البيانات اللي نرسلها (بأسماء الحقول اللي يتوقعها السيرفر)
     final data = <String, dynamic>{
@@ -329,6 +343,7 @@ class _AddTrailScreenState extends State<AddTrailScreen> {
       'added_by': _addedByController.text.trim(),
       // النبذة ما نرسلها فاضية، عشان ما نمسح النبذة القديمة في التعديل
       if (description.isNotEmpty) 'description': description,
+      if (descriptionEn.isNotEmpty) 'description_en': descriptionEn,
       // الصور اللي بقيت بعد الحذف
       if (_imagesRemoved) 'images': List<String>.of(_existingImages),
     };
@@ -352,7 +367,11 @@ class _AddTrailScreenState extends State<AddTrailScreen> {
 
     // ما فيه نت؟ نحفظه بالجهاز وينرفع لحاله (الصور ما تنحفظ)
     var queued = false;
-    if (!ok && route != null && isTemporaryError(vm.lastError!)) {
+    // الطابور يرفع بحساب الأدمن، فما نستخدمه للهايكر
+    if (!ok &&
+        !vm.hikerMode &&
+        route != null &&
+        isTemporaryError(vm.lastError!)) {
       await sync.enqueue(
         PendingUpload(
           id: DateTime.now().microsecondsSinceEpoch.toString(),
@@ -492,44 +511,6 @@ class _AddTrailScreenState extends State<AddTrailScreen> {
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
         child: Column(
           children: [
-            _Section(
-              icon: Icons.photo_library_outlined,
-              title: l10n.adminSectionPhotos,
-              children: [
-                _Field(
-                  key: _keys['images'],
-                  label: l10n.adminTrailImages,
-                  error: errors['images'],
-                  child: SizedBox(
-                    height: 84,
-                    child: ListView(
-                      scrollDirection: Axis.horizontal,
-                      children: [
-                        _AddImageButton(onTap: _pickImages),
-                        // الصور الحالية (من السيرفر)
-                        for (int i = 0; i < _existingImages.length; i++)
-                          _ImageThumb(
-                            image: CachedNetworkImageProvider(
-                              _existingImages[i],
-                              cacheManager: AppImageCache.instance,
-                            ),
-                            onRemove: () => setState(() {
-                              _existingImages.removeAt(i);
-                              _imagesRemoved = true;
-                            }),
-                          ),
-                        // الصور الجديدة (من الاستوديو)
-                        for (int i = 0; i < _images.length; i++)
-                          _ImageThumb(
-                            image: MemoryImage(_images[i]),
-                            onRemove: () => setState(() => _images.removeAt(i)),
-                          ),
-                      ],
-                    ),
-                  ),
-                ),
-              ],
-            ),
             _Section(
               icon: Icons.info_outline,
               title: l10n.adminSectionBasics,
@@ -715,6 +696,60 @@ class _AddTrailScreenState extends State<AddTrailScreen> {
                     decoration: _decoration(
                       hint: l10n.adminTrailAboutHint,
                       error: errors['description'],
+                    ),
+                  ),
+                ),
+                _Field(
+                  key: _keys['descriptionEn'],
+                  label: l10n.descriptionEnLabel,
+                  child: TextField(
+                    controller: _descriptionEnController,
+                    textDirection: TextDirection.ltr,
+                    minLines: 4,
+                    maxLines: 8,
+                    onChanged: _onChanged,
+                    decoration: _decoration(
+                      hint: 'A short description of the trail...',
+                      error: errors['descriptionEn'],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            // الصور بعد النبذة
+            _Section(
+              icon: Icons.photo_library_outlined,
+              title: l10n.adminSectionPhotos,
+              children: [
+                _Field(
+                  key: _keys['images'],
+                  label: l10n.adminTrailImages,
+                  error: errors['images'],
+                  child: SizedBox(
+                    height: 84,
+                    child: ListView(
+                      scrollDirection: Axis.horizontal,
+                      children: [
+                        _AddImageButton(onTap: _pickImages),
+                        // الصور الحالية (من السيرفر)
+                        for (int i = 0; i < _existingImages.length; i++)
+                          _ImageThumb(
+                            image: CachedNetworkImageProvider(
+                              _existingImages[i],
+                              cacheManager: AppImageCache.instance,
+                            ),
+                            onRemove: () => setState(() {
+                              _existingImages.removeAt(i);
+                              _imagesRemoved = true;
+                            }),
+                          ),
+                        // الصور الجديدة (من الاستوديو)
+                        for (int i = 0; i < _images.length; i++)
+                          _ImageThumb(
+                            image: MemoryImage(_images[i]),
+                            onRemove: () => setState(() => _images.removeAt(i)),
+                          ),
+                      ],
                     ),
                   ),
                 ),
@@ -956,9 +991,9 @@ InputDecoration _decoration({
   Widget? suffix,
 }) {
   OutlineInputBorder border(double width) => OutlineInputBorder(
-    borderRadius: BorderRadius.circular(14),
-    borderSide: BorderSide(color: adminDanger, width: width),
-  );
+        borderRadius: BorderRadius.circular(14),
+        borderSide: BorderSide(color: adminDanger, width: width),
+      );
   return InputDecoration(
     hintText: hint,
     helperText: helper,

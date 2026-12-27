@@ -76,6 +76,14 @@ class AdminRepository {
     );
   }
 
+  // صلاحية إضافة المسارات
+  Future<void> setTrailPermission(int userId, bool allowed) async {
+    await api.patch(
+      '${ApiEndpoints.adminUsers}/$userId/trail-permission',
+      {'can_add_trails': allowed},
+    );
+  }
+
   // إضافة مسار جديد وإرجاع رقمه
   Future<int?> addTrail(Map<String, dynamic> data) async {
     final res = await api.post(
@@ -131,3 +139,22 @@ class AdminRepository {
   }
 }
 
+// الهايكر: نفس الإضافة ورفع الصور، بس على روابط المسارات العامة
+class HikerRepository extends AdminRepository {
+  HikerRepository(super.api);
+
+  @override
+  Future<int?> addTrail(Map<String, dynamic> data) async {
+    final res = await api.post(ApiEndpoints.trails, data);
+    return res['trail']?['id'] as int?;
+  }
+
+  @override
+  Future<void> uploadTrailImages(int trailId, List<Uint8List> images) async {
+    await api.postFiles(
+      '${ApiEndpoints.trails}/$trailId/images',
+      'images',
+      images,
+    );
+  }
+}

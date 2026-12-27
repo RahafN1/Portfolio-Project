@@ -93,14 +93,15 @@ class Admin(User):
                 return False
         return -180 <= lng <= 180 and -90 <= lat <= 90
 
-    def _find_same_trail(self, trail_data):
+    @classmethod
+    def _find_same_trail(cls, trail_data):
         """A trail with the same name and the same line was already saved, for
         example when the app retries an upload whose answer was lost."""
-        _, coords = self._validate_route(trail_data["route_coordinates"])
+        _, coords = cls._validate_route(trail_data["route_coordinates"])
         name = str(trail_data.get("name") or "").strip()
         for trail in Trail.query.filter_by(name=name).all():
             if trail.route_coordinates:
-                _, saved = self._validate_route(trail.route_coordinates)
+                _, saved = cls._validate_route(trail.route_coordinates)
                 if saved == coords:
                     return trail
         return None
@@ -127,6 +128,8 @@ class Admin(User):
             trail.added_by = added_by or None
         if "description" in data:
             trail.description = data["description"]
+        if "description_en" in data:
+            trail.description_en = str(data["description_en"] or "").strip() or None
         if "region" in data:
             region = (data["region"] or "").strip()
             if not region:
@@ -156,9 +159,10 @@ class Admin(User):
         if "safety_tips" in data:
             trail.safety_tips = data["safety_tips"]
 
-    def _set_route(self, trail, route_coordinates):
+    @classmethod
+    def _set_route(cls, trail, route_coordinates):
         """Save the route and take the start/end points from the line."""
-        route, coords = self._validate_route(route_coordinates)
+        route, coords = cls._validate_route(route_coordinates)
         trail.route_coordinates = route
         trail.start_longitude, trail.start_latitude = coords[0][0], coords[0][1]
         trail.end_longitude, trail.end_latitude = coords[-1][0], coords[-1][1]
@@ -166,21 +170,26 @@ class Admin(User):
     # ---------- Methods (UML) ----------
     def add_trail(self, trail_data):
         """UML: addTrail(trailData) — create a trail (endpoint 20)."""
+        return self.create_trail(trail_data)
+
+    @classmethod
+    def create_trail(cls, trail_data, created_by=None):
+        """Shared by admins and hikers."""
         missing = [f for f in REQUIRED_TRAIL_FIELDS if not trail_data.get(f)]
         if missing:
             raise APIError(f"Missing fields: {', '.join(missing)}", 400)
 
         if trail_data.get("route_coordinates"):
-            existing = self._find_same_trail(trail_data)
+            existing = cls._find_same_trail(trail_data)
             if existing is not None:
                 return existing
 
-        trail = Trail()
-        self._apply_trail_fields(trail, trail_data)
+        trail = Trail(created_by=created_by)
+        cls._apply_trail_fields(trail, trail_data)
         trail.images = json.dumps(trail_data.get("images") or [])
         db.session.add(trail)
         if trail_data.get("route_coordinates"):
-            self._set_route(trail, trail_data["route_coordinates"])
+            cls._set_route(trail, trail_data["route_coordinates"])
         db.session.commit()
         return trail
 
@@ -234,6 +243,19 @@ class Admin(User):
         if user.role == "admin":
             raise APIError("Admins cannot be suspended", 400)
         user.is_suspended = True
+        db.session.commit()
+        return user
+
+    def set_trail_permission(self, user_id, allowed):
+        """Give or remove the permission to add trails."""
+        if not isinstance(allowed, bool):
+            raise APIError("can_add_trails must be true or false", 400)
+        user = db.session.get(User, user_id)
+        if user is None:
+            raise APIError("User not found", 404)
+        if user.role == "admin":
+            raise APIError("Admins can already add trails", 400)
+        user.can_add_trails = allowed
         db.session.commit()
         return user
 

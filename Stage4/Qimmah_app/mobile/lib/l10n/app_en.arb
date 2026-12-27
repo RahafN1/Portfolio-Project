@@ -586,5 +586,9 @@
     }
   },
   "adminAddedBy": "Added by (optional)",
-  "adminAddedByHelp": "Shown to users with the trail"
+  "adminAddedByHelp": "Shown to users with the trail",
+  "hikerAllow": "Allow adding trails",
+  "hikerRemove": "Remove trail adding permission",
+  "descriptionEnLabel": "About (English)",
+  "descriptionEnInvalid": "Write this description in English"
 }

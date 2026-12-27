@@ -23,12 +23,8 @@ class AuthViewModel extends ChangeNotifier {
   Future<bool> checkSavedLogin() async {
     user = await repository.getSavedUser();
     notifyListeners();
-    if (user != null &&
-        (user!.username == null ||
-            user!.canChangeUsername == null ||
-            user!.privacyAccepted != true)) {
-      _refreshUser();
-    }
+    // نحدّث دايماً: ممكن الأدمن أعطاه أو سحب منه صلاحية إضافة المسارات
+    if (user != null && !user!.isGuest) _refreshUser();
     return user != null;
   }
 

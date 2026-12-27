@@ -1250,4 +1250,27 @@ class AppLocalizationsAr extends AppLocalizations {
   String adminRegionAddNew(String name) {
     return 'إضافة «$name» كمنطقة جديدة';
   }
+
+  @override
+  String trailsAddedBy(String name) {
+    return 'بواسطة $name';
+  }
+
+  @override
+  String get adminAddedBy => 'اسم مضيف المسار (اختياري)';
+
+  @override
+  String get adminAddedByHelp => 'يظهر للمستخدمين مع المسار';
+
+  @override
+  String get hikerAllow => 'السماح بإضافة المسارات';
+
+  @override
+  String get hikerRemove => 'سحب صلاحية إضافة المسارات';
+
+  @override
+  String get descriptionEnLabel => 'نبذة بالإنجليزي';
+
+  @override
+  String get descriptionEnInvalid => 'اكتب النبذة بالإنجليزي';
 }

@@ -35,6 +35,9 @@ class Trail(db.Model):
                              default=False, server_default=db.false())
     # اسم اللي أضاف المسار (يظهر للمستخدمين)
     added_by = db.Column("addedBy", db.String(40))
+    # حساب الهايكر اللي أضافه (عشان ما يرفع صور إلا لمساراته)
+    created_by = db.Column("createdBy", db.Integer,
+                           db.ForeignKey("users.id", ondelete="SET NULL"))
     created_at = db.Column("createdAt", db.DateTime, server_default=db.func.now())
 
     # ---------- English versions of the text fields ----------

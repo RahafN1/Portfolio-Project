@@ -17,6 +17,9 @@ SUMMARY_FIELDS = {
     "cover_image",
     "start_point",
     "is_certified",
+    "added_by",
+    "map_url",
+    "access_point",
 }
 
 
@@ -76,6 +79,10 @@ DETAIL_FIELDS = {
     "average_rating",
     "created_at",
     "is_certified",
+    "added_by",
+    "map_url",
+    "access_point",
+    "access_route",
     "terrain_type",
 }
 

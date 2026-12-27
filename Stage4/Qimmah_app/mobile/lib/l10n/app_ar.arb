@@ -602,5 +602,9 @@
     }
   },
   "adminAddedBy": "اسم مضيف المسار (اختياري)",
-  "adminAddedByHelp": "يظهر للمستخدمين مع المسار"
+  "adminAddedByHelp": "يظهر للمستخدمين مع المسار",
+  "hikerAllow": "السماح بإضافة المسارات",
+  "hikerRemove": "سحب صلاحية إضافة المسارات",
+  "descriptionEnLabel": "نبذة بالإنجليزي",
+  "descriptionEnInvalid": "اكتب النبذة بالإنجليزي"
 }

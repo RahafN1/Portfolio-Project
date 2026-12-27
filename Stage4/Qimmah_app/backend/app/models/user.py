@@ -93,6 +93,9 @@ class User(_OtpMixin, db.Model):
     otp_attempts = db.Column("otpAttempts", db.Integer, nullable=False, default=0)
     is_suspended = db.Column("isSuspended", db.Boolean, nullable=False, default=False)
     privacy_accepted_at = db.Column(db.DateTime, nullable=True)
+    # هايكر: مستخدم عادي + يقدر يضيف مسارات (الأدمن يعطيه الصلاحية)
+    can_add_trails = db.Column("canAddTrails", db.Boolean, nullable=False,
+                               default=False, server_default=db.false())
     avatar = db.Column(db.String(500), nullable=True)  # "avatar:5" أو رابط صورة
 
     # UML: Admin inherits from User (the role column says which one)
@@ -105,7 +108,8 @@ class User(_OtpMixin, db.Model):
                 "can_change_username": not self.username_changed,
                 "email": self.email, "role": self.role,
                 "privacy_accepted": self.privacy_accepted_at is not None,
-                "avatar": self.avatar}
+                "avatar": self.avatar,
+                "can_add_trails": bool(self.can_add_trails)}
 
     def create_token(self):
         """JWT valid for 24 hours (set in config.py), with the role inside."""

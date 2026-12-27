@@ -17,6 +17,10 @@ import 'widgets/trail_card_skeleton.dart';
 import 'widgets/openable_trail_card.dart';
 import '../../../l10n/l10n.dart';
 import '../data/trails_repository.dart';
+import '../../admin/data/admin_repository.dart';
+import '../../admin/viewmodels/admin_viewmodel.dart';
+import '../../admin/views/add_trail_screen.dart';
+import '../../../core/theme/app_colors.dart';
 
 // الرئيسية: ترحيب + بحث + فلاتر + المسارات
 class ExploreScreen extends StatefulWidget {
@@ -75,6 +79,25 @@ class _ExploreScreenState extends State<ExploreScreen> {
         context, AppRouter.login, (route) => false);
   }
 
+  // الهايكر: نفس شاشة إضافة المسار حقت الأدمن
+  Future<void> _openAddTrail() async {
+    final trails = context.read<TrailsRepository>();
+    await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => ChangeNotifierProvider(
+          create: (_) => AdminViewModel(
+            HikerRepository(trails.api),
+            trails,
+            hikerMode: true,
+          ),
+          child: const AddTrailScreen(),
+        ),
+      ),
+    );
+    if (mounted) context.read<ExploreViewModel>().loadTrails();
+  }
+
   // لما اليوزر يضغط زر الحفظ
   Future<void> _onSaveTap(Trail trail) async {
     // إذا ضيف، نطلع له تنبيه تسجيل الدخول
@@ -98,8 +121,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
         ? context.l10n.trailsExplorerName
         : user!.name.trim().split(' ').first;
 
-    return SafeArea(
-      child: RefreshIndicator(
+    final list = RefreshIndicator(
         onRefresh: () {
           context.read<TrailsRepository>().api.clearCache();
           return explore.loadTrails();
@@ -131,6 +153,27 @@ class _ExploreScreenState extends State<ExploreScreen> {
             ..._buildContent(explore),
           ],
         ),
+      );
+
+    return SafeArea(
+      child: Stack(
+        children: [
+          list,
+          // يطلع للهايكر بس (start = يمين بالعربي)
+          if (user?.canAddTrails == true)
+            PositionedDirectional(
+              start: 16,
+              bottom: 16,
+              child: FloatingActionButton(
+                heroTag: 'add-trail',
+                tooltip: context.l10n.adminAddTrailTitle,
+                backgroundColor: AppColors.primary,
+                foregroundColor: Colors.white,
+                onPressed: _openAddTrail,
+                child: const Icon(Icons.add),
+              ),
+            ),
+        ],
       ),
     );
   }

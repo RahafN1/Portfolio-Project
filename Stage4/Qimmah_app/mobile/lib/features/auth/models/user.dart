@@ -7,6 +7,7 @@ class User {
   final String? avatar; // "avatar:5" أو رابط صورة، null = أول حرف من الاسم
   final String email;
   final String role; // user أو admin أو guest
+  final bool canAddTrails; // هايكر: يقدر يضيف مسارات
 
   User({
     required this.id,
@@ -17,6 +18,7 @@ class User {
     this.avatar,
     required this.email,
     required this.role,
+    this.canAddTrails = false,
   });
 
   // من JSON (اللي يرجعه السيرفر) إلى User
@@ -30,6 +32,7 @@ class User {
       avatar: json['avatar'],
       email: json['email'] ?? '',
       role: json['role'] ?? 'user',
+      canAddTrails: json['can_add_trails'] == true,
     );
   }
 
@@ -43,7 +46,8 @@ class User {
       'privacy_accepted': privacyAccepted,
       'avatar': avatar,
       'email': email,
-      'role': role
+      'role': role,
+      'can_add_trails': canAddTrails
     };
   }
 

@@ -37,6 +37,28 @@ class ManageUsersScreen extends StatelessWidget {
     );
   }
 
+  // إعطاء أو سحب صلاحية إضافة المسارات
+  Future<void> _onPermission(BuildContext context, AdminUser user) async {
+    final granting = !user.canAddTrails;
+    final label = granting
+        ? context.l10n.hikerAllow
+        : context.l10n.hikerRemove;
+    final confirmed = await showConfirmDialog(
+      context,
+      title: label,
+      message: user.name,
+      confirmText: label,
+    );
+    if (!confirmed || !context.mounted) return;
+
+    final ok = await context.read<AdminViewModel>().toggleTrailPermission(user);
+    if (!context.mounted) return;
+    showAdminToast(
+      context,
+      ok ? context.l10n.changesSaved : context.l10n.adminGenericError,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final vm = context.watch<AdminViewModel>();
@@ -111,7 +133,20 @@ class ManageUsersScreen extends StatelessWidget {
                     ],
                   ),
                 ),
-                const SizedBox(width: 8),
+                const SizedBox(width: 4),
+                // جنب زر الإيقاف
+                IconButton(
+                  tooltip: user.canAddTrails
+                      ? context.l10n.hikerRemove
+                      : context.l10n.hikerAllow,
+                  onPressed: () => _onPermission(context, user),
+                  icon: Icon(
+                    user.canAddTrails
+                        ? Icons.add_location_alt
+                        : Icons.add_location_alt_outlined,
+                    color: user.canAddTrails ? AppColors.primary : AppColors.grey,
+                  ),
+                ),
                 OutlinedButton(
                   style: OutlinedButton.styleFrom(
                     // الثيم يخلي الزر بعرض لا نهائي، فنصغّره
