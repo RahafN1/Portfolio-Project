@@ -98,7 +98,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get statCompleted => 'مكتملة';
 
   @override
-  String get statKmWalked => 'كم مشي';
+  String get statKmWalked => 'كيلومترات المشي';
 
   @override
   String get all => 'الكل';
@@ -128,9 +128,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get email => 'البريد الإلكتروني';
-
-  @override
-  String get emailCannotChange => 'البريد ما يتغير';
 
   @override
   String get saveChanges => 'حفظ التعديلات';
@@ -899,7 +896,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get authForgotSubtitle =>
-      'اكتب إيميلك ونرسل لك رمز تعيدين فيه كلمة المرور.';
+      'أدخل بريدك الإلكتروني وسنرسل لك رمزاً لإعادة تعيين كلمة المرور.';
 
   @override
   String get authSendResetCode => 'إرسال الرمز';
@@ -995,7 +992,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get trailUnsaved => 'تمت إزالة الحفظ';
 
   @override
-  String get trailUnsavedHint => 'تقدرين تضيفينه مرة ثانية';
+  String get trailUnsavedHint => 'تقدر تضيفه مرة ثانية';
 
   @override
   String get reviewsAddPhotos => 'إضافة صور';

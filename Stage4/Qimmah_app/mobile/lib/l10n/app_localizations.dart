@@ -251,7 +251,7 @@ abstract class AppLocalizations {
   /// No description provided for @statKmWalked.
   ///
   /// In ar, this message translates to:
-  /// **'كم مشي'**
+  /// **'كيلومترات المشي'**
   String get statKmWalked;
 
   /// No description provided for @all.
@@ -307,12 +307,6 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'البريد الإلكتروني'**
   String get email;
-
-  /// No description provided for @emailCannotChange.
-  ///
-  /// In ar, this message translates to:
-  /// **'البريد ما يتغير'**
-  String get emailCannotChange;
 
   /// No description provided for @saveChanges.
   ///
@@ -1709,7 +1703,7 @@ abstract class AppLocalizations {
   /// No description provided for @authForgotSubtitle.
   ///
   /// In ar, this message translates to:
-  /// **'اكتب إيميلك ونرسل لك رمز تعيدين فيه كلمة المرور.'**
+  /// **'أدخل بريدك الإلكتروني وسنرسل لك رمزاً لإعادة تعيين كلمة المرور.'**
   String get authForgotSubtitle;
 
   /// No description provided for @authSendResetCode.
@@ -1895,7 +1889,7 @@ abstract class AppLocalizations {
   /// No description provided for @trailUnsavedHint.
   ///
   /// In ar, this message translates to:
-  /// **'تقدرين تضيفينه مرة ثانية'**
+  /// **'تقدر تضيفه مرة ثانية'**
   String get trailUnsavedHint;
 
   /// No description provided for @reviewsAddPhotos.

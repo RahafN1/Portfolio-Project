@@ -128,9 +128,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get email => 'Email';
 
   @override
-  String get emailCannotChange => 'Email can\'t be changed';
-
-  @override
   String get saveChanges => 'Save changes';
 
   @override
