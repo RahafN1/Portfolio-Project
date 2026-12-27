@@ -1061,7 +1061,7 @@ abstract class AppLocalizations {
   /// No description provided for @authCreateAccount.
   ///
   /// In ar, this message translates to:
-  /// **'أنشئ حساب جديد'**
+  /// **'إنشاء حساب جديد'**
   String get authCreateAccount;
 
   /// No description provided for @authOr.

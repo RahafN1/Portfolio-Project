@@ -531,7 +531,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get authNoAccount => 'ما عندك حساب؟';
 
   @override
-  String get authCreateAccount => 'أنشئ حساب جديد';
+  String get authCreateAccount => 'إنشاء حساب جديد';
 
   @override
   String get authOr => 'أو';
