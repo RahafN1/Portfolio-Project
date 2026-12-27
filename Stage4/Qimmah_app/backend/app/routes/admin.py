@@ -202,6 +202,9 @@ def update_trail_route(current_user, trail_id):
                 type: array
                 items:
                   type: number
+            distance:
+              type: number
+              description: Optional new length in km
     responses:
       200:
         description: Route updated, returns the trail details
@@ -214,8 +217,9 @@ def update_trail_route(current_user, trail_id):
       404:
         description: Trail not found
     """
-    route = _body().get("route_coordinates")
-    trail = current_user.update_trail_route(trail_id, route)
+    body = _body()
+    trail = current_user.update_trail_route(
+        trail_id, body.get("route_coordinates"), body.get("distance"))
     return jsonify({"trail": trail.get_details()}), 200
 
 

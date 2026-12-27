@@ -12,6 +12,8 @@ import '../../../core/locale/locale_viewmodel.dart';
 import '../../../l10n/l10n.dart';
 import '../../../core/constants/api_endpoints.dart';
 import 'change_username_dialog.dart';
+import 'widgets/avatar_picker_sheet.dart';
+import 'widgets/user_avatar.dart';
 
 // صفحة حسابي: زائر أو مسجّلة
 class ProfileScreen extends StatelessWidget {
@@ -250,8 +252,8 @@ class ProfileScreen extends StatelessWidget {
           const SizedBox(height: 16),
 
           if (loggedIn) ...[
-            _userCard(context, user.name, user.username,
-                user.email), // الاسم واليوزر والإيميل
+            _userCard(context, user.name, user.username, user.email,
+                user.avatar), // الصورة والاسم واليوزر والإيميل
             const SizedBox(height: 12),
             _stats(context), // الإحصائيات
             const SizedBox(height: 20),
@@ -370,8 +372,8 @@ class ProfileScreen extends StatelessWidget {
   }
 
   // بطاقة المسجّلة
-  Widget _userCard(
-      BuildContext context, String name, String? username, String email) {
+  Widget _userCard(BuildContext context, String name, String? username,
+      String email, String? avatar) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -381,14 +383,32 @@ class ProfileScreen extends StatelessWidget {
       ),
       child: Row(
         children: [
-          CircleAvatar(
-            radius: 28,
-            backgroundColor: AppColors.primary,
-            child: Text(_initial(name),
-                style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 22,
-                    fontWeight: FontWeight.bold)),
+          // الضغط على الصورة يفتح نافذة تغييرها
+          GestureDetector(
+            onTap: () => showAvatarPicker(context),
+            child: Stack(
+              clipBehavior: Clip.none,
+              children: [
+                UserAvatar(avatar: avatar, initial: _initial(name)),
+                // علامة الكاميرا: توضّح إن الصورة تتغير
+                PositionedDirectional(
+                  end: -2,
+                  bottom: -2,
+                  child: Container(
+                    padding: const EdgeInsets.all(4),
+                    decoration: BoxDecoration(
+                      color: AppColors.accent,
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                          color: Theme.of(context).colorScheme.surface,
+                          width: 2),
+                    ),
+                    child: const Icon(Icons.photo_camera,
+                        size: 12, color: Colors.white),
+                  ),
+                ),
+              ],
+            ),
           ),
           const SizedBox(width: 14),
           Expanded(

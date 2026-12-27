@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:typed_data';
 
 import '../../../core/constants/api_endpoints.dart';
 import '../../../core/network/api_client.dart';
@@ -60,6 +61,24 @@ class AuthRepository {
   Future<User> updateUsername(String username) async {
     final data = await api
         .put('${ApiEndpoints.updateMe}/username', {'username': username});
+    final user = User.fromJson(data['user']);
+    await storage.saveUser(jsonEncode(user.toJson()));
+    return user;
+  }
+
+  // اختيار أفتار جاهز (من 1 إلى 16)
+  Future<User> chooseAvatar(int number) async {
+    final data =
+        await api.put('${ApiEndpoints.updateMe}/avatar', {'avatar': number});
+    final user = User.fromJson(data['user']);
+    await storage.saveUser(jsonEncode(user.toJson()));
+    return user;
+  }
+
+  // رفع صورة من الجوال
+  Future<User> uploadAvatar(Uint8List bytes) async {
+    final data = await api
+        .postFiles('${ApiEndpoints.updateMe}/avatar', 'image', [bytes]);
     final user = User.fromJson(data['user']);
     await storage.saveUser(jsonEncode(user.toJson()));
     return user;

@@ -23,6 +23,7 @@ class AdminViewModel extends ChangeNotifier {
   List<AdminUser> users = [];
 
   bool isLoading = true;
+  Object? lastError; // آخر خطأ في الحفظ (نعرف منه هل السبب النت)
   String? errorMessage;
 
   // silent = true: نحدّث البيانات بدون ما نخفي الشاشة بدائرة تحميل
@@ -67,7 +68,8 @@ class AdminViewModel extends ChangeNotifier {
       if (images.isNotEmpty && trailId != null) {
         await repository.uploadTrailImages(trailId, images);
       }
-    } catch (_) {
+    } catch (e) {
+      lastError = e;
       return false;
     }
     await load(silent: true);
@@ -79,13 +81,18 @@ class AdminViewModel extends ChangeNotifier {
     Trail trail,
     Map<String, dynamic> data, {
     List<Uint8List> images = const [],
+    Map<String, dynamic>? route,
   }) async {
     try {
       await repository.updateTrail(trail.id, data);
+      if (route != null) {
+        await repository.updateTrailRoute(trail.id, route, data['distance']);
+      }
       if (images.isNotEmpty) {
         await repository.uploadTrailImages(trail.id, images);
       }
-    } catch (_) {
+    } catch (e) {
+      lastError = e;
       return false;
     }
     await load(silent: true);

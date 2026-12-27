@@ -4,6 +4,7 @@ class User {
   final String? username; // الحسابات القديمة ما عندها
   final bool? canChangeUsername; // null = محفوظ من نسخة قديمة
   final bool? privacyAccepted; // null = ما نعرف (السيرفر ما أرسلها)
+  final String? avatar; // "avatar:5" أو رابط صورة، null = أول حرف من الاسم
   final String email;
   final String role; // user أو admin أو guest
 
@@ -13,6 +14,7 @@ class User {
     this.username,
     this.canChangeUsername,
     this.privacyAccepted,
+    this.avatar,
     required this.email,
     required this.role,
   });
@@ -25,6 +27,7 @@ class User {
       username: json['username'],
       canChangeUsername: json['can_change_username'],
       privacyAccepted: json['privacy_accepted'],
+      avatar: json['avatar'],
       email: json['email'] ?? '',
       role: json['role'] ?? 'user',
     );
@@ -38,6 +41,7 @@ class User {
       'username': username,
       'can_change_username': canChangeUsername,
       'privacy_accepted': privacyAccepted,
+      'avatar': avatar,
       'email': email,
       'role': role
     };

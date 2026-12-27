@@ -1945,6 +1945,336 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'اسم المستخدم محجوز، جرب غيره'**
   String get usernameTaken;
+
+  /// No description provided for @routeSectionTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إحداثيات المسار'**
+  String get routeSectionTitle;
+
+  /// No description provided for @routeNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما فيه مسار محدد'**
+  String get routeNone;
+
+  /// No description provided for @routeSummary.
+  ///
+  /// In ar, this message translates to:
+  /// **'{km} كم، {count} نقطة'**
+  String routeSummary(String km, int count);
+
+  /// No description provided for @routeRecordGps.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل GPS'**
+  String get routeRecordGps;
+
+  /// No description provided for @routeDraw.
+  ///
+  /// In ar, this message translates to:
+  /// **'رسم يدوي'**
+  String get routeDraw;
+
+  /// No description provided for @routeUseDraft.
+  ///
+  /// In ar, this message translates to:
+  /// **'استخدم المسار المحفوظ ({count} نقطة)'**
+  String routeUseDraft(int count);
+
+  /// No description provided for @routeRecordTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل المسار'**
+  String get routeRecordTitle;
+
+  /// No description provided for @routeStart.
+  ///
+  /// In ar, this message translates to:
+  /// **'بدء التسجيل'**
+  String get routeStart;
+
+  /// No description provided for @routePause.
+  ///
+  /// In ar, this message translates to:
+  /// **'إيقاف مؤقت'**
+  String get routePause;
+
+  /// No description provided for @routeResume.
+  ///
+  /// In ar, this message translates to:
+  /// **'استئناف'**
+  String get routeResume;
+
+  /// No description provided for @routeFinish.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنهاء'**
+  String get routeFinish;
+
+  /// No description provided for @routeDistance.
+  ///
+  /// In ar, this message translates to:
+  /// **'المسافة (كم)'**
+  String get routeDistance;
+
+  /// No description provided for @routeDuration.
+  ///
+  /// In ar, this message translates to:
+  /// **'مدة التسجيل'**
+  String get routeDuration;
+
+  /// No description provided for @routePoints.
+  ///
+  /// In ar, this message translates to:
+  /// **'النقاط'**
+  String get routePoints;
+
+  /// No description provided for @routeSource.
+  ///
+  /// In ar, this message translates to:
+  /// **'المصدر'**
+  String get routeSource;
+
+  /// No description provided for @routeManual.
+  ///
+  /// In ar, this message translates to:
+  /// **'يدوي'**
+  String get routeManual;
+
+  /// No description provided for @routeWeakSignal.
+  ///
+  /// In ar, this message translates to:
+  /// **'إشارة GPS ضعيفة، بانتظار قراءة أدق'**
+  String get routeWeakSignal;
+
+  /// No description provided for @routeGpsOff.
+  ///
+  /// In ar, this message translates to:
+  /// **'شغّل خدمة الموقع (GPS)'**
+  String get routeGpsOff;
+
+  /// No description provided for @routeNoPermission.
+  ///
+  /// In ar, this message translates to:
+  /// **'نحتاج إذن الموقع من الإعدادات'**
+  String get routeNoPermission;
+
+  /// No description provided for @routeTooShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'المسار قصير، امشِ أكثر ثم أنهِ'**
+  String get routeTooShort;
+
+  /// No description provided for @routeRecordingNotification.
+  ///
+  /// In ar, this message translates to:
+  /// **'جارٍ تسجيل المسار'**
+  String get routeRecordingNotification;
+
+  /// No description provided for @routeDraftTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل محفوظ'**
+  String get routeDraftTitle;
+
+  /// No description provided for @routeDraftMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'عندك تسجيل فيه {count} نقطة. تكمله؟'**
+  String routeDraftMessage(int count);
+
+  /// No description provided for @routeContinue.
+  ///
+  /// In ar, this message translates to:
+  /// **'أكمل'**
+  String get routeContinue;
+
+  /// No description provided for @routeDiscard.
+  ///
+  /// In ar, this message translates to:
+  /// **'احذفه'**
+  String get routeDiscard;
+
+  /// No description provided for @routeLeaveTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'التسجيل شغال'**
+  String get routeLeaveTitle;
+
+  /// No description provided for @routeLeaveMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'بنوقف التسجيل مؤقتاً ونحفظه.'**
+  String get routeLeaveMessage;
+
+  /// No description provided for @routeLeave.
+  ///
+  /// In ar, this message translates to:
+  /// **'إيقاف وخروج'**
+  String get routeLeave;
+
+  /// No description provided for @routePreviewTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'معاينة المسار'**
+  String get routePreviewTitle;
+
+  /// No description provided for @routeEditTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل المسار'**
+  String get routeEditTitle;
+
+  /// No description provided for @routeTapToAdd.
+  ///
+  /// In ar, this message translates to:
+  /// **'اضغط على الخريطة لإضافة نقطة، أو على نقطة لتحديدها'**
+  String get routeTapToAdd;
+
+  /// No description provided for @routeTapToMove.
+  ///
+  /// In ar, this message translates to:
+  /// **'اضغط على المكان الجديد لنقل النقطة، أو احذفها'**
+  String get routeTapToMove;
+
+  /// No description provided for @routeZoomToEdit.
+  ///
+  /// In ar, this message translates to:
+  /// **'كبّر الخريطة عشان تظهر النقاط'**
+  String get routeZoomToEdit;
+
+  /// No description provided for @routeUndo.
+  ///
+  /// In ar, this message translates to:
+  /// **'تراجع'**
+  String get routeUndo;
+
+  /// No description provided for @routeDeletePoint.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف نقطة'**
+  String get routeDeletePoint;
+
+  /// No description provided for @routeClear.
+  ///
+  /// In ar, this message translates to:
+  /// **'مسح الكل'**
+  String get routeClear;
+
+  /// No description provided for @routeClearTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مسح المسار'**
+  String get routeClearTitle;
+
+  /// No description provided for @routeClearMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمسح كل النقاط؟'**
+  String get routeClearMessage;
+
+  /// No description provided for @routeDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم'**
+  String get routeDone;
+
+  /// No description provided for @routeEdit.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل'**
+  String get routeEdit;
+
+  /// No description provided for @routeRedo.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة'**
+  String get routeRedo;
+
+  /// No description provided for @routeRedoTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة المسار'**
+  String get routeRedoTitle;
+
+  /// No description provided for @routeRedoMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'المسار الحالي بينحذف.'**
+  String get routeRedoMessage;
+
+  /// No description provided for @routeApprove.
+  ///
+  /// In ar, this message translates to:
+  /// **'اعتماد'**
+  String get routeApprove;
+
+  /// No description provided for @routeSavedOnDevice.
+  ///
+  /// In ar, this message translates to:
+  /// **'انحفظ المسار بالجهاز، اربطه من نموذج إضافة أو تعديل المسار'**
+  String get routeSavedOnDevice;
+
+  /// No description provided for @routeQueued.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما فيه اتصال، انحفظ وبينرفع لحاله'**
+  String get routeQueued;
+
+  /// No description provided for @routeQueuedNoImages.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما فيه اتصال، انحفظ بدون الصور وبينرفع لحاله'**
+  String get routeQueuedNoImages;
+
+  /// No description provided for @routePending.
+  ///
+  /// In ar, this message translates to:
+  /// **'بانتظار الرفع: {count}'**
+  String routePending(int count);
+
+  /// No description provided for @routeSyncNow.
+  ///
+  /// In ar, this message translates to:
+  /// **'ارفع الحين'**
+  String get routeSyncNow;
+
+  /// No description provided for @avatarTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'صورتك الشخصية'**
+  String get avatarTitle;
+
+  /// No description provided for @avatarFromGallery.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختيار من صور الجوال'**
+  String get avatarFromGallery;
+
+  /// No description provided for @avatarCrop.
+  ///
+  /// In ar, this message translates to:
+  /// **'قص الصورة'**
+  String get avatarCrop;
+
+  /// No description provided for @avatarDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم'**
+  String get avatarDone;
+
+  /// No description provided for @avatarSaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تحديث صورتك'**
+  String get avatarSaved;
+
+  /// No description provided for @avatarPickFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما قدرنا نفتح الصورة، جرّب مرة ثانية'**
+  String get avatarPickFailed;
 }
 
 class _AppLocalizationsDelegate

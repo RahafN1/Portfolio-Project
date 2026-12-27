@@ -1023,4 +1023,180 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get usernameTaken => 'اسم المستخدم محجوز، جرب غيره';
+
+  @override
+  String get routeSectionTitle => 'إحداثيات المسار';
+
+  @override
+  String get routeNone => 'ما فيه مسار محدد';
+
+  @override
+  String routeSummary(String km, int count) {
+    return '$km كم، $count نقطة';
+  }
+
+  @override
+  String get routeRecordGps => 'تسجيل GPS';
+
+  @override
+  String get routeDraw => 'رسم يدوي';
+
+  @override
+  String routeUseDraft(int count) {
+    return 'استخدم المسار المحفوظ ($count نقطة)';
+  }
+
+  @override
+  String get routeRecordTitle => 'تسجيل المسار';
+
+  @override
+  String get routeStart => 'بدء التسجيل';
+
+  @override
+  String get routePause => 'إيقاف مؤقت';
+
+  @override
+  String get routeResume => 'استئناف';
+
+  @override
+  String get routeFinish => 'إنهاء';
+
+  @override
+  String get routeDistance => 'المسافة (كم)';
+
+  @override
+  String get routeDuration => 'مدة التسجيل';
+
+  @override
+  String get routePoints => 'النقاط';
+
+  @override
+  String get routeSource => 'المصدر';
+
+  @override
+  String get routeManual => 'يدوي';
+
+  @override
+  String get routeWeakSignal => 'إشارة GPS ضعيفة، بانتظار قراءة أدق';
+
+  @override
+  String get routeGpsOff => 'شغّل خدمة الموقع (GPS)';
+
+  @override
+  String get routeNoPermission => 'نحتاج إذن الموقع من الإعدادات';
+
+  @override
+  String get routeTooShort => 'المسار قصير، امشِ أكثر ثم أنهِ';
+
+  @override
+  String get routeRecordingNotification => 'جارٍ تسجيل المسار';
+
+  @override
+  String get routeDraftTitle => 'تسجيل محفوظ';
+
+  @override
+  String routeDraftMessage(int count) {
+    return 'عندك تسجيل فيه $count نقطة. تكمله؟';
+  }
+
+  @override
+  String get routeContinue => 'أكمل';
+
+  @override
+  String get routeDiscard => 'احذفه';
+
+  @override
+  String get routeLeaveTitle => 'التسجيل شغال';
+
+  @override
+  String get routeLeaveMessage => 'بنوقف التسجيل مؤقتاً ونحفظه.';
+
+  @override
+  String get routeLeave => 'إيقاف وخروج';
+
+  @override
+  String get routePreviewTitle => 'معاينة المسار';
+
+  @override
+  String get routeEditTitle => 'تعديل المسار';
+
+  @override
+  String get routeTapToAdd =>
+      'اضغط على الخريطة لإضافة نقطة، أو على نقطة لتحديدها';
+
+  @override
+  String get routeTapToMove => 'اضغط على المكان الجديد لنقل النقطة، أو احذفها';
+
+  @override
+  String get routeZoomToEdit => 'كبّر الخريطة عشان تظهر النقاط';
+
+  @override
+  String get routeUndo => 'تراجع';
+
+  @override
+  String get routeDeletePoint => 'حذف نقطة';
+
+  @override
+  String get routeClear => 'مسح الكل';
+
+  @override
+  String get routeClearTitle => 'مسح المسار';
+
+  @override
+  String get routeClearMessage => 'تمسح كل النقاط؟';
+
+  @override
+  String get routeDone => 'تم';
+
+  @override
+  String get routeEdit => 'تعديل';
+
+  @override
+  String get routeRedo => 'إعادة';
+
+  @override
+  String get routeRedoTitle => 'إعادة المسار';
+
+  @override
+  String get routeRedoMessage => 'المسار الحالي بينحذف.';
+
+  @override
+  String get routeApprove => 'اعتماد';
+
+  @override
+  String get routeSavedOnDevice =>
+      'انحفظ المسار بالجهاز، اربطه من نموذج إضافة أو تعديل المسار';
+
+  @override
+  String get routeQueued => 'ما فيه اتصال، انحفظ وبينرفع لحاله';
+
+  @override
+  String get routeQueuedNoImages =>
+      'ما فيه اتصال، انحفظ بدون الصور وبينرفع لحاله';
+
+  @override
+  String routePending(int count) {
+    return 'بانتظار الرفع: $count';
+  }
+
+  @override
+  String get routeSyncNow => 'ارفع الحين';
+
+  @override
+  String get avatarTitle => 'صورتك الشخصية';
+
+  @override
+  String get avatarFromGallery => 'اختيار من صور الجوال';
+
+  @override
+  String get avatarCrop => 'قص الصورة';
+
+  @override
+  String get avatarDone => 'تم';
+
+  @override
+  String get avatarSaved => 'تم تحديث صورتك';
+
+  @override
+  String get avatarPickFailed => 'ما قدرنا نفتح الصورة، جرّب مرة ثانية';
 }

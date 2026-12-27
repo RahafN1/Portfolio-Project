@@ -22,6 +22,11 @@ from app.models.favorite import Favorite
 from app.models.review import Review
 from app.models.token_blocklist import TokenBlocklist
 from app.models.trail import Trail
+from app.services.cloudinary_service import (
+    delete_avatar_image,
+    upload_avatar_image,
+    validate_review_image,
+)
 from app.utils.decorators import login_required
 
 users_bp = Blueprint("users", __name__)
@@ -130,6 +135,82 @@ def accept_privacy(current_user):
     """
     user = current_user.accept_privacy()
     return jsonify({"user": user.to_dict()}), 200
+
+
+# ---------- Profile picture ----------
+
+@users_bp.put("/me/avatar")
+@login_required
+def choose_avatar(current_user):
+    """Use one of the app's 16 avatars.
+    ---
+    tags:
+      - Users
+    security:
+      - Bearer: []
+    parameters:
+      - in: body
+        name: body
+        required: true
+        schema:
+          type: object
+          properties:
+            avatar:
+              type: integer
+              example: 5
+    responses:
+      200:
+        description: Picture updated
+      400:
+        description: avatar must be a number from 1 to 16
+      401:
+        description: Missing or expired token
+    """
+    data = request.get_json(silent=True) or {}
+    old = current_user.set_preset_avatar(data.get("avatar"))
+    delete_avatar_image(old)
+    return jsonify({"user": current_user.to_dict()}), 200
+
+
+@users_bp.post("/me/avatar")
+@login_required
+def upload_avatar(current_user):
+    """Upload a photo as my profile picture.
+    ---
+    tags:
+      - Users
+    security:
+      - Bearer: []
+    consumes:
+      - multipart/form-data
+    parameters:
+      - in: formData
+        name: image
+        type: file
+        required: true
+    responses:
+      200:
+        description: Picture updated
+      400:
+        description: Missing, not an image, or bigger than 5 MB
+      401:
+        description: Missing or expired token
+      502:
+        description: Upload failed
+    """
+    file = request.files.get("image")
+    if file is None:
+        raise APIError("image is required", 400)
+    validate_review_image(file)
+
+    try:
+        url = upload_avatar_image(file)
+    except Exception:  # noqa: BLE001
+        raise APIError("Could not upload the photo, please try again", 502)
+
+    old = current_user.save_avatar(url)
+    delete_avatar_image(old)
+    return jsonify({"user": current_user.to_dict()}), 200
 
 
 # ---------- Reviews (endpoint 7) ----------
@@ -385,7 +466,9 @@ def delete_current_user(current_user):
     """
     if current_user.role == "admin":
         raise APIError("Admin accounts cannot be deleted here", 403)
+    avatar = current_user.avatar
     db.session.add(TokenBlocklist(jti=get_jwt()["jti"]))
     db.session.delete(current_user)
     db.session.commit()
+    delete_avatar_image(avatar)
     return jsonify({"message": "Account deleted"}), 200

@@ -111,6 +111,18 @@ class AdminRepository {
     );
   }
 
+  // استبدال خط المسار (ترتيب النقاط محفوظ) مع المسافة
+  Future<void> updateTrailRoute(
+    int trailId,
+    Map<String, dynamic> route,
+    num distance,
+  ) async {
+    await api.put(
+      '${ApiEndpoints.adminTrails}/$trailId/route',
+      {'route_coordinates': route, 'distance': distance},
+    );
+  }
+
   // حذف مسار
   Future<void> deleteTrail(int trailId) async {
     await api.delete(
