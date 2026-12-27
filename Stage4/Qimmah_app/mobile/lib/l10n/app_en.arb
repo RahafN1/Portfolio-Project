@@ -578,5 +578,13 @@
     "placeholders": {
       "name": {"type": "String"}
     }
-  }
+  },
+  "trailsAddedBy": "by {name}",
+  "@trailsAddedBy": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "adminAddedBy": "Added by (optional)",
+  "adminAddedByHelp": "Shown to users with the trail"
 }

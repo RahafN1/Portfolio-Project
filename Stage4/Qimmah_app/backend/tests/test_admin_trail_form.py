@@ -45,3 +45,17 @@ def test_edit_can_remove_images(client, admin_token):
     assert response.status_code == 200
     db.session.expire_all()
     assert db.session.get(Trail, trail_id).image_list == ["b.jpg"]
+
+
+def test_new_trails_are_not_certified(client, admin_token):
+    trail = add(client, admin_token, is_certified=True).get_json()["trail"]
+    assert trail["is_certified"] is False
+
+
+def test_added_by_is_saved_and_can_be_cleared(client, admin_token):
+    trail = add(client, admin_token, added_by=" Sara ").get_json()["trail"]
+    assert trail["added_by"] == "Sara"
+    response = client.put(f"/api/admin/trails/{trail['id']}",
+                          json={"added_by": ""}, headers=auth(admin_token))
+    assert response.get_json()["trail"]["added_by"] is None
+    assert add(client, admin_token, name="ثاني", added_by="x" * 41).status_code == 400

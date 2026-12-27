@@ -39,6 +39,7 @@ class _AddTrailScreenState extends State<AddTrailScreen> {
   final _durationController = TextEditingController();
   final _descriptionController = TextEditingController();
   final _mapController = TextEditingController();
+  final _addedByController = TextEditingController(); // اختياري
 
   // مفتاح لكل حقل عشان ننزل لأول حقل ناقص
   final Map<String, GlobalKey> _keys = {
@@ -160,6 +161,7 @@ class _AddTrailScreenState extends State<AddTrailScreen> {
       _durationController.text = trail.durationAr;
       _descriptionController.text = trail.descriptionAr;
       _mapController.text = trail.mapUrl ?? '';
+      _addedByController.text = trail.addedBy ?? '';
       _existingImages.addAll(trail.images);
       _loadDetails(trail.id);
     }
@@ -209,6 +211,7 @@ class _AddTrailScreenState extends State<AddTrailScreen> {
     _durationController.dispose();
     _descriptionController.dispose();
     _mapController.dispose();
+    _addedByController.dispose();
     super.dispose();
   }
 
@@ -322,6 +325,8 @@ class _AddTrailScreenState extends State<AddTrailScreen> {
       'distance': _parseDistance(),
       'estimated_duration': _durationController.text.trim(),
       'map_url': extractUrl(_mapController.text),
+      // فاضي = بدون اسم
+      'added_by': _addedByController.text.trim(),
       // النبذة ما نرسلها فاضية، عشان ما نمسح النبذة القديمة في التعديل
       if (description.isNotEmpty) 'description': description,
       // الصور اللي بقيت بعد الحذف
@@ -687,6 +692,19 @@ class _AddTrailScreenState extends State<AddTrailScreen> {
               title: l10n.adminSectionAbout,
               children: [
                 _Field(
+                  label: l10n.adminAddedBy,
+                  optional: true,
+                  child: TextField(
+                    controller: _addedByController,
+                    maxLength: 40,
+                    textCapitalization: TextCapitalization.words,
+                    decoration: _decoration(
+                      hint: 'Sara',
+                      helper: l10n.adminAddedByHelp,
+                    ).copyWith(counterText: ''),
+                  ),
+                ),
+                _Field(
                   key: _keys['description'],
                   label: l10n.adminTrailAbout,
                   child: TextField(
@@ -1015,12 +1033,14 @@ class _Field extends StatelessWidget {
   final String label;
   final Widget child;
   final String? error;
+  final bool optional; // بدون نجمة
 
   const _Field({
     super.key,
     required this.label,
     required this.child,
     this.error,
+    this.optional = false,
   });
 
   @override
@@ -1033,11 +1053,12 @@ class _Field extends StatelessWidget {
           Text.rich(
             TextSpan(
               text: label,
-              children: const [
-                TextSpan(
-                  text: ' *',
-                  style: TextStyle(color: adminDanger),
-                ),
+              children: [
+                if (!optional)
+                  const TextSpan(
+                    text: ' *',
+                    style: TextStyle(color: adminDanger),
+                  ),
               ],
             ),
             maxLines: 1,

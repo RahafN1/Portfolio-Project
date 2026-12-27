@@ -594,5 +594,13 @@
     "placeholders": {
       "name": {"type": "String"}
     }
-  }
+  },
+  "trailsAddedBy": "بواسطة {name}",
+  "@trailsAddedBy": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "adminAddedBy": "اسم مضيف المسار (اختياري)",
+  "adminAddedByHelp": "يظهر للمستخدمين مع المسار"
 }

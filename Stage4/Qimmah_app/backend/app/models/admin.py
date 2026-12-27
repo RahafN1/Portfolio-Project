@@ -120,6 +120,11 @@ class Admin(User):
             trail.name_en = name_en
         if "map_url" in data:
             trail.map_url = Admin._validate_map_url(data["map_url"])
+        if "added_by" in data:
+            added_by = str(data["added_by"] or "").strip()
+            if len(added_by) > 40:
+                raise APIError("added_by is too long", 400)
+            trail.added_by = added_by or None
         if "description" in data:
             trail.description = data["description"]
         if "region" in data:

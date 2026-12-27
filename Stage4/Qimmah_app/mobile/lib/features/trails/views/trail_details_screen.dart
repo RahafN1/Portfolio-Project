@@ -297,6 +297,21 @@ class _TitleRow extends StatelessWidget {
               WeatherIcon(lat: trail.startLat!, lng: trail.startLng!),
           ],
         ),
+        if (trail.addedBy != null) ...[
+          const SizedBox(height: 4),
+          Row(
+            children: [
+              const Icon(Icons.person_outline, size: 18, color: AppColors.grey),
+              const SizedBox(width: 4),
+              Expanded(
+                child: Text(
+                  context.l10n.trailsAddedBy(trail.addedBy!),
+                  style: const TextStyle(color: AppColors.grey, fontSize: 14),
+                ),
+              ),
+            ],
+          ),
+        ],
       ],
     );
   }

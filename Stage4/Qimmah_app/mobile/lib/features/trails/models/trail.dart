@@ -27,6 +27,7 @@ class Trail {
   final List<LatLng> accessPoints; // طريق السيارة من المدخل للمسار
   final List<LatLng> routePoints; // نقاط خط المسار (من GeoJSON)
   final String? mapUrl; // رابط قوقل ماب من الأدمن
+  final String? addedBy; // اسم اللي أضاف المسار
 
   Trail({
     required this.id,
@@ -53,6 +54,7 @@ class Trail {
     this.tipsEn = const [],
     this.routePoints = const [],
     this.mapUrl,
+    this.addedBy,
   });
 
   // ---------- تختار حسب اللغة الحالية (الشاشات تستخدم هذي) ----------
@@ -82,7 +84,7 @@ class Trail {
       durationEn:
           json['estimated_duration_en'] ?? json['estimated_duration'] ?? '',
       averageRating: double.tryParse(json['average_rating'].toString()),
-      isCertified: json['is_certified'] ?? true, // كل المسارات معتمدة من الاتحاد
+      isCertified: json['is_certified'] ?? false, // معتمد من الاتحاد
       coverImage:
           json['cover_image'] ?? (images.isNotEmpty ? images.first : null),
       descriptionAr: json['description_ar'] ?? json['description'] ?? '',
@@ -97,6 +99,7 @@ class Trail {
       tipsEn: _parseTips(json['safety_tips_en'] ?? json['safety_tips']),
       routePoints: _parseRoute(json['route_coordinates']),
       mapUrl: json['map_url'],
+      addedBy: json['added_by'],
     );
   }
 
@@ -159,6 +162,7 @@ class Trail {
       tipsEn: tipsEn,
       routePoints: routePoints,
       mapUrl: mapUrl,
+      addedBy: addedBy,
     );
   }
 

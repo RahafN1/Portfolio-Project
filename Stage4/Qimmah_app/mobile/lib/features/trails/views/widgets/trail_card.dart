@@ -83,10 +83,16 @@ class TrailCard extends StatelessWidget {
                         Icon(Icons.location_on_outlined,
                             size: 16, color: AppColors.muted(context)),
                         const SizedBox(width: 4),
-                        Text(
-                          trail.region,
-                          style: TextStyle(
-                              color: AppColors.muted(context), fontSize: 13),
+                        Flexible(
+                          child: Text(
+                            trail.addedBy == null
+                                ? trail.region
+                                : '${trail.region} · ${L10n.tr.trailsAddedBy(trail.addedBy!)}',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                                color: AppColors.muted(context), fontSize: 13),
+                          ),
                         ),
                       ],
                     ),

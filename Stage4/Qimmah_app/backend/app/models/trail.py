@@ -30,6 +30,11 @@ class Trail(db.Model):
     access_route = db.Column("accessRoute", db.JSON)
     # رابط قوقل ماب اللي يحطه الأدمن (للاتجاهات)
     map_url = db.Column("mapUrl", db.String(500))
+    # المعتمدة من الاتحاد بس (المسارات الجديدة غير معتمدة)
+    is_certified = db.Column("isCertified", db.Boolean, nullable=False,
+                             default=False, server_default=db.false())
+    # اسم اللي أضاف المسار (يظهر للمستخدمين)
+    added_by = db.Column("addedBy", db.String(40))
     created_at = db.Column("createdAt", db.DateTime, server_default=db.func.now())
 
     # ---------- English versions of the text fields ----------
@@ -112,7 +117,8 @@ class Trail(db.Model):
             "estimated_duration_ar": duration_ar,
             "estimated_duration_en": duration_en,
             "average_rating": average_rating,
-            "is_certified": True,
+            "is_certified": self.is_certified,
+            "added_by": self.added_by,
             "cover_image": images[0] if images else None,
             "start_point": self.get_location()["start_point"],
             "access_point": self._point(self.access_latitude, self.access_longitude),
@@ -157,7 +163,8 @@ class Trail(db.Model):
             "safety_tips_ar": tips_ar,
             "safety_tips_en": tips_en,
             "average_rating": self.get_average_rating(),
-            "is_certified": True,
+            "is_certified": self.is_certified,
+            "added_by": self.added_by,
             "created_at": self.created_at.isoformat() + "Z" if self.created_at else None,
             "access_point": self._point(self.access_latitude, self.access_longitude),
             "access_route": self.access_route,

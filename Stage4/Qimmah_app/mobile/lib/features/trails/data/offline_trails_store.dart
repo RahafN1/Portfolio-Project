@@ -60,6 +60,8 @@ class OfflineTrailsStore {
         'estimated_duration_en': t.durationEn,
         'average_rating': t.averageRating,
         'is_certified': t.isCertified,
+        'map_url': t.mapUrl,
+        'added_by': t.addedBy,
         'cover_image': t.coverImage,
         'description_ar': t.descriptionAr,
         'description_en': t.descriptionEn,
