@@ -1199,4 +1199,58 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get avatarPickFailed => 'ما قدرنا نفتح الصورة، جرّب مرة ثانية';
+
+  @override
+  String get adminFieldRequired => 'هذا الحقل مطلوب';
+
+  @override
+  String get adminFixErrors => 'أكمل الحقول الناقصة';
+
+  @override
+  String get adminPhotoRequired => 'أضف صورة واحدة على الأقل';
+
+  @override
+  String get adminNameArInvalid => 'اكتب الاسم بالعربي';
+
+  @override
+  String get adminNameEnInvalid => 'اكتب الاسم بالإنجليزي';
+
+  @override
+  String get adminRouteRequired => 'سجّل المسار أو ارسمه';
+
+  @override
+  String get adminDistanceInvalid => 'اكتب مسافة صحيحة';
+
+  @override
+  String get adminMapLink => 'رابط قوقل ماب';
+
+  @override
+  String get adminMapLinkHelp =>
+      'من قوقل ماب: مشاركة ثم نسخ الرابط. يستخدم لزر الاتجاهات';
+
+  @override
+  String get adminMapLinkInvalid => 'الصق رابط من قوقل ماب';
+
+  @override
+  String get adminPaste => 'لصق';
+
+  @override
+  String get adminSectionPhotos => 'الصور';
+
+  @override
+  String get adminSectionBasics => 'المعلومات الأساسية';
+
+  @override
+  String get adminSectionLocation => 'المسار والموقع';
+
+  @override
+  String get adminSectionAbout => 'الوصف';
+
+  @override
+  String get adminRegionSearchHint => 'ابحث أو اكتب منطقة جديدة';
+
+  @override
+  String adminRegionAddNew(String name) {
+    return 'إضافة «$name» كمنطقة جديدة';
+  }
 }

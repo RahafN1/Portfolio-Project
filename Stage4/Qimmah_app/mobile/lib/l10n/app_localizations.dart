@@ -2275,6 +2275,108 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'ما قدرنا نفتح الصورة، جرّب مرة ثانية'**
   String get avatarPickFailed;
+
+  /// No description provided for @adminFieldRequired.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا الحقل مطلوب'**
+  String get adminFieldRequired;
+
+  /// No description provided for @adminFixErrors.
+  ///
+  /// In ar, this message translates to:
+  /// **'أكمل الحقول الناقصة'**
+  String get adminFixErrors;
+
+  /// No description provided for @adminPhotoRequired.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف صورة واحدة على الأقل'**
+  String get adminPhotoRequired;
+
+  /// No description provided for @adminNameArInvalid.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب الاسم بالعربي'**
+  String get adminNameArInvalid;
+
+  /// No description provided for @adminNameEnInvalid.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب الاسم بالإنجليزي'**
+  String get adminNameEnInvalid;
+
+  /// No description provided for @adminRouteRequired.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل المسار أو ارسمه'**
+  String get adminRouteRequired;
+
+  /// No description provided for @adminDistanceInvalid.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب مسافة صحيحة'**
+  String get adminDistanceInvalid;
+
+  /// No description provided for @adminMapLink.
+  ///
+  /// In ar, this message translates to:
+  /// **'رابط قوقل ماب'**
+  String get adminMapLink;
+
+  /// No description provided for @adminMapLinkHelp.
+  ///
+  /// In ar, this message translates to:
+  /// **'من قوقل ماب: مشاركة ثم نسخ الرابط. يستخدم لزر الاتجاهات'**
+  String get adminMapLinkHelp;
+
+  /// No description provided for @adminMapLinkInvalid.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصق رابط من قوقل ماب'**
+  String get adminMapLinkInvalid;
+
+  /// No description provided for @adminPaste.
+  ///
+  /// In ar, this message translates to:
+  /// **'لصق'**
+  String get adminPaste;
+
+  /// No description provided for @adminSectionPhotos.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصور'**
+  String get adminSectionPhotos;
+
+  /// No description provided for @adminSectionBasics.
+  ///
+  /// In ar, this message translates to:
+  /// **'المعلومات الأساسية'**
+  String get adminSectionBasics;
+
+  /// No description provided for @adminSectionLocation.
+  ///
+  /// In ar, this message translates to:
+  /// **'المسار والموقع'**
+  String get adminSectionLocation;
+
+  /// No description provided for @adminSectionAbout.
+  ///
+  /// In ar, this message translates to:
+  /// **'الوصف'**
+  String get adminSectionAbout;
+
+  /// No description provided for @adminRegionSearchHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث أو اكتب منطقة جديدة'**
+  String get adminRegionSearchHint;
+
+  /// No description provided for @adminRegionAddNew.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة «{name}» كمنطقة جديدة'**
+  String adminRegionAddNew(String name);
 }
 
 class _AppLocalizationsDelegate

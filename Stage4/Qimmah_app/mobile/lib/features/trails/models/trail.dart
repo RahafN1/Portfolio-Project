@@ -26,6 +26,7 @@ class Trail {
   final double? accessLng; // جديد (access)
   final List<LatLng> accessPoints; // طريق السيارة من المدخل للمسار
   final List<LatLng> routePoints; // نقاط خط المسار (من GeoJSON)
+  final String? mapUrl; // رابط قوقل ماب من الأدمن
 
   Trail({
     required this.id,
@@ -51,6 +52,7 @@ class Trail {
     this.tipsAr = const [],
     this.tipsEn = const [],
     this.routePoints = const [],
+    this.mapUrl,
   });
 
   // ---------- تختار حسب اللغة الحالية (الشاشات تستخدم هذي) ----------
@@ -94,6 +96,7 @@ class Trail {
       tipsAr: _parseTips(json['safety_tips_ar'] ?? json['safety_tips']),
       tipsEn: _parseTips(json['safety_tips_en'] ?? json['safety_tips']),
       routePoints: _parseRoute(json['route_coordinates']),
+      mapUrl: json['map_url'],
     );
   }
 
@@ -155,6 +158,7 @@ class Trail {
       tipsAr: tipsAr,
       tipsEn: tipsEn,
       routePoints: routePoints,
+      mapUrl: mapUrl,
     );
   }
 
@@ -164,13 +168,19 @@ class Trail {
 
   bool get hasStartPoint => startLat != null && startLng != null;
 
-  // رابط الاتجاهات: نقطة الوصول، وإذا ما فيه نستخدم نقطة البداية
-  String? get directionsUrl => hasStartPoint
+  bool get _hasMapUrl => mapUrl != null && mapUrl!.isNotEmpty;
+
+  // رابط الاتجاهات: رابط قوقل ماب، وإذا ما فيه فنقطة الوصول ثم نقطة البداية
+  String? get directionsUrl => _hasMapUrl
+      ? mapUrl
+      : hasStartPoint
       ? 'https://www.google.com/maps/dir/?api=1&destination=${accessLat ?? startLat},${accessLng ?? startLng}'
       : null;
 
   // رابط عرض الموقع (للمشاركة)
-  String? get locationUrl => hasStartPoint
+  String? get locationUrl => _hasMapUrl
+      ? mapUrl
+      : hasStartPoint
       ? 'https://www.google.com/maps/search/?api=1&query=${accessLat ?? startLat},${accessLng ?? startLng}'
       : null;
 }

@@ -1233,4 +1233,58 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get avatarPickFailed =>
       'We couldn\'t open the photo, please try again';
+
+  @override
+  String get adminFieldRequired => 'This field is required';
+
+  @override
+  String get adminFixErrors => 'Complete the missing fields';
+
+  @override
+  String get adminPhotoRequired => 'Add at least one photo';
+
+  @override
+  String get adminNameArInvalid => 'Write this name in Arabic';
+
+  @override
+  String get adminNameEnInvalid => 'Write this name in English';
+
+  @override
+  String get adminRouteRequired => 'Record or draw the route';
+
+  @override
+  String get adminDistanceInvalid => 'Enter a valid distance';
+
+  @override
+  String get adminMapLink => 'Google Maps link';
+
+  @override
+  String get adminMapLinkHelp =>
+      'In Google Maps: Share, then Copy link. Used by the Directions button';
+
+  @override
+  String get adminMapLinkInvalid => 'Paste a Google Maps link';
+
+  @override
+  String get adminPaste => 'Paste';
+
+  @override
+  String get adminSectionPhotos => 'Photos';
+
+  @override
+  String get adminSectionBasics => 'Basic details';
+
+  @override
+  String get adminSectionLocation => 'Route and location';
+
+  @override
+  String get adminSectionAbout => 'Description';
+
+  @override
+  String get adminRegionSearchHint => 'Search or type a new region';
+
+  @override
+  String adminRegionAddNew(String name) {
+    return 'Add \"$name\" as a new region';
+  }
 }

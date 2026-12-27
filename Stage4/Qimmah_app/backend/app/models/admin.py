@@ -1,5 +1,7 @@
 import json
 import math
+import re
+from urllib.parse import urlsplit
 
 from app.errors import APIError
 from app.extensions import db
@@ -8,6 +10,14 @@ from app.models.user import User
 
 DIFFICULTIES = ("easy", "moderate", "hard")
 MAX_ROUTE_POINTS = 20000
+# الاسم الإنجليزي للمناطق المعروفة (المنطقة الجديدة تبقى بنفس اسمها)
+REGION_EN = {
+    "الرياض": "Riyadh", "مكة المكرمة": "Makkah", "المدينة المنورة": "Madinah",
+    "القصيم": "Al-Qassim", "الشرقية": "Eastern Province", "عسير": "Asir",
+    "تبوك": "Tabuk", "حائل": "Hail", "الحدود الشمالية": "Northern Borders",
+    "جازان": "Jazan", "نجران": "Najran", "الباحة": "Al-Baha", "الجوف": "Al-Jawf",
+}
+GOOGLE_HOST = re.compile(r"(www\.|maps\.)?google\.(com|com\.sa)")
 REQUIRED_TRAIL_FIELDS = ("name", "description", "region", "difficulty",
                          "distance", "estimated_duration")
 
@@ -54,6 +64,23 @@ class Admin(User):
         raise APIError("Invalid GeoJSON: the route must contain a LineString", 400)
 
     @staticmethod
+    def _validate_map_url(url):
+        """An https Google Maps link, as copied from the Google Maps app."""
+        url = str(url or "").strip()
+        try:
+            parts = urlsplit(url)
+            host = (parts.hostname or "").lower()
+        except ValueError:
+            raise APIError("map_url must be a Google Maps link", 400)
+        is_google = bool(GOOGLE_HOST.fullmatch(host)) and (
+            host.startswith("maps.") or parts.path.startswith("/maps"))
+        is_short = host == "maps.app.goo.gl" or (
+            host == "goo.gl" and parts.path.startswith("/maps"))
+        if parts.scheme != "https" or len(url) > 500 or not (is_google or is_short):
+            raise APIError("map_url must be a Google Maps link", 400)
+        return url
+
+    @staticmethod
     def _is_point(point):
         """A [longitude, latitude] pair (an elevation may follow)."""
         if not isinstance(point, list) or len(point) < 2:
@@ -86,12 +113,23 @@ class Admin(User):
             if not name:
                 raise APIError("name cannot be empty", 400)
             trail.name = name
+        if "name_en" in data:
+            name_en = str(data["name_en"] or "").strip()
+            if not name_en:
+                raise APIError("name_en cannot be empty", 400)
+            trail.name_en = name_en
+        if "map_url" in data:
+            trail.map_url = Admin._validate_map_url(data["map_url"])
         if "description" in data:
             trail.description = data["description"]
         if "region" in data:
             region = (data["region"] or "").strip()
             if not region:
                 raise APIError("region cannot be empty", 400)
+            if len(region) > 50:
+                raise APIError("region is too long", 400)
+            if region != trail.region or not trail.region_en:
+                trail.region_en = REGION_EN.get(region)
             trail.region = region
         if "difficulty" in data:
             if data["difficulty"] not in DIFFICULTIES:
@@ -145,6 +183,12 @@ class Admin(User):
         """UML: updateTrail(trailId, trailData) — change trail info (endpoint 21)."""
         trail = self._get_trail(trail_id)
         self._apply_trail_fields(trail, trail_data)
+        # "images" في التعديل = الصور اللي بقيت بعد حذف الأدمن
+        if "images" in trail_data:
+            keep = trail_data["images"]
+            if not isinstance(keep, list):
+                raise APIError("images must be a list", 400)
+            trail.images = json.dumps([u for u in trail.image_list if u in keep])
         db.session.commit()
         return trail
 

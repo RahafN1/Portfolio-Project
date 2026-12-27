@@ -28,6 +28,8 @@ class Trail(db.Model):
     access_latitude = db.Column("accessLatitude", db.Numeric(10, 8))
     access_longitude = db.Column("accessLongitude", db.Numeric(11, 8))
     access_route = db.Column("accessRoute", db.JSON)
+    # رابط قوقل ماب اللي يحطه الأدمن (للاتجاهات)
+    map_url = db.Column("mapUrl", db.String(500))
     created_at = db.Column("createdAt", db.DateTime, server_default=db.func.now())
 
     # ---------- English versions of the text fields ----------
@@ -114,6 +116,7 @@ class Trail(db.Model):
             "cover_image": images[0] if images else None,
             "start_point": self.get_location()["start_point"],
             "access_point": self._point(self.access_latitude, self.access_longitude),
+            "map_url": self.map_url,
         }
 
     def get_details(self, lang="ar"):
@@ -158,4 +161,5 @@ class Trail(db.Model):
             "created_at": self.created_at.isoformat() + "Z" if self.created_at else None,
             "access_point": self._point(self.access_latitude, self.access_longitude),
             "access_route": self.access_route,
+            "map_url": self.map_url,
         }

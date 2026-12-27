@@ -573,5 +573,27 @@
   "avatarCrop": "قص الصورة",
   "avatarDone": "تم",
   "avatarSaved": "تم تحديث صورتك",
-  "avatarPickFailed": "ما قدرنا نفتح الصورة، جرّب مرة ثانية"
+  "avatarPickFailed": "ما قدرنا نفتح الصورة، جرّب مرة ثانية",
+  "adminFieldRequired": "هذا الحقل مطلوب",
+  "adminFixErrors": "أكمل الحقول الناقصة",
+  "adminPhotoRequired": "أضف صورة واحدة على الأقل",
+  "adminNameArInvalid": "اكتب الاسم بالعربي",
+  "adminNameEnInvalid": "اكتب الاسم بالإنجليزي",
+  "adminRouteRequired": "سجّل المسار أو ارسمه",
+  "adminDistanceInvalid": "اكتب مسافة صحيحة",
+  "adminMapLink": "رابط قوقل ماب",
+  "adminMapLinkHelp": "من قوقل ماب: مشاركة ثم نسخ الرابط. يستخدم لزر الاتجاهات",
+  "adminMapLinkInvalid": "الصق رابط من قوقل ماب",
+  "adminPaste": "لصق",
+  "adminSectionPhotos": "الصور",
+  "adminSectionBasics": "المعلومات الأساسية",
+  "adminSectionLocation": "المسار والموقع",
+  "adminSectionAbout": "الوصف",
+  "adminRegionSearchHint": "ابحث أو اكتب منطقة جديدة",
+  "adminRegionAddNew": "إضافة «{name}» كمنطقة جديدة",
+  "@adminRegionAddNew": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  }
 }

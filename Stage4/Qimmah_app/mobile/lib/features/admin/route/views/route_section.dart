@@ -83,9 +83,6 @@ class _RouteSectionState extends State<RouteSection> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(l10n.routeSectionTitle,
-              style: const TextStyle(fontWeight: FontWeight.bold)),
-          const SizedBox(height: 4),
           Text(
             points.length < 2
                 ? l10n.routeNone

@@ -556,5 +556,27 @@
   "avatarCrop": "Crop photo",
   "avatarDone": "Done",
   "avatarSaved": "Your picture was updated",
-  "avatarPickFailed": "We couldn't open the photo, please try again"
+  "avatarPickFailed": "We couldn't open the photo, please try again",
+  "adminFieldRequired": "This field is required",
+  "adminFixErrors": "Complete the missing fields",
+  "adminPhotoRequired": "Add at least one photo",
+  "adminNameArInvalid": "Write this name in Arabic",
+  "adminNameEnInvalid": "Write this name in English",
+  "adminRouteRequired": "Record or draw the route",
+  "adminDistanceInvalid": "Enter a valid distance",
+  "adminMapLink": "Google Maps link",
+  "adminMapLinkHelp": "In Google Maps: Share, then Copy link. Used by the Directions button",
+  "adminMapLinkInvalid": "Paste a Google Maps link",
+  "adminPaste": "Paste",
+  "adminSectionPhotos": "Photos",
+  "adminSectionBasics": "Basic details",
+  "adminSectionLocation": "Route and location",
+  "adminSectionAbout": "Description",
+  "adminRegionSearchHint": "Search or type a new region",
+  "adminRegionAddNew": "Add \"{name}\" as a new region",
+  "@adminRegionAddNew": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  }
 }
