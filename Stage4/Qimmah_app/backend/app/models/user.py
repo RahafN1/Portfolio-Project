@@ -78,10 +78,12 @@ class User(_OtpMixin, db.Model):
     __tablename__ = "users"
 
     # ---------- Attributes ----------
+        # ---------- Attributes ----------
     id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String(100), nullable=False)
     username = db.Column(db.String(30), unique=True, nullable=True)
-    username_changed = True  # مؤقتًا لين ينضاف العمود في السيرفر
+    username_changed = db.Column("usernameChanged", db.Boolean, nullable=False,
+                                 default=False, server_default=db.false())
     email = db.Column(db.String(255), unique=True, nullable=False)
     password = db.Column(db.String(255), nullable=False)
     role = db.Column(db.Enum("user", "admin"), nullable=False, default="user")
@@ -91,6 +93,7 @@ class User(_OtpMixin, db.Model):
     otp_attempts = db.Column("otpAttempts", db.Integer, nullable=False, default=0)
     is_suspended = db.Column("isSuspended", db.Boolean, nullable=False, default=False)
     privacy_accepted_at = db.Column(db.DateTime, nullable=True)
+    avatar = db.Column(db.String(500), nullable=True)  # "avatar:5" أو رابط صورة
 
     # UML: Admin inherits from User (the role column says which one)
     __mapper_args__ = {"polymorphic_on": role, "polymorphic_identity": "user"}
@@ -101,7 +104,8 @@ class User(_OtpMixin, db.Model):
         return {"id": self.id, "name": self.name, "username": self.username,
                 "can_change_username": not self.username_changed,
                 "email": self.email, "role": self.role,
-                "privacy_accepted": self.privacy_accepted_at is not None}
+                "privacy_accepted": self.privacy_accepted_at is not None,
+                "avatar": self.avatar}
 
     def create_token(self):
         """JWT valid for 24 hours (set in config.py), with the role inside."""
@@ -296,6 +300,19 @@ class User(_OtpMixin, db.Model):
         self.privacy_accepted_at = _now()
         db.session.commit()
         return self
+
+    def set_preset_avatar(self, number):
+        """Use one of the 16 avatars inside the app. Returns the old value."""
+        if type(number) is not int or not 1 <= number <= 16:
+            raise APIError("avatar must be a number from 1 to 16", 400)
+        return self.save_avatar(f"avatar:{number}")
+
+    def save_avatar(self, value):
+        """Save the new picture and return the old one (to delete its file)."""
+        old = self.avatar
+        self.avatar = value
+        db.session.commit()
+        return old
 
     # These work once Review, Favorite and CompletedTrail are built.
     def view_favorites(self):

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
 import 'package:toastification/toastification.dart';
 import 'core/units/units_viewmodel.dart';
@@ -16,6 +17,8 @@ import 'features/favorites/data/favorites_repository.dart';
 import 'features/favorites/viewmodels/favorites_viewmodel.dart';
 import 'features/reviews/data/reviews_repository.dart';
 import 'features/admin/data/admin_repository.dart';
+import 'features/admin/route/route_store.dart';
+import 'features/admin/route/route_sync_service.dart';
 import 'l10n/app_localizations.dart';
 import 'features/splash/views/intro_splash_screen.dart';
 
@@ -41,6 +44,7 @@ class _QimmahAppState extends State<QimmahApp> {
   late final AdminRepository _adminRepository;
   late final FavoritesRepository _favoritesRepository;
   late final AuthViewModel _authViewModel;
+  late final RouteSyncService _routeSync;
 
   @override
   void initState() {
@@ -54,6 +58,14 @@ class _QimmahAppState extends State<QimmahApp> {
     _favoritesRepository = FavoritesRepository(_apiClient);
     _authViewModel = AuthViewModel(AuthRepository(_apiClient, _tokenStorage));
 
+    _routeSync = RouteSyncService(
+      store: RouteStore(getApplicationSupportDirectory),
+      repository: _adminRepository,
+      isAdmin: () => _authViewModel.isAdmin,
+    )..start();
+    // أول ما يدخل الأدمن نرفع اللي ينتظر
+    _authViewModel.addListener(_syncAfterLogin);
+
     // لما تنتهي الجلسة: نصفّر المستخدم ونرجّعه لتسجيل الدخول
     _apiClient.onSessionExpired = () {
       _authViewModel.handleSessionExpired();
@@ -64,9 +76,19 @@ class _QimmahAppState extends State<QimmahApp> {
     };
   }
 
+  bool _wasAdmin = false;
+
+  void _syncAfterLogin() {
+    final isAdmin = _authViewModel.isAdmin;
+    if (isAdmin && !_wasAdmin) _routeSync.sync();
+    _wasAdmin = isAdmin;
+  }
+
   @override
   void dispose() {
     _apiClient.onSessionExpired = null;
+    _authViewModel.removeListener(_syncAfterLogin);
+    _routeSync.dispose();
     _authViewModel.dispose();
     super.dispose();
   }
@@ -84,6 +106,7 @@ class _QimmahAppState extends State<QimmahApp> {
           value: widget.localeViewModel,
         ),
         ChangeNotifierProvider<AuthViewModel>.value(value: _authViewModel),
+        ChangeNotifierProvider<RouteSyncService>.value(value: _routeSync),
         ChangeNotifierProvider(
           create: (_) => ExploreViewModel(_trailsRepository),
         ),

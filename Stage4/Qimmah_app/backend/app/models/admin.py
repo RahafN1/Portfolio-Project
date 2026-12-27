@@ -1,4 +1,5 @@
 import json
+import math
 
 from app.errors import APIError
 from app.extensions import db
@@ -6,6 +7,7 @@ from app.models.trail import Trail
 from app.models.user import User
 
 DIFFICULTIES = ("easy", "moderate", "hard")
+MAX_ROUTE_POINTS = 20000
 REQUIRED_TRAIL_FIELDS = ("name", "description", "region", "difficulty",
                          "distance", "estimated_duration")
 
@@ -43,8 +45,38 @@ class Admin(User):
             coords = geometry.get("coordinates")
             """ Check if the geometry is a LineString and has at least 2 points(start , end) """
             if geometry.get("type") == "LineString" and coords and len(coords) >= 2:
+                if len(coords) > MAX_ROUTE_POINTS:
+                    raise APIError("The route has too many points", 400)
+                if not all(Admin._is_point(point) for point in coords):
+                    raise APIError("Invalid GeoJSON: points must be [longitude, latitude]",
+                                   400)
                 return route, coords
         raise APIError("Invalid GeoJSON: the route must contain a LineString", 400)
+
+    @staticmethod
+    def _is_point(point):
+        """A [longitude, latitude] pair (an elevation may follow)."""
+        if not isinstance(point, list) or len(point) < 2:
+            return False
+        lng, lat = point[0], point[1]
+        for value in (lng, lat):
+            if isinstance(value, bool) or not isinstance(value, (int, float)):
+                return False
+            if not math.isfinite(value):
+                return False
+        return -180 <= lng <= 180 and -90 <= lat <= 90
+
+    def _find_same_trail(self, trail_data):
+        """A trail with the same name and the same line was already saved, for
+        example when the app retries an upload whose answer was lost."""
+        _, coords = self._validate_route(trail_data["route_coordinates"])
+        name = str(trail_data.get("name") or "").strip()
+        for trail in Trail.query.filter_by(name=name).all():
+            if trail.route_coordinates:
+                _, saved = self._validate_route(trail.route_coordinates)
+                if saved == coords:
+                    return trail
+        return None
 
     @staticmethod
     def _apply_trail_fields(trail, data):
@@ -95,6 +127,11 @@ class Admin(User):
         if missing:
             raise APIError(f"Missing fields: {', '.join(missing)}", 400)
 
+        if trail_data.get("route_coordinates"):
+            existing = self._find_same_trail(trail_data)
+            if existing is not None:
+                return existing
+
         trail = Trail()
         self._apply_trail_fields(trail, trail_data)
         trail.images = json.dumps(trail_data.get("images") or [])
@@ -129,10 +166,12 @@ class Admin(User):
         db.session.commit()
         return trail.image_list
 
-    def update_trail_route(self, trail_id, route_coordinates):
+    def update_trail_route(self, trail_id, route_coordinates, distance=None):
         """UML: updateTrailRoute(trailId, routeCoordinates) (endpoint 24)."""
         trail = self._get_trail(trail_id)
         self._set_route(trail, route_coordinates)
+        if distance is not None:
+            self._apply_trail_fields(trail, {"distance": distance})
         db.session.commit()
         return trail
 

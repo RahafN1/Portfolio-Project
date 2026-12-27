@@ -2,12 +2,18 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:latlong2/latlong.dart';
 import 'package:provider/provider.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import '../../../core/storage/image_cache.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../l10n/l10n.dart';
+import '../../trails/data/trails_repository.dart';
 import '../../trails/models/trail.dart';
+import '../route/route_math.dart';
+import '../route/route_store.dart';
+import '../route/route_sync_service.dart';
+import '../route/views/route_section.dart';
 import '../viewmodels/admin_viewmodel.dart';
 import 'widgets/admin_helpers.dart';
 
@@ -42,6 +48,11 @@ class _AddTrailScreenState extends State<AddTrailScreen> {
 
   // الصعوبة المختارة (المتوسط محدد من البداية مثل التصميم)
   String _difficulty = 'moderate';
+
+  // خط المسار
+  List<LatLng> _route = [];
+  String _routeSource = 'manual';
+  bool _routeChanged = false; // ما نرسله إلا لو اعتمدت مسار جديد
 
   // هل نرسل للسيرفر الحين؟ (عشان نعطل الزر ونطلع دائرة تحميل)
   bool _isSaving = false;
@@ -114,7 +125,30 @@ class _AddTrailScreenState extends State<AddTrailScreen> {
       _durationController.text = trail.estimatedDuration;
       _descriptionController.text = trail.description;
       _existingImages.addAll(trail.images);
+      _loadRoute(trail.id);
     }
+  }
+
+  // القائمة ما فيها خط المسار، فنجيبه من تفاصيل المسار
+  Future<void> _loadRoute(int id) async {
+    try {
+      final full = await context.read<TrailsRepository>().getTrail(id);
+      if (!mounted || _routeChanged) return;
+      setState(() => _route = full.routePoints);
+    } catch (_) {
+      // بدون نت: نقدر نضيف مسار جديد، بس القديم ما يظهر
+    }
+  }
+
+  // اعتمد المسار: نعبي خانة المسافة تلقائياً (المدة المتوقعة ما تتغير)
+  void _onRouteApproved(List<LatLng> points, String source) {
+    if (points.length < 2) return;
+    setState(() {
+      _route = points;
+      _routeSource = source;
+      _routeChanged = true;
+      _distanceController.text = routeKm(points).toStringAsFixed(2);
+    });
   }
 
   @override
@@ -184,14 +218,41 @@ class _AddTrailScreenState extends State<AddTrailScreen> {
     setState(() => _isSaving = true);
 
     final vm = context.read<AdminViewModel>();
-        final ok = _isEdit
-        ? await vm.updateTrail(widget.trail!, data, images: _images)
-        : await vm.addTrail(data, images: _images);
+    final sync = context.read<RouteSyncService>();
+    final route =
+        _routeChanged ? routeGeoJson(_route, _routeSource) : null;
+    final ok = _isEdit
+        ? await vm.updateTrail(widget.trail!, data,
+            images: _images, route: route)
+        : await vm.addTrail(
+            {...data, if (route != null) 'route_coordinates': route},
+            images: _images);
+
+    // ما فيه نت؟ نحفظه بالجهاز وينرفع لحاله (الصور ما تنحفظ)
+    var queued = false;
+    if (!ok && route != null && isTemporaryError(vm.lastError!)) {
+      await sync.enqueue(PendingUpload(
+        id: DateTime.now().microsecondsSinceEpoch.toString(),
+        trailId: widget.trail?.id,
+        data: data,
+        route: route,
+      ));
+      queued = true;
+    }
+    if ((ok || queued) && route != null) await sync.store.clearDraft();
 
     if (!mounted) return;
     setState(() => _isSaving = false);
 
-    if (ok) {
+    if (queued) {
+      showAdminToast(
+        context,
+        _images.isEmpty
+            ? l10n.routeQueued
+            : l10n.routeQueuedNoImages,
+      );
+      Navigator.pop(context);
+    } else if (ok) {
       showAdminToast(
         context,
         _isEdit ? l10n.changesSaved : l10n.adminTrailPublished,
@@ -398,6 +459,14 @@ class _AddTrailScreenState extends State<AddTrailScreen> {
                 ),
               ),
             ],
+          ),
+          const SizedBox(height: 16),
+
+          // الإحداثيات
+          RouteSection(
+            points: _route,
+            source: _routeSource,
+            onApproved: _onRouteApproved,
           ),
           const SizedBox(height: 16),
 

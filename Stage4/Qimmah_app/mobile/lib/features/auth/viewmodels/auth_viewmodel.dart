@@ -162,6 +162,24 @@ class AuthViewModel extends ChangeNotifier {
     }
   }
 
+  // الصورة الشخصية: ترجّع null لو نجح، أو رسالة الخطأ
+  Future<String?> chooseAvatar(int number) =>
+      _saveAvatar(() => repository.chooseAvatar(number));
+
+  Future<String?> uploadAvatar(Uint8List bytes) =>
+      _saveAvatar(() => repository.uploadAvatar(bytes));
+
+  Future<String?> _saveAvatar(Future<User> Function() request) async {
+    try {
+      user = await request();
+      notifyListeners();
+      return null;
+    } catch (e) {
+      if (kDebugMode) debugPrint('avatar error: $e');
+      return e is ApiException ? e.message : L10n.tr.authCheckConnection;
+    }
+  }
+
   // الضيف ما يكلم السيرفر، بس نعطيه اسم "ضيف"
   void loginAsGuest() {
     user = User(id: 0, name: L10n.tr.authGuestName, email: '', role: 'guest');

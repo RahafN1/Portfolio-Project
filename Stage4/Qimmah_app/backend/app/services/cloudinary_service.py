@@ -79,3 +79,28 @@ def delete_review_images(urls):
             cloudinary.uploader.destroy(public_id)
         except Exception:  # noqa: BLE001
             logger.warning("Could not delete %s from Cloudinary", public_id)
+
+
+# ---------- Profile pictures ----------
+
+AVATARS_FOLDER = "qimma/avatars"
+
+
+def upload_avatar_image(file):
+    """Upload one (already validated) profile picture and return its URL."""
+    result = cloudinary.uploader.upload(file, folder=AVATARS_FOLDER)
+    return result["secure_url"]
+
+
+def delete_avatar_image(value):
+    """Best effort: remove an old profile picture from Cloudinary.
+    Does nothing for None or a built-in avatar ("avatar:5")."""
+    if not value or f"/{AVATARS_FOLDER}/" not in value:
+        return
+    match = re.search(r"/upload/(?:v\d+/)?(.+)\.[A-Za-z0-9]+$", value)
+    if match is None:
+        return
+    try:
+        cloudinary.uploader.destroy(match.group(1))
+    except Exception:  # noqa: BLE001
+        logger.warning("Could not delete %s from Cloudinary", match.group(1))

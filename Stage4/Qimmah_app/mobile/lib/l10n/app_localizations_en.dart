@@ -1054,4 +1054,183 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get usernameTaken => 'That username is taken, try another one';
+
+  @override
+  String get routeSectionTitle => 'Trail route';
+
+  @override
+  String get routeNone => 'No route yet';
+
+  @override
+  String routeSummary(String km, int count) {
+    return '$km km, $count points';
+  }
+
+  @override
+  String get routeRecordGps => 'Record with GPS';
+
+  @override
+  String get routeDraw => 'Draw on map';
+
+  @override
+  String routeUseDraft(int count) {
+    return 'Use saved route ($count points)';
+  }
+
+  @override
+  String get routeRecordTitle => 'Record route';
+
+  @override
+  String get routeStart => 'Start recording';
+
+  @override
+  String get routePause => 'Pause';
+
+  @override
+  String get routeResume => 'Resume';
+
+  @override
+  String get routeFinish => 'Finish';
+
+  @override
+  String get routeDistance => 'Distance (km)';
+
+  @override
+  String get routeDuration => 'Recording time';
+
+  @override
+  String get routePoints => 'Points';
+
+  @override
+  String get routeSource => 'Source';
+
+  @override
+  String get routeManual => 'Manual';
+
+  @override
+  String get routeWeakSignal => 'Weak GPS signal, waiting for a better fix';
+
+  @override
+  String get routeGpsOff => 'Turn on location services';
+
+  @override
+  String get routeNoPermission => 'Allow location access in Settings';
+
+  @override
+  String get routeTooShort => 'The route is too short, walk a bit more';
+
+  @override
+  String get routeRecordingNotification => 'Recording the route';
+
+  @override
+  String get routeDraftTitle => 'Saved recording';
+
+  @override
+  String routeDraftMessage(int count) {
+    return 'You have a recording with $count points. Continue it?';
+  }
+
+  @override
+  String get routeContinue => 'Continue';
+
+  @override
+  String get routeDiscard => 'Discard';
+
+  @override
+  String get routeLeaveTitle => 'Recording in progress';
+
+  @override
+  String get routeLeaveMessage => 'The recording will be paused and saved.';
+
+  @override
+  String get routeLeave => 'Pause and leave';
+
+  @override
+  String get routePreviewTitle => 'Route preview';
+
+  @override
+  String get routeEditTitle => 'Edit route';
+
+  @override
+  String get routeTapToAdd =>
+      'Tap the map to add a point, or a point to select it';
+
+  @override
+  String get routeTapToMove =>
+      'Tap a new place to move the point, or delete it';
+
+  @override
+  String get routeZoomToEdit => 'Zoom in to show the points';
+
+  @override
+  String get routeUndo => 'Undo';
+
+  @override
+  String get routeDeletePoint => 'Delete point';
+
+  @override
+  String get routeClear => 'Clear';
+
+  @override
+  String get routeClearTitle => 'Clear route';
+
+  @override
+  String get routeClearMessage => 'Remove all points?';
+
+  @override
+  String get routeDone => 'Done';
+
+  @override
+  String get routeEdit => 'Edit';
+
+  @override
+  String get routeRedo => 'Redo';
+
+  @override
+  String get routeRedoTitle => 'Start over';
+
+  @override
+  String get routeRedoMessage => 'The current route will be deleted.';
+
+  @override
+  String get routeApprove => 'Approve';
+
+  @override
+  String get routeSavedOnDevice =>
+      'Route saved on this device. Attach it from the add or edit trail form';
+
+  @override
+  String get routeQueued =>
+      'No connection. Saved and will upload automatically';
+
+  @override
+  String get routeQueuedNoImages =>
+      'No connection. Saved without photos, will upload automatically';
+
+  @override
+  String routePending(int count) {
+    return 'Waiting to upload: $count';
+  }
+
+  @override
+  String get routeSyncNow => 'Upload now';
+
+  @override
+  String get avatarTitle => 'Your profile picture';
+
+  @override
+  String get avatarFromGallery => 'Choose from your photos';
+
+  @override
+  String get avatarCrop => 'Crop photo';
+
+  @override
+  String get avatarDone => 'Done';
+
+  @override
+  String get avatarSaved => 'Your picture was updated';
+
+  @override
+  String get avatarPickFailed =>
+      'We couldn\'t open the photo, please try again';
 }
