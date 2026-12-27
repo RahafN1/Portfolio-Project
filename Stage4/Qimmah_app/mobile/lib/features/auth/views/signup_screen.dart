@@ -48,6 +48,18 @@ class _SignupScreenState extends State<SignupScreen> {
     if (submitted) setState(() {});
   }
 
+  // يكمّل الإيميل بالنطاق المختار
+  void _setDomain(String domain) {
+    final name = emailController.text.split('@').first.trim();
+    if (name.isEmpty) return;
+    final email = '$name$domain';
+    emailController.value = TextEditingValue(
+      text: email,
+      selection: TextSelection.collapsed(offset: email.length),
+    );
+    _onTyping(email);
+  }
+
   Future<void> _signup() async {
     // نحمّر كل الناقص مرة وحدة
     setState(() {
@@ -230,6 +242,28 @@ class _SignupScreenState extends State<SignupScreen> {
                     hintText: 'name@example.com',
                     errorText: _required(emailController),
                   ),
+                ),
+                const SizedBox(height: 8),
+                // اختصارات النطاقات المشهورة
+                Wrap(
+                  textDirection: TextDirection.ltr,
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    for (final domain in const [
+                      '@gmail.com',
+                      '@hotmail.com',
+                      '@outlook.com',
+                      '@icloud.com',
+                    ])
+                      ActionChip(
+                        label: Text(domain, textDirection: TextDirection.ltr),
+                        labelStyle: const TextStyle(fontSize: 12),
+                        visualDensity: VisualDensity.compact,
+                        shape: const StadiumBorder(),
+                        onPressed: () => _setDomain(domain),
+                      ),
+                  ],
                 ),
 
                 _label(context.l10n.authPassword),
