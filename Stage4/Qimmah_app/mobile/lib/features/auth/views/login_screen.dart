@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
-import 'package:toastification/toastification.dart';
-import '../../../core/widgets/app_toast.dart';
 import '../../../core/routing/app_router.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/primary_button.dart';
@@ -21,15 +19,31 @@ class _LoginScreenState extends State<LoginScreen> {
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
   bool hidePassword = true;
+  bool submitted = false; // ضغط "تسجيل الدخول"
+  String? loginError; // خطأ السيرفر (مثل كلمة مرور غلط)
+
+  // يحمّر إطار الحقل الفاضي بدون عبارة
+  String? _required(TextEditingController c) {
+    if (!submitted || c.text.trim().isNotEmpty) return null;
+    return '';
+  }
+
+  // يشيل الأحمر أول ما يكتب
+  void _onTyping(String _) {
+    if (submitted || loginError != null) {
+      setState(() => loginError = null);
+    }
+  }
 
   Future<void> _login() async {
     final email = emailController.text.trim();
     final password = passwordController.text;
 
-    if (email.isEmpty || password.isEmpty) {
-      _showMessage(context.l10n.authFillEmailPassword);
-      return;
-    }
+    setState(() {
+      submitted = true;
+      loginError = null;
+    });
+    if (email.isEmpty || password.isEmpty) return;
 
     final viewModel = context.read<AuthViewModel>();
     final success = await viewModel.login(email, password);
@@ -48,7 +62,13 @@ class _LoginScreenState extends State<LoginScreen> {
         Navigator.pushReplacementNamed(context, AppRouter.explore);
       }
     } else {
-      _showMessage(viewModel.errorMessage!);
+      // رسالة السيرفر تجي إنجليزي، فنعرّبها لو التطبيق عربي
+      var message = viewModel.errorMessage;
+      if (!L10n.isEnglish &&
+          message == 'Invalid email, username or password') {
+        message = 'بيانات الدخول غير صحيحة';
+      }
+      setState(() => loginError = message);
     }
   }
 
@@ -57,15 +77,22 @@ class _LoginScreenState extends State<LoginScreen> {
     Navigator.pushReplacementNamed(context, AppRouter.explore);
   }
 
-  void _showMessage(String text) {
-    showAppToast(context, text, type: ToastificationType.error);
-  }
-
-  // العنوان الصغير فوق كل حقل
+  // العنوان الصغير فوق كل حقل ومعه نجمة حمراء
   Widget _label(String text) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 8, top: 16),
-      child: Text(text, style: const TextStyle(fontWeight: FontWeight.bold)),
+      child: Text.rich(
+        TextSpan(
+          text: text,
+          children: [
+            TextSpan(
+              text: ' *',
+              style: TextStyle(color: Theme.of(context).colorScheme.error),
+            ),
+          ],
+        ),
+        style: const TextStyle(fontWeight: FontWeight.bold),
+      ),
     );
   }
 
@@ -102,21 +129,26 @@ class _LoginScreenState extends State<LoginScreen> {
                 _label(context.l10n.emailOrUsername),
                 TextField(
                   controller: emailController,
+                  onChanged: _onTyping,
                   autofillHints: const [AutofillHints.username],
                   keyboardType: TextInputType.emailAddress,
                   autocorrect: false,
                   textDirection: TextDirection.ltr,
-                  decoration: const InputDecoration(
-                      hintText: 'name@example.com / username'),
+                  decoration: InputDecoration(
+                    hintText: 'name@example.com / username',
+                    errorText: _required(emailController),
+                  ),
                 ),
 
                 _label(context.l10n.authPassword),
                 TextField(
                   controller: passwordController,
+                  onChanged: _onTyping,
                   autofillHints: const [AutofillHints.password],
                   obscureText: hidePassword,
                   textDirection: TextDirection.ltr,
                   decoration: InputDecoration(
+                    errorText: _required(passwordController),
                     // زر العين يظهر ويخفي كلمة المرور
                     suffixIcon: IconButton(
                       icon: Icon(hidePassword
@@ -128,6 +160,19 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                   ),
                 ),
+
+                // خطأ السيرفر: سطر صغير تحت الحقل
+                if (loginError != null)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 6),
+                    child: Text(
+                      loginError!,
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.error,
+                        fontSize: 12,
+                      ),
+                    ),
+                  ),
 
                 // رابط نسيت كلمة المرور
                 Align(

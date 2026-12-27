@@ -3,6 +3,7 @@ class User {
   final String name;
   final String? username; // الحسابات القديمة ما عندها
   final bool? canChangeUsername; // null = محفوظ من نسخة قديمة
+  final bool? privacyAccepted; // null = ما نعرف (السيرفر ما أرسلها)
   final String email;
   final String role; // user أو admin أو guest
 
@@ -11,6 +12,7 @@ class User {
     required this.name,
     this.username,
     this.canChangeUsername,
+    this.privacyAccepted,
     required this.email,
     required this.role,
   });
@@ -22,6 +24,7 @@ class User {
       name: json['name'] ?? '',
       username: json['username'],
       canChangeUsername: json['can_change_username'],
+      privacyAccepted: json['privacy_accepted'],
       email: json['email'] ?? '',
       role: json['role'] ?? 'user',
     );
@@ -34,6 +37,7 @@ class User {
       'name': name,
       'username': username,
       'can_change_username': canChangeUsername,
+      'privacy_accepted': privacyAccepted,
       'email': email,
       'role': role
     };

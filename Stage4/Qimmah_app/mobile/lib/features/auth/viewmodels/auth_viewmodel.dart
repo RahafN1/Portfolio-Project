@@ -24,7 +24,9 @@ class AuthViewModel extends ChangeNotifier {
     user = await repository.getSavedUser();
     notifyListeners();
     if (user != null &&
-        (user!.username == null || user!.canChangeUsername == null)) {
+        (user!.username == null ||
+            user!.canChangeUsername == null ||
+            user!.privacyAccepted != true)) {
       _refreshUser();
     }
     return user != null;
@@ -38,6 +40,18 @@ class AuthViewModel extends ChangeNotifier {
       notifyListeners();
     } catch (_) {
       // بدون نت: نكمل بالبيانات المحفوظة ونحاول المرة الجاية
+    }
+  }
+
+  // يحفظ موافقة المستخدم القديم. يرجّع false لو فشل
+  Future<bool> acceptPrivacy() async {
+    try {
+      user = await repository.acceptPrivacy();
+      notifyListeners();
+      return true;
+    } catch (e) {
+      if (kDebugMode) debugPrint('acceptPrivacy error: $e');
+      return false;
     }
   }
 
