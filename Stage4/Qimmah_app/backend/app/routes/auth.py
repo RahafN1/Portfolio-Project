@@ -57,7 +57,8 @@ def register():
     """
     data = _body()
     user = User.register(data.get("name"), data.get("email"),
-                         data.get("password"), data.get("username"))
+                         data.get("password"), data.get("username"),
+                         data.get("privacy_accepted"))
     return jsonify({"message": "Verification code sent to your email",
                     "user": user.to_dict()}), 201
 

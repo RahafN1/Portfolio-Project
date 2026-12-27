@@ -20,6 +20,7 @@ class AuthRepository {
       'username': username,
       'email': email,
       'password': password,
+      'privacy_accepted': true, // ما نوصل هنا إلا بعد الموافقة
     });
   }
 
@@ -59,6 +60,14 @@ class AuthRepository {
   Future<User> updateUsername(String username) async {
     final data = await api
         .put('${ApiEndpoints.updateMe}/username', {'username': username});
+    final user = User.fromJson(data['user']);
+    await storage.saveUser(jsonEncode(user.toJson()));
+    return user;
+  }
+
+  // المستخدم القديم ضغط "أوافق" على سياسة الخصوصية
+  Future<User> acceptPrivacy() async {
+    final data = await api.put('${ApiEndpoints.updateMe}/privacy', {});
     final user = User.fromJson(data['user']);
     await storage.saveUser(jsonEncode(user.toJson()));
     return user;

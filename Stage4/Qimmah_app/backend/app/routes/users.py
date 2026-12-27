@@ -113,6 +113,25 @@ def update_username(current_user):
     return jsonify({"user": user.to_dict()}), 200
 
 
+@users_bp.put("/me/privacy")
+@login_required
+def accept_privacy(current_user):
+    """Accept the privacy policy.
+    ---
+    tags:
+      - Users
+    security:
+      - Bearer: []
+    responses:
+      200:
+        description: Acceptance saved
+      401:
+        description: Missing or expired token
+    """
+    user = current_user.accept_privacy()
+    return jsonify({"user": user.to_dict()}), 200
+
+
 # ---------- Reviews (endpoint 7) ----------
 
 @users_bp.get("/me/reviews")

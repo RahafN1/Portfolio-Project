@@ -1091,7 +1091,7 @@ abstract class AppLocalizations {
   /// No description provided for @authSignupTitle.
   ///
   /// In ar, this message translates to:
-  /// **'أنشئ حسابك'**
+  /// **'إنشاء حساب'**
   String get authSignupTitle;
 
   /// No description provided for @authSignupSubtitle.

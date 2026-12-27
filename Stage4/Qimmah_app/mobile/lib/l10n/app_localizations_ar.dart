@@ -546,7 +546,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get authPasswordMinLength => 'كلمة المرور 8 أحرف على الأقل';
 
   @override
-  String get authSignupTitle => 'أنشئ حسابك';
+  String get authSignupTitle => 'إنشاء حساب';
 
   @override
   String get authSignupSubtitle => 'حساب واحد تحفظ فيه مساراتك وإنجازاتك.';

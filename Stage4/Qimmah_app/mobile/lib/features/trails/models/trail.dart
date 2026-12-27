@@ -22,6 +22,9 @@ class Trail {
   final List<String> images;
   final double? startLat;
   final double? startLng;
+  final double? accessLat; // جديد (access)
+  final double? accessLng; // جديد (access)
+  final List<LatLng> accessPoints; // طريق السيارة من المدخل للمسار
   final List<LatLng> routePoints; // نقاط خط المسار (من GeoJSON)
 
   Trail({
@@ -42,6 +45,9 @@ class Trail {
     this.images = const [],
     this.startLat,
     this.startLng,
+    this.accessLat, // جديد (access)
+    this.accessLng, // جديد (access)
+    this.accessPoints = const [],
     this.tipsAr = const [],
     this.tipsEn = const [],
     this.routePoints = const [],
@@ -58,6 +64,7 @@ class Trail {
     final images = (json['images'] as List?)?.map((e) => e.toString()).toList() ??
         const <String>[];
     final start = json['start_point'];
+    final access = json['access_point']; // جديد (access)
 
     return Trail(
       id: json['id'] ?? 0,
@@ -81,6 +88,9 @@ class Trail {
       images: images,
       startLat: start is Map ? (start['lat'] as num?)?.toDouble() : null,
       startLng: start is Map ? (start['lng'] as num?)?.toDouble() : null,
+      accessLat: access is Map ? (access['lat'] as num?)?.toDouble() : null, // جديد (access)
+      accessLng: access is Map ? (access['lng'] as num?)?.toDouble() : null, // جديد (access)
+      accessPoints: _parseRoute(json['access_route']),
       tipsAr: _parseTips(json['safety_tips_ar'] ?? json['safety_tips']),
       tipsEn: _parseTips(json['safety_tips_en'] ?? json['safety_tips']),
       routePoints: _parseRoute(json['route_coordinates']),
@@ -139,6 +149,9 @@ class Trail {
       images: images,
       startLat: startLat,
       startLng: startLng,
+      accessLat: accessLat, // جديد (access)
+      accessLng: accessLng, // جديد (access)
+      accessPoints: accessPoints,
       tipsAr: tipsAr,
       tipsEn: tipsEn,
       routePoints: routePoints,
@@ -151,13 +164,13 @@ class Trail {
 
   bool get hasStartPoint => startLat != null && startLng != null;
 
-  // رابط الاتجاهات في خرائط قوقل
+  // رابط الاتجاهات: نقطة الوصول، وإذا ما فيه نستخدم نقطة البداية
   String? get directionsUrl => hasStartPoint
-      ? 'https://www.google.com/maps/dir/?api=1&destination=$startLat,$startLng'
+      ? 'https://www.google.com/maps/dir/?api=1&destination=${accessLat ?? startLat},${accessLng ?? startLng}'
       : null;
 
   // رابط عرض الموقع (للمشاركة)
   String? get locationUrl => hasStartPoint
-      ? 'https://www.google.com/maps/search/?api=1&query=$startLat,$startLng'
+      ? 'https://www.google.com/maps/search/?api=1&query=${accessLat ?? startLat},${accessLng ?? startLng}'
       : null;
 }
