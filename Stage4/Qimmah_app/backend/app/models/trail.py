@@ -25,6 +25,19 @@ class Trail(db.Model):
     route_coordinates = db.Column("routeCoordinates", db.JSON)
     safety_tips = db.Column("safetyTips", db.Text)
     terrain_type = db.Column("terrainType", db.String(100), nullable=True)
+    access_latitude = db.Column("accessLatitude", db.Numeric(10, 8))
+    access_longitude = db.Column("accessLongitude", db.Numeric(11, 8))
+    access_route = db.Column("accessRoute", db.JSON)
+    # رابط قوقل ماب اللي يحطه الأدمن (للاتجاهات)
+    map_url = db.Column("mapUrl", db.String(500))
+    # المعتمدة من الاتحاد بس (المسارات الجديدة غير معتمدة)
+    is_certified = db.Column("isCertified", db.Boolean, nullable=False,
+                             default=False, server_default=db.false())
+    # اسم اللي أضاف المسار (يظهر للمستخدمين)
+    added_by = db.Column("addedBy", db.String(40))
+    # حساب الهايكر اللي أضافه (عشان ما يرفع صور إلا لمساراته)
+    created_by = db.Column("createdBy", db.Integer,
+                           db.ForeignKey("users.id", ondelete="SET NULL"))
     created_at = db.Column("createdAt", db.DateTime, server_default=db.func.now())
 
     # ---------- English versions of the text fields ----------
@@ -46,7 +59,7 @@ class Trail(db.Model):
         if lat is None or lng is None:
             return None
         return {"lat": float(lat), "lng": float(lng)}
-    
+
     @staticmethod
     def _pick(arabic, english, lang):
         """Return the English text when lang is 'en' and it exists, otherwise Arabic."""
@@ -107,9 +120,12 @@ class Trail(db.Model):
             "estimated_duration_ar": duration_ar,
             "estimated_duration_en": duration_en,
             "average_rating": average_rating,
-            "is_certified": True,
+            "is_certified": self.is_certified,
+            "added_by": self.added_by,
             "cover_image": images[0] if images else None,
             "start_point": self.get_location()["start_point"],
+            "access_point": self._point(self.access_latitude, self.access_longitude),
+            "map_url": self.map_url,
         }
 
     def get_details(self, lang="ar"):
@@ -150,6 +166,10 @@ class Trail(db.Model):
             "safety_tips_ar": tips_ar,
             "safety_tips_en": tips_en,
             "average_rating": self.get_average_rating(),
-            "is_certified": True,
+            "is_certified": self.is_certified,
+            "added_by": self.added_by,
             "created_at": self.created_at.isoformat() + "Z" if self.created_at else None,
+            "access_point": self._point(self.access_latitude, self.access_longitude),
+            "access_route": self.access_route,
+            "map_url": self.map_url,
         }

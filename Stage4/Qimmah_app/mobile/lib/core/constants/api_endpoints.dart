@@ -11,6 +11,7 @@ class ApiEndpoints {
   static const String resendCode = '/api/auth/resend-code';
   static const String login = '/api/auth/login';
   static const String logout = '/api/auth/logout';
+  static const String refresh = '/api/auth/refresh';
   static const String updateMe = '/api/users/me';
 
   static const String trails = '/api/trails';

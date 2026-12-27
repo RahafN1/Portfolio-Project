@@ -19,6 +19,14 @@ class TokenStorage {
     return _token;
   }
 
+  Future<void> saveRefreshToken(String token) async {
+    await _storage.write(key: 'refresh_token', value: token);
+  }
+
+  Future<String?> getRefreshToken() async {
+    return await _storage.read(key: 'refresh_token');
+  }
+
   Future<void> saveUser(String userJson) async {
     await _storage.write(key: 'user', value: userJson);
   }

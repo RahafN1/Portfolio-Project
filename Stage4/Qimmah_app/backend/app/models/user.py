@@ -1,8 +1,9 @@
+import hashlib
 import re
 import secrets
 from datetime import datetime, timedelta, timezone
 
-from flask_jwt_extended import create_access_token
+from flask_jwt_extended import create_access_token, create_refresh_token
 from werkzeug.security import check_password_hash, generate_password_hash
 
 from app.errors import APIError
@@ -11,6 +12,8 @@ from app.services.email_service import send_otp_email
 from app.services.content_filter import check_clean
 
 EMAIL_PATTERN = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+NAME_PATTERN = re.compile(r"^[a-zA-Z\u0621-\u063A\u0641-\u0652 ]+$")
+USERNAME_PATTERN = re.compile(r"^[a-z][a-z0-9_]{2,29}$")
 MIN_PASSWORD_LENGTH = 8
 OTP_LIFETIME = timedelta(minutes=10)
 OTP_MAX_ATTEMPTS = 5
@@ -48,15 +51,19 @@ class PendingUser(_OtpMixin, db.Model):
 
     id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String(100), nullable=False)
+    username = db.Column(db.String(30), nullable=True)
     email = db.Column(db.String(255), unique=True, nullable=False)
     password = db.Column(db.String(255), nullable=False)
     otp_code_hash = db.Column("otpCodeHash", db.String(255))
     otp_expires_at = db.Column("otpExpiresAt", db.DateTime)
     otp_attempts = db.Column("otpAttempts", db.Integer, nullable=False, default=0)
+    privacy_accepted_at = db.Column(db.DateTime, nullable=True)
 
     def to_dict(self):
         """Same shape as User.to_dict(), so the API response does not change."""
-        return {"id": self.id, "name": self.name, "email": self.email, "role": "user"}
+        return {"id": self.id, "name": self.name, "username": self.username,
+                "email": self.email, "role": "user",
+                "privacy_accepted": self.privacy_accepted_at is not None}
 
     @classmethod
     def purge_expired(cls):
@@ -71,8 +78,12 @@ class User(_OtpMixin, db.Model):
     __tablename__ = "users"
 
     # ---------- Attributes ----------
+        # ---------- Attributes ----------
     id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String(100), nullable=False)
+    username = db.Column(db.String(30), unique=True, nullable=True)
+    username_changed = db.Column("usernameChanged", db.Boolean, nullable=False,
+                                 default=False, server_default=db.false())
     email = db.Column(db.String(255), unique=True, nullable=False)
     password = db.Column(db.String(255), nullable=False)
     role = db.Column(db.Enum("user", "admin"), nullable=False, default="user")
@@ -81,6 +92,11 @@ class User(_OtpMixin, db.Model):
     otp_expires_at = db.Column("otpExpiresAt", db.DateTime)
     otp_attempts = db.Column("otpAttempts", db.Integer, nullable=False, default=0)
     is_suspended = db.Column("isSuspended", db.Boolean, nullable=False, default=False)
+    privacy_accepted_at = db.Column(db.DateTime, nullable=True)
+    # هايكر: مستخدم عادي + يقدر يضيف مسارات (الأدمن يعطيه الصلاحية)
+    can_add_trails = db.Column("canAddTrails", db.Boolean, nullable=False,
+                               default=False, server_default=db.false())
+    avatar = db.Column(db.String(500), nullable=True)  # "avatar:5" أو رابط صورة
 
     # UML: Admin inherits from User (the role column says which one)
     __mapper_args__ = {"polymorphic_on": role, "polymorphic_identity": "user"}
@@ -88,16 +104,37 @@ class User(_OtpMixin, db.Model):
     # ---------- Helpers ----------
     def to_dict(self):
         """The user object returned by the API (password and OTP never included)."""
-        return {"id": self.id, "name": self.name, "email": self.email, "role": self.role}
+        return {"id": self.id, "name": self.name, "username": self.username,
+                "can_change_username": not self.username_changed,
+                "email": self.email, "role": self.role,
+                "privacy_accepted": self.privacy_accepted_at is not None,
+                "avatar": self.avatar,
+                "can_add_trails": bool(self.can_add_trails)}
 
     def create_token(self):
         """JWT valid for 24 hours (set in config.py), with the role inside."""
         return create_access_token(identity=str(self.id),
                                    additional_claims={"role": self.role})
+    def password_version(self):
+        """Changes with the password, so old refresh tokens stop working."""
+        return hashlib.sha256(self.password.encode()).hexdigest()[:16]
 
+    def create_refresh_token(self):
+        """JWT valid for 30 days, only usable on /api/auth/refresh."""
+        return create_refresh_token(identity=str(self.id),
+                                    additional_claims={"pv": self.password_version()})
+    
     @staticmethod
     def _clean_email(email):
         return _text(email).strip().lower()
+
+    @staticmethod
+    def _generate_username():
+        """A free username like user_483920, for accounts that did not pick one."""
+        while True:
+            username = f"user_{secrets.randbelow(1_000_000):06d}"
+            if User.query.filter_by(username=username).first() is None:
+                return username
 
     @classmethod
     def _get_by_email(cls, email):
@@ -115,15 +152,24 @@ class User(_OtpMixin, db.Model):
 
     # ---------- Methods (UML) ----------
     @classmethod
-    def register(cls, name, email, password):
+    def register(cls, name, email, password, username=None,
+                 privacy_accepted=None):
         """UML: register() — save the sign-up as pending and send a code.
         Nothing is added to the users table until the code is confirmed."""
         name = _text(name).strip()
         email = cls._clean_email(email)
         password = _text(password)
+        # Optional for now, so older app versions can still sign up.
+        username = _text(username).strip().lower() or None
         if not name:
             raise APIError("Name is required", 400)
+        if not NAME_PATTERN.match(name):
+            raise APIError("Name can only contain letters", 400)
         check_clean(name)
+        if username:
+            if not USERNAME_PATTERN.fullmatch(username):
+                raise APIError("Username must be 3-30 letters, numbers or _ and start with a letter", 400)
+            check_clean(username)
         if not EMAIL_PATTERN.match(email):
             raise APIError("Invalid email", 400)
         cls._validate_password(password)
@@ -133,6 +179,8 @@ class User(_OtpMixin, db.Model):
         existing = User.query.filter_by(email=email).first()
         if existing and existing.is_verified:
             raise APIError("Email already registered", 409)
+        if username and User.query.filter_by(username=username).first():
+            raise APIError("Username already taken", 409)
         if existing:
             # Old unverified row from before pending_users existed.
             db.session.delete(existing)
@@ -143,7 +191,9 @@ class User(_OtpMixin, db.Model):
             pending = PendingUser(email=email)
             db.session.add(pending)
         pending.name = name
+        pending.username = username
         pending.password = generate_password_hash(password)
+        pending.privacy_accepted_at = _now() if privacy_accepted is True else None
 
         code = pending._new_otp()
         db.session.commit()
@@ -168,8 +218,13 @@ class User(_OtpMixin, db.Model):
             db.session.commit()
             raise APIError("Wrong verification code", 400)
 
+        if pending.username and User.query.filter_by(username=pending.username).first():
+            raise APIError("Username already taken, please register again", 409)
+
         user = User(name=pending.name, email=pending.email,
-                    password=pending.password, is_verified=True)
+                    username=pending.username or cls._generate_username(),
+                    password=pending.password, is_verified=True,
+                    privacy_accepted_at=pending.privacy_accepted_at)
         db.session.add(user)
         db.session.delete(pending)
         db.session.commit()
@@ -192,11 +247,16 @@ class User(_OtpMixin, db.Model):
         send_otp_email(pending.email, code)
 
     @classmethod
-    def login(cls, email, password):
-        """UML: login() — on success return (user, token)."""
-        user = User.query.filter_by(email=cls._clean_email(email)).first()
+    def login(cls, identifier, password):
+        """UML: login() — by email or username; on success return (user, token)."""
+        identifier = _text(identifier).strip().lower()
+        user = None
+        if "@" in identifier:  # usernames can't contain @
+            user = User.query.filter_by(email=identifier).first()
+        elif identifier:
+            user = User.query.filter_by(username=identifier).first()
         if user is None or not check_password_hash(user.password, _text(password)):
-            raise APIError("Invalid email or password", 401)
+            raise APIError("Invalid email, username or password", 401)
         if not user.is_verified:
             raise APIError("Email not verified", 403)
         if user.is_suspended:
@@ -213,10 +273,50 @@ class User(_OtpMixin, db.Model):
         name = _text(name).strip()
         if not name:
             raise APIError("Name is required", 400)
+        if not NAME_PATTERN.match(name):
+            raise APIError("Name can only contain letters", 400)
 
         self.name = check_clean(name)
         db.session.commit()
         return self
+
+    def change_username(self, username):
+        """Change the username. Allowed only once per account."""
+        if self.username_changed:
+            raise APIError("Username can only be changed once", 403)
+        username = _text(username).strip().lower()
+        if not USERNAME_PATTERN.fullmatch(username):
+            raise APIError("Username must be 3-30 letters, numbers or _ "
+                           "and start with a letter", 400)
+        if username == self.username:
+            raise APIError("This is already your username", 400)
+        check_clean(username)
+        if User.query.filter_by(username=username).first():
+            raise APIError("Username already taken", 409)
+
+        self.username = username
+        self.username_changed = True
+        db.session.commit()
+        return self
+
+    def accept_privacy(self):
+        """Save when the user accepted the privacy policy (server time)."""
+        self.privacy_accepted_at = _now()
+        db.session.commit()
+        return self
+
+    def set_preset_avatar(self, number):
+        """Use one of the 16 avatars inside the app. Returns the old value."""
+        if type(number) is not int or not 1 <= number <= 16:
+            raise APIError("avatar must be a number from 1 to 16", 400)
+        return self.save_avatar(f"avatar:{number}")
+
+    def save_avatar(self, value):
+        """Save the new picture and return the old one (to delete its file)."""
+        old = self.avatar
+        self.avatar = value
+        db.session.commit()
+        return old
 
     # These work once Review, Favorite and CompletedTrail are built.
     def view_favorites(self):

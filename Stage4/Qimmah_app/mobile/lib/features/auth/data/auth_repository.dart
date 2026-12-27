@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:typed_data';
 
 import '../../../core/constants/api_endpoints.dart';
 import '../../../core/network/api_client.dart';
@@ -13,11 +14,14 @@ class AuthRepository {
   AuthRepository(this.api, this.storage);
 
   // 1) إنشاء حساب ← السيرفر يرسل الرمز للإيميل
-  Future<void> register(String name, String email, String password) async {
+  Future<void> register(
+      String name, String username, String email, String password) async {
     await api.post(ApiEndpoints.register, {
       'name': name,
+      'username': username,
       'email': email,
       'password': password,
+      'privacy_accepted': true, // ما نوصل هنا إلا بعد الموافقة
     });
   }
 
@@ -36,9 +40,9 @@ class AuthRepository {
   }
 
   // 4) تسجيل الدخول
-  Future<User> login(String email, String password) async {
+  Future<User> login(String identifier, String password) async {
     final data = await api.post(ApiEndpoints.login, {
-      'email': email,
+      'identifier': identifier, // إيميل أو يوزر
       'password': password,
     });
     return _saveLogin(data);
@@ -48,9 +52,46 @@ class AuthRepository {
   Future<User> updateName(String name) async {
     final data = await api.put(ApiEndpoints.updateMe, {'name': name});
     final user = User.fromJson(data['user']);
-    await storage.saveUser(jsonEncode(user.toJson())); // نحفظ الاسم الجديد محلياً
+    await storage
+        .saveUser(jsonEncode(user.toJson())); // نحفظ الاسم الجديد محلياً
     return user;
   }
+
+  // تغيير اسم المستخدم (مرة وحدة بس)
+  Future<User> updateUsername(String username) async {
+    final data = await api
+        .put('${ApiEndpoints.updateMe}/username', {'username': username});
+    final user = User.fromJson(data['user']);
+    await storage.saveUser(jsonEncode(user.toJson()));
+    return user;
+  }
+
+  // اختيار أفتار جاهز (من 1 إلى 16)
+  Future<User> chooseAvatar(int number) async {
+    final data =
+        await api.put('${ApiEndpoints.updateMe}/avatar', {'avatar': number});
+    final user = User.fromJson(data['user']);
+    await storage.saveUser(jsonEncode(user.toJson()));
+    return user;
+  }
+
+  // رفع صورة من الجوال
+  Future<User> uploadAvatar(Uint8List bytes) async {
+    final data = await api
+        .postFiles('${ApiEndpoints.updateMe}/avatar', 'image', [bytes]);
+    final user = User.fromJson(data['user']);
+    await storage.saveUser(jsonEncode(user.toJson()));
+    return user;
+  }
+
+  // المستخدم القديم ضغط "أوافق" على سياسة الخصوصية
+  Future<User> acceptPrivacy() async {
+    final data = await api.put('${ApiEndpoints.updateMe}/privacy', {});
+    final user = User.fromJson(data['user']);
+    await storage.saveUser(jsonEncode(user.toJson()));
+    return user;
+  }
+
   // نسيت كلمة المرور ← السيرفر يرسل رمز للإيميل
   Future<void> forgotPassword(String email) async {
     await api.post(ApiEndpoints.forgotPassword, {'email': email});
@@ -65,6 +106,7 @@ class AuthRepository {
       'new_password': newPassword,
     });
   }
+
   // نجيب المستخدم المحفوظ (لو سجل دخول قبل)
   Future<User?> getSavedUser() async {
     final token = await storage.getToken();
@@ -73,10 +115,21 @@ class AuthRepository {
     return User.fromJson(jsonDecode(userJson));
   }
 
-    Future<void> logout() async {
+  // نجيب بياناتي من السيرفر ونحفظها (للي سجل دخوله قبل ما ينضاف اليوزر)
+  Future<User> fetchMe() async {
+    final data = await api.get(ApiEndpoints.updateMe, fresh: true); // GET /api/users/me
+    final user = User.fromJson(data['user']);
+    await storage.saveUser(jsonEncode(user.toJson()));
+    return user;
+  }
+
+  Future<void> logout() async {
     try {
       // نلغي التوكن في الباكند (ApiClient يرسل التوكن في الـ headers)
-      await api.post(ApiEndpoints.logout, {});
+      // ونرسل الـ refresh token عشان يلغيه بعد
+      await api.post(ApiEndpoints.logout, {
+        'refresh_token': await storage.getRefreshToken(),
+      });
     } catch (_) {
       // حتى لو فشل الطلب (نت ضعيف أو توكن منتهي) نطلع المستخدم محلياً
     } finally {
@@ -84,7 +137,7 @@ class AuthRepository {
       api.clearCache();
     }
   }
-  
+
   // حذف الحساب نهائياً (شرط آبل)
   Future<void> deleteAccount() async {
     await api.delete(ApiEndpoints.updateMe); // DELETE /api/users/me
@@ -94,9 +147,11 @@ class AuthRepository {
 
   // الرد شكله: { "token": "...", "user": {...} }
   Future<User> _saveLogin(Map<String, dynamic> data) async {
-    api.clearCache(); 
+    api.clearCache();
     final user = User.fromJson(data['user']);
     await storage.saveToken(data['token']);
+    final refreshToken = data['refresh_token'];
+    if (refreshToken != null) await storage.saveRefreshToken(refreshToken);
     await storage.saveUser(jsonEncode(user.toJson()));
     return user;
   }

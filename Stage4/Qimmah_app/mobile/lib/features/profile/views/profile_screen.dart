@@ -2,7 +2,7 @@ import 'package:flutter/material.dart'; // عناصر الواجهة
 import 'package:provider/provider.dart'; // نقرأ الـ ViewModels
 import 'package:url_launcher/url_launcher.dart';
 import 'package:mobile/core/units/units_viewmodel.dart';
-
+import 'package:flutter/services.dart';
 import '../../../core/routing/app_router.dart'; // أسماء الصفحات
 import '../../../core/theme/app_colors.dart'; // الألوان
 import '../../../core/theme/theme_viewmodel.dart'; // الوضع الداكن
@@ -11,6 +11,9 @@ import '../../favorites/viewmodels/favorites_viewmodel.dart'; // أرقام مس
 import '../../../core/locale/locale_viewmodel.dart';
 import '../../../l10n/l10n.dart';
 import '../../../core/constants/api_endpoints.dart';
+import 'change_username_dialog.dart';
+import 'widgets/avatar_picker_sheet.dart';
+import 'widgets/user_avatar.dart';
 
 // صفحة حسابي: زائر أو مسجّلة
 class ProfileScreen extends StatelessWidget {
@@ -224,6 +227,80 @@ class ProfileScreen extends StatelessWidget {
     );
   }
 
+  // عنوان المجموعة + كرت واحد يضم الصفوف
+  Widget _group(String title, List<Widget> rows) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(title,
+            style: const TextStyle(fontSize: 13, color: AppColors.grey)),
+        const SizedBox(height: 8),
+        // Material يقص خلفية الضغط على الزوايا الدائرية
+        Material(
+          color: Colors.transparent,
+          clipBehavior: Clip.antiAlias,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+            side: const BorderSide(color: AppColors.border),
+          ),
+          child: Column(
+            children: [
+              for (var i = 0; i < rows.length; i++) ...[
+                if (i > 0) const Divider(height: 1, color: AppColors.border),
+                rows[i],
+              ],
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  // صف واحد داخل المجموعة
+  Widget _row({
+    required IconData icon,
+    required String title,
+    required VoidCallback onTap,
+    Widget? subtitle,
+  }) {
+    return ListTile(
+      leading: Icon(icon, size: 20),
+      title: Text(title, style: const TextStyle(fontSize: 14)),
+      subtitle: subtitle,
+      trailing: const Icon(Icons.chevron_right, size: 20),
+      onTap: onTap,
+    );
+  }
+
+  // سياسة الخصوصية وتواصل معنا
+  Widget _helpGroup(BuildContext context) {
+    return _group(
+      L10n.isEnglish ? 'Help & privacy' : 'المساعدة والخصوصية',
+      [
+        _row(
+          icon: Icons.privacy_tip_outlined,
+          title: context.l10n.privacyPolicy,
+          onTap: () => launchUrl(Uri.parse(ApiEndpoints.privacyPolicy),
+              mode: LaunchMode.externalApplication),
+        ),
+        _row(
+          icon: Icons.mail_outline,
+          title: context.l10n.contactUs,
+          subtitle: Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: Text(
+              ApiEndpoints.supportEmail,
+              textDirection: TextDirection.ltr,
+              style: TextStyle(fontSize: 12, color: AppColors.muted(context)),
+            ),
+          ),
+          onTap: () => launchUrl(
+              Uri(scheme: 'mailto', path: ApiEndpoints.supportEmail)),
+        ),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
@@ -249,30 +326,43 @@ class ProfileScreen extends StatelessWidget {
           const SizedBox(height: 16),
 
           if (loggedIn) ...[
-            _userCard(context, user.name, user.email), // الاسم والإيميل
+            _userCard(context, user.name, user.username, user.email,
+                user.avatar), // الصورة والاسم واليوزر والإيميل
             const SizedBox(height: 12),
             _stats(context), // الإحصائيات
             const SizedBox(height: 20),
-            Text(AppLocalizations.of(context).account,
-                style: const TextStyle(fontSize: 13, color: AppColors.grey)),
-            const SizedBox(height: 8),
-            ListTile(
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(14),
-                side: const BorderSide(color: AppColors.border),
+
+            _group(AppLocalizations.of(context).account, [
+              _row(
+                icon: Icons.edit_outlined,
+                title: AppLocalizations.of(context).editProfile,
+                onTap: () => _editSheet(context, user.name, user.email),
               ),
-              leading: const Icon(Icons.edit_outlined),
-              title: Text(AppLocalizations.of(context).editProfile),
-              trailing: const Icon(Icons.chevron_right),
-              onTap: () => _editSheet(context, user.name, user.email),
-            ),
-
-            // وحدة المسافة تحت تعديل الملف مباشرة
-            const SizedBox(height: 8),
-            const _DistanceUnitTile(),
-
-            // زر تسجيل الخروج للمسجّلة فقط
+              // تغيير اليوزر يظهر بس للي ما غيره قبل
+              if (user.canChangeUsername == true)
+                _row(
+                  icon: Icons.alternate_email,
+                  title: AppLocalizations.of(context).changeUsername,
+                  onTap: () => showDialog(
+                    context: context,
+                    builder: (_) => const ChangeUsernameDialog(),
+                  ),
+                ),
+              const _DistanceUnitTile(),
+            ]),
+          ] else ...[
+            _guestCard(context),
             const SizedBox(height: 16),
+            _group(AppLocalizations.of(context).account,
+                const [_DistanceUnitTile()]),
+          ],
+
+          const SizedBox(height: 20),
+          _helpGroup(context),
+
+          // الخروج وحذف الحساب آخر شي (للمسجّلة فقط)
+          if (loggedIn) ...[
+            const SizedBox(height: 24),
             OutlinedButton.icon(
               style: OutlinedButton.styleFrom(
                 foregroundColor: Colors.red.shade700,
@@ -284,74 +374,23 @@ class ProfileScreen extends StatelessWidget {
               label: Text(AppLocalizations.of(context).logout),
             ),
             const SizedBox(height: 8),
-            TextButton.icon(
+            TextButton(
               style: TextButton.styleFrom(
                 foregroundColor: Colors.red.shade700,
                 minimumSize: const Size.fromHeight(44),
               ),
               onPressed: () => _confirmDeleteAccount(context),
-              icon: const Icon(Icons.delete_forever_outlined),
-              label: Text(AppLocalizations.of(context).deleteAccount),
+              child: Text(AppLocalizations.of(context).deleteAccount),
             ),
-          ] else ...[
-            // الزائر: نفس الترتيب القديم
-            _guestCard(context),
-            const SizedBox(height: 16),
-            const _DistanceUnitTile(),
           ],
-          const SizedBox(height: 16),
-          Container(
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: AppColors.border),
-            ),
-            clipBehavior: Clip.antiAlias,
-            child: Column(
-              children: [
-                ListTile(
-                  dense: true,
-                  visualDensity: VisualDensity.compact,
-                  leading: const Icon(Icons.privacy_tip_outlined, size: 20),
-                  title: Text(
-                    context.l10n.privacyPolicy,
-                    style: const TextStyle(fontSize: 14),
-                  ),
-                  trailing: const Icon(Icons.chevron_right, size: 20),
-                  onTap: () => launchUrl(Uri.parse(ApiEndpoints.privacyPolicy),
-                      mode: LaunchMode.externalApplication),
-                ),
-                const Divider(height: 1, color: AppColors.border),
-                ListTile(
-                  dense: true,
-                  visualDensity: VisualDensity.compact,
-                  leading: const Icon(Icons.mail_outline, size: 20),
-                  title: Text(
-                    context.l10n.contactUs,
-                    style: const TextStyle(fontSize: 14),
-                  ),
-                  subtitle: Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: Text(
-                      ApiEndpoints.supportEmail,
-                      textDirection: TextDirection.ltr,
-                      style: TextStyle(
-                          fontSize: 12, color: AppColors.muted(context)),
-                    ),
-                  ),
-                  trailing: const Icon(Icons.chevron_right, size: 20),
-                  onTap: () => launchUrl(
-                      Uri(scheme: 'mailto', path: ApiEndpoints.supportEmail)),
-                ),
-              ],
-            ),
-          ),
         ],
       ),
     );
   }
 
   // بطاقة المسجّلة
-  Widget _userCard(BuildContext context, String name, String email) {
+  Widget _userCard(BuildContext context, String name, String? username,
+      String email, String? avatar) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -361,14 +400,32 @@ class ProfileScreen extends StatelessWidget {
       ),
       child: Row(
         children: [
-          CircleAvatar(
-            radius: 28,
-            backgroundColor: AppColors.primary,
-            child: Text(_initial(name),
-                style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 22,
-                    fontWeight: FontWeight.bold)),
+          // الضغط على الصورة يفتح نافذة تغييرها
+          GestureDetector(
+            onTap: () => showAvatarPicker(context),
+            child: Stack(
+              clipBehavior: Clip.none,
+              children: [
+                UserAvatar(avatar: avatar, initial: _initial(name)),
+                // علامة الكاميرا: توضّح إن الصورة تتغير
+                PositionedDirectional(
+                  end: -2,
+                  bottom: -2,
+                  child: Container(
+                    padding: const EdgeInsets.all(4),
+                    decoration: BoxDecoration(
+                      color: AppColors.accent,
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                          color: Theme.of(context).colorScheme.surface,
+                          width: 2),
+                    ),
+                    child: const Icon(Icons.photo_camera,
+                        size: 12, color: Colors.white),
+                  ),
+                ),
+              ],
+            ),
           ),
           const SizedBox(width: 14),
           Expanded(
@@ -378,6 +435,13 @@ class ProfileScreen extends StatelessWidget {
                 Text(name,
                     style: const TextStyle(
                         fontSize: 18, fontWeight: FontWeight.bold)),
+                if (username != null) ...[
+                  const SizedBox(height: 2),
+                  Text('@$username',
+                      textDirection: TextDirection.ltr,
+                      style: const TextStyle(
+                          fontSize: 14, fontWeight: FontWeight.w600)),
+                ],
                 const SizedBox(height: 2),
                 Text(email,
                     textDirection: TextDirection.ltr,
@@ -464,6 +528,10 @@ class ProfileScreen extends StatelessWidget {
                 Expanded(
                   child: TextField(
                     controller: first,
+                    inputFormatters: [
+                      FilteringTextInputFormatter.allow(
+                          RegExp(r'[a-zA-Z\u0621-\u063A\u0641-\u0652 ]')),
+                    ],
                     decoration: InputDecoration(
                       labelText: AppLocalizations.of(context).firstName,
                     ),
@@ -473,6 +541,10 @@ class ProfileScreen extends StatelessWidget {
                 Expanded(
                   child: TextField(
                     controller: last,
+                    inputFormatters: [
+                      FilteringTextInputFormatter.allow(
+                          RegExp(r'[a-zA-Z\u0621-\u063A\u0641-\u0652 ]')),
+                    ],
                     decoration: InputDecoration(
                       labelText: AppLocalizations.of(context).lastName,
                     ),
@@ -487,7 +559,6 @@ class ProfileScreen extends StatelessWidget {
               textDirection: TextDirection.ltr,
               decoration: InputDecoration(
                 labelText: AppLocalizations.of(context).email,
-                helperText: AppLocalizations.of(context).emailCannotChange,
               ),
             ),
             const SizedBox(height: 20),
@@ -504,7 +575,10 @@ class ProfileScreen extends StatelessWidget {
                 final auth = context.read<AuthViewModel>();
                 final ok = await auth.updateName(newName);
                 if (!context.mounted) return;
-                Navigator.pop(sheetCtx);
+                if (sheetCtx.mounted &&
+                    (ModalRoute.of(sheetCtx)?.isCurrent ?? false)) {
+                  Navigator.pop(sheetCtx);
+                }
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
                     content: Text(ok
@@ -565,7 +639,7 @@ class ProfileScreen extends StatelessWidget {
   }
 }
 
-// اختيار وحدة المسافة: كم / ميل
+// اختيار وحدة المسافة: كم / ميل (صف داخل المجموعة)
 class _DistanceUnitTile extends StatelessWidget {
   const _DistanceUnitTile();
 
@@ -573,16 +647,12 @@ class _DistanceUnitTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final units = context.watch<UnitsViewModel>();
 
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.border),
-      ),
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       child: Row(
         children: [
           const Icon(Icons.straighten, size: 20),
-          const SizedBox(width: 12),
+          const SizedBox(width: 16),
           Expanded(
             child: Text(
               context.l10n.distanceUnit,

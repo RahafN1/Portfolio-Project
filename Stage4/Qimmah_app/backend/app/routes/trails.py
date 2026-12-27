@@ -5,7 +5,12 @@
 """
 from flask import Blueprint, jsonify, request
 
+from app.errors import APIError
+from app.services.cloudinary_service import upload_image, validate_review_image
+from app.services.hiker_trail_service import (add_hiker_trail, check_can_add_images,
+                                              save_images)
 from app.services.trail_service import TrailService
+from app.utils.decorators import trail_creator_required
 
 trails_bp = Blueprint("trails", __name__)
 
@@ -94,3 +99,75 @@ def get_trail(trail_id):
     trail = TrailService.get_trail_by_id(trail_id)
     lang = request.args.get("lang", "ar")
     return jsonify(trail.get_details(lang)), 200
+
+
+# ---------- Hikers: add a trail ----------
+
+@trails_bp.post("")
+@trail_creator_required
+def add_trail(current_user):
+    """Add a trail (admins and users with the permission).
+    ---
+    tags:
+      - Trails
+    security:
+      - Bearer: []
+    parameters:
+      - in: body
+        name: body
+        required: true
+        schema:
+          type: object
+    responses:
+      201:
+        description: Trail created
+      400:
+        description: Missing or invalid data
+      403:
+        description: Not allowed
+      409:
+        description: Trail already exists
+    """
+    body = request.get_json(silent=True)
+    trail = add_hiker_trail(current_user, body if isinstance(body, dict) else {})
+    return jsonify({"trail": trail.get_details()}), 201
+
+
+@trails_bp.post("/<int:trail_id>/images")
+@trail_creator_required
+def add_trail_images(current_user, trail_id):
+    """Upload photos for a trail I added.
+    ---
+    tags:
+      - Trails
+    security:
+      - Bearer: []
+    consumes:
+      - multipart/form-data
+    parameters:
+      - in: path
+        name: trail_id
+        type: integer
+        required: true
+      - in: formData
+        name: images
+        type: file
+        required: true
+    responses:
+      200:
+        description: Images uploaded
+      400:
+        description: Invalid files or too many photos
+      403:
+        description: Not allowed
+      404:
+        description: Trail not found
+    """
+    files = request.files.getlist("images")
+    if not files:
+        raise APIError("images must be sent as files", 400)
+    trail = check_can_add_images(current_user, trail_id, len(files))
+    for file in files:
+        validate_review_image(file)
+    urls = [upload_image(file) for file in files]
+    return jsonify({"images": save_images(trail, urls)}), 200

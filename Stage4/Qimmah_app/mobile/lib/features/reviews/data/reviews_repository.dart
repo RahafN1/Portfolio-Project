@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import '../../../core/constants/api_endpoints.dart';
 import '../../../core/network/api_client.dart';
 import '../models/review.dart';
@@ -34,24 +36,39 @@ class ReviewsRepository {
   }
 
   // يحتاج تسجيل دخول (التوكن يروح تلقائي من ApiClient)
-  Future<void> addReview(int trailId, int rating, String comment) async {
-    await api.post(ApiEndpoints.trailReviews(trailId), {
+  Future<int> addReview(int trailId, int rating, String comment) async {
+    final res = await api.post(ApiEndpoints.trailReviews(trailId), {
       'rating': rating,
       'comment': comment.trim(),
     });
+    return res['id'] as int;
   }
 
-    // السيرفر يسمح بس لصاحب التقييم
+  // السيرفر يسمح بس لصاحب التقييم
   Future<void> deleteReview(int reviewId) async {
     await api.delete(ApiEndpoints.review(reviewId));
   }
 
   // يعدّل تقييمي. السيرفر يسمح بس لصاحب التقييم
-  Future<void> updateReview(int reviewId, int rating, String comment) async {
+  Future<void> updateReview(
+    int reviewId,
+    int rating,
+    String comment,
+    List<String> keepImages,
+  ) async {
     await api.put(ApiEndpoints.review(reviewId), {
       'rating': rating,
       'comment': comment.trim(),
+      'images': keepImages,
     });
+  }
+
+  Future<void> uploadImages(int reviewId, List<Uint8List> images) async {
+    await api.postFiles(
+      '${ApiEndpoints.review(reviewId)}/images',
+      'images',
+      images,
+    );
   }
 
   // التبليغ عن تقييم (يحتاج تسجيل دخول)

@@ -4,7 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../l10n/l10n.dart';
 
 /// لغة التطبيق (عربي / إنجليزي). تنحفظ في الجهاز وترجع لنا عند فتح التطبيق.
-/// الافتراضي عربي.
+/// أول مرة ناخذ لغة الجهاز، وبعدها اللي يختاره المستخدم.
 class LocaleViewModel extends ChangeNotifier {
   static const String _prefsKey = 'app_locale';
 
@@ -19,12 +19,18 @@ class LocaleViewModel extends ChangeNotifier {
 
   /// نناديها مرة وحدة في main() قبل runApp عشان ما تظهر الشاشة بلغة غلط
   Future<void> load() async {
+    // لغة الجهاز: لو عربي نعرض عربي، وأي لغة ثانية نعرض إنجليزي
+    final device = WidgetsBinding.instance.platformDispatcher.locale;
+    _locale = device.languageCode == 'ar' ? arabic : english;
+
     try {
       final prefs = await SharedPreferences.getInstance();
       final code = prefs.getString(_prefsKey);
+      // لو المستخدم غيّر اللغة بنفسه، اختياره أهم من لغة الجهاز
+      if (code == 'ar') _locale = arabic;
       if (code == 'en') _locale = english;
     } catch (_) {
-      // لو فشلت القراءة نكمل بالعربي
+      // لو فشلت القراءة نكمل بلغة الجهاز
     }
     L10n.locale = _locale;
   }

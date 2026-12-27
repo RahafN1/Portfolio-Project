@@ -1,7 +1,7 @@
 name: mobile
 description: "Qimmah app"
 publish_to: "none"
-version: 1.0.1+4
+version: 1.0.4+7
 
 environment:
   sdk: ">=3.0.0 <4.0.0"
@@ -21,13 +21,17 @@ dependencies:
   flutter_map: ^8.3.2
   latlong2: ^0.10.1
   geolocator: ^14.0.2
+  path_provider: ^2.1.5
   cached_network_image: ^3.4.1
   flutter_cache_manager: ^3.4.1
   image_picker: ^1.2.4
+  image_cropper: ^12.2.1
   share_plus: ^12.0.2
   photo_view: ^0.15.0
   animations: ^3.0.0
   shared_preferences: ^2.5.6
+  toastification: ^3.2.2
+  upgrader: ^14.0.0
 
 dev_dependencies:
   flutter_native_splash: ^2.4.0
@@ -41,6 +45,7 @@ flutter:
   generate: true
   assets:
     - assets/images/
+    - assets/images/avatars/
 
 flutter_launcher_icons:
   android: true

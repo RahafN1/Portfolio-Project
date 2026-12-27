@@ -54,6 +54,7 @@ class AdminUser {
   final String email;
   final int reviewsCount;
   bool isSuspended; // مو final لأنها تتغير لما نوقفه
+  bool canAddTrails;
 
   AdminUser({
     required this.id,
@@ -61,6 +62,7 @@ class AdminUser {
     required this.email,
     required this.reviewsCount,
     required this.isSuspended,
+    this.canAddTrails = false,
   });
 
   factory AdminUser.fromJson(Map<String, dynamic> json) {
@@ -70,6 +72,7 @@ class AdminUser {
       email: json['email'] ?? '',
       reviewsCount: json['reviews_count'] ?? 0,
       isSuspended: json['is_suspended'] == true,
+      canAddTrails: json['can_add_trails'] == true,
     );
   }
 }

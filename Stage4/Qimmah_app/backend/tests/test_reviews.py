@@ -230,3 +230,184 @@ def test_trail_average_rating(client, db, user, other_user, trail_id):
 
     assert trail.get_summary()["average_rating"] == 4.5
     assert trail.get_details()["average_rating"] == 4.5
+
+
+# ---------- Review photos ----------
+
+import io  # noqa: E402
+
+JPEG = b"\xff\xd8\xff\xe0" + b"0" * 200
+
+
+@pytest.fixture
+def cloud(monkeypatch):
+    """Fake Cloudinary: records uploads and deletions, uploads nothing real."""
+    state = {"uploaded": [], "deleted": [], "fail_on": None}
+
+    def fake_upload(file):
+        if state["fail_on"] == len(state["uploaded"]) + 1:
+            raise RuntimeError("cloudinary is down")
+        url = ("https://res.cloudinary.com/demo/image/upload/v1/"
+               f"qimma/reviews/p{len(state['uploaded'])}.jpg")
+        state["uploaded"].append(url)
+        return url
+
+    monkeypatch.setattr("app.routes.reviews.upload_review_image", fake_upload)
+    monkeypatch.setattr("app.routes.reviews.delete_review_images",
+                        lambda urls: state["deleted"].extend(urls))
+    return state
+
+
+def upload(client, user, review_id, files=None, count=1):
+    """files = list of (bytes, filename); default is `count` valid JPEGs."""
+    files = files or [(JPEG, f"p{i}.jpg") for i in range(count)]
+    data = {"images": [(io.BytesIO(content), name) for content, name in files]}
+    return client.post(f"/api/reviews/{review_id}/images", data=data,
+                       headers=auth(user), content_type="multipart/form-data")
+
+
+def new_review_id(client, user, trail_id):
+    return post_review(client, user, trail_id).get_json()["id"]
+
+
+def test_new_review_has_no_images(client, user, trail_id):
+    r = post_review(client, user, trail_id)
+    assert r.get_json()["images"] == []
+
+
+def test_upload_images_requires_token(client, user, trail_id):
+    review_id = new_review_id(client, user, trail_id)
+    r = client.post(f"/api/reviews/{review_id}/images",
+                    data={"images": (io.BytesIO(JPEG), "a.jpg")},
+                    content_type="multipart/form-data")
+    assert r.status_code == 401
+
+
+def test_upload_images(client, user, trail_id, cloud):
+    review_id = new_review_id(client, user, trail_id)
+    r = upload(client, user, review_id, count=2)
+    assert r.status_code == 200
+    assert r.get_json()["images"] == cloud["uploaded"]
+    assert len(cloud["uploaded"]) == 2
+
+    # الصور تطلع مع التقييمات في قائمة المسار
+    reviews = client.get(trail_url(trail_id)).get_json()["reviews"]
+    assert reviews[0]["images"] == cloud["uploaded"]
+
+
+def test_upload_images_accumulate(client, user, trail_id, cloud):
+    review_id = new_review_id(client, user, trail_id)
+    upload(client, user, review_id, count=1)
+    r = upload(client, user, review_id, count=2)
+    assert r.status_code == 200
+    assert len(r.get_json()["images"]) == 3
+
+
+def test_upload_images_max_three(client, user, trail_id, cloud):
+    review_id = new_review_id(client, user, trail_id)
+    upload(client, user, review_id, count=2)
+    r = upload(client, user, review_id, count=2)
+    assert r.status_code == 400
+    assert len(cloud["uploaded"]) == 2  # الرفع المرفوض ما رفع شي
+
+
+def test_upload_images_not_owner(client, user, other_user, trail_id, cloud):
+    review_id = new_review_id(client, user, trail_id)
+    r = upload(client, other_user, review_id)
+    assert r.status_code == 403
+    assert cloud["uploaded"] == []
+
+
+def test_upload_images_review_not_found(client, user, cloud):
+    r = upload(client, user, 9999)
+    assert r.status_code == 404
+
+
+def test_upload_images_no_files(client, user, trail_id, cloud):
+    review_id = new_review_id(client, user, trail_id)
+    r = client.post(f"/api/reviews/{review_id}/images", data={},
+                    headers=auth(user), content_type="multipart/form-data")
+    assert r.status_code == 400
+
+
+def test_upload_images_rejects_non_image(client, user, trail_id, cloud):
+    review_id = new_review_id(client, user, trail_id)
+    # اسمه jpg بس محتواه نص
+    r = upload(client, user, review_id, files=[(b"not an image", "a.jpg")])
+    assert r.status_code == 400
+    assert cloud["uploaded"] == []
+
+
+def test_upload_images_rejects_big_file(client, user, trail_id, cloud, monkeypatch):
+    monkeypatch.setattr("app.services.cloudinary_service.MAX_IMAGE_BYTES", 100)
+    review_id = new_review_id(client, user, trail_id)
+    r = upload(client, user, review_id)  # JPEG أكبر من 100 بايت
+    assert r.status_code == 400
+    assert cloud["uploaded"] == []
+
+
+def test_upload_failure_cleans_up(client, user, trail_id, cloud):
+    review_id = new_review_id(client, user, trail_id)
+    cloud["fail_on"] = 2  # الرفع الثاني يفشل
+    r = upload(client, user, review_id, count=2)
+    assert r.status_code == 500
+    assert cloud["deleted"] == cloud["uploaded"]  # الأولى انحذفت من Cloudinary
+    assert client.get(trail_url(trail_id)).get_json()["reviews"][0]["images"] == []
+
+
+def test_update_review_keeps_only_listed_images(client, user, trail_id, cloud):
+    review_id = new_review_id(client, user, trail_id)
+    upload(client, user, review_id, count=3)
+    first, second, third = cloud["uploaded"]
+
+    r = client.put(f"/api/reviews/{review_id}", json={"images": [first, third]},
+                   headers=auth(user))
+    assert r.status_code == 200
+    assert r.get_json()["images"] == [first, third]
+    assert cloud["deleted"] == [second]
+
+
+def test_update_review_remove_all_images(client, user, trail_id, cloud):
+    review_id = new_review_id(client, user, trail_id)
+    upload(client, user, review_id, count=2)
+    r = client.put(f"/api/reviews/{review_id}", json={"images": []},
+                   headers=auth(user))
+    assert r.status_code == 200
+    assert r.get_json()["images"] == []
+    assert cloud["deleted"] == cloud["uploaded"]
+
+
+def test_update_review_rejects_foreign_image_url(client, user, trail_id, cloud):
+    review_id = new_review_id(client, user, trail_id)
+    upload(client, user, review_id)
+    r = client.put(f"/api/reviews/{review_id}",
+                   json={"images": ["https://evil.example.com/x.jpg"]},
+                   headers=auth(user))
+    assert r.status_code == 400
+    assert cloud["deleted"] == []
+
+
+def test_update_review_without_images_key_keeps_them(client, user, trail_id, cloud):
+    review_id = new_review_id(client, user, trail_id)
+    upload(client, user, review_id, count=2)
+    r = client.put(f"/api/reviews/{review_id}", json={"rating": 3},
+                   headers=auth(user))
+    assert r.status_code == 200
+    assert r.get_json()["images"] == cloud["uploaded"]
+    assert cloud["deleted"] == []
+
+
+def test_delete_review_deletes_its_images(client, user, trail_id, cloud):
+    review_id = new_review_id(client, user, trail_id)
+    upload(client, user, review_id, count=2)
+    r = client.delete(f"/api/reviews/{review_id}", headers=auth(user))
+    assert r.status_code == 204
+    assert cloud["deleted"] == cloud["uploaded"]
+
+
+def test_delete_review_not_owner_keeps_images(client, user, other_user, trail_id, cloud):
+    review_id = new_review_id(client, user, trail_id)
+    upload(client, user, review_id)
+    r = client.delete(f"/api/reviews/{review_id}", headers=auth(other_user))
+    assert r.status_code == 403
+    assert cloud["deleted"] == []

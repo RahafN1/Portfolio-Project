@@ -78,6 +78,7 @@ class _TrailMapScreenState extends State<TrailMapScreen>
 
   // نقاط خط المسار المختار
   List<LatLng> _routePoints = [];
+  List<LatLng> _accessPoints = []; // طريق السيارة للمسار المختار
 
   @override
   void initState() {
@@ -132,8 +133,9 @@ class _TrailMapScreenState extends State<TrailMapScreen>
       setState(() {
         _selected = trail;
         _routePoints = trail.routePoints;
+        _accessPoints = trail.accessPoints;
       });
-      _camera.fitNow(trail.routePoints);
+      _camera.fitNow([...trail.accessPoints, ...trail.routePoints]);
     } else {
       await _selectTrail(trail); // نجيب الخط من الباك إند
     }
@@ -200,11 +202,14 @@ class _TrailMapScreenState extends State<TrailMapScreen>
       // لو اختار مسار ثاني أو سكّر الكرت وإحنا ننتظر، نتجاهل
       if (!mounted || _selected?.id != trail.id) return;
 
-      setState(() => _routePoints = full.routePoints);
+      setState(() {
+        _routePoints = full.routePoints;
+        _accessPoints = full.accessPoints;
+      });
 
       // المرحلة 2: لما يوصل الخط، نقرّب بسلاسة لين يبان كامل
       if (full.routePoints.length > 1) {
-        _camera.animateToFit(full.routePoints);
+        _camera.animateToFit([...full.accessPoints, ...full.routePoints]);
       }
     } catch (_) {
       // لو فشل الجلب، يبقى الكرت والعلامة بدون خط
@@ -309,19 +314,19 @@ class _TrailMapScreenState extends State<TrailMapScreen>
 
   // ---------- أزرار الكرت ----------
 
-  // يفتح Google Maps على الطريق لين بداية المسار
+  // يفتح Google Maps على الطريق لمدخل السيارة، وإذا ما فيه فلبداية المسار
   Future<void> _openDirections(Trail trail) async {
-    // نركّب الرابط: destination = خط العرض,خط الطول
-    final url = Uri.parse(
-      'https://www.google.com/maps/dir/?api=1'
-      '&destination=${trail.startLat},${trail.startLng}',
-    );
+    final link = trail.directionsUrl;
+    if (link == null) return;
 
     // نفتحه برّا التطبيق (تطبيق Google Maps أو المتصفح)
-    final opened = await launchUrl(url, mode: LaunchMode.externalApplication);
+    final opened = await launchUrl(
+      Uri.parse(link),
+      mode: LaunchMode.externalApplication,
+    );
 
     // لو ما انفتح، نطلع رسالة تحت
-  if (!opened && mounted) _showMessage(context.l10n.mapDirectionsError);
+    if (!opened && mounted) _showMessage(context.l10n.mapDirectionsError);
   }
 
   // فتح صفحة التفاصيل
@@ -415,6 +420,18 @@ class _TrailMapScreenState extends State<TrailMapScreen>
           urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
           userAgentPackageName: 'com.qimmah.app',
         ),
+        // طريق السيارة: خط متقطع (يطلع مع خط المسار)
+        if (_routePoints.length > 1 && _accessPoints.length > 1)
+          PolylineLayer(
+            polylines: [
+              Polyline(
+                points: _accessPoints,
+                strokeWidth: 4,
+                color: AppColors.accent,
+                pattern: StrokePattern.dashed(segments: const [12, 8]),
+              ),
+            ],
+          ),
         // خط المسار
         if (_routePoints.length > 1) PolylineLayer(polylines: _routeLines()),
         // العلامات: المسارات + موقعي

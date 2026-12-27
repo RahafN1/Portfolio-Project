@@ -98,7 +98,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get statCompleted => 'مكتملة';
 
   @override
-  String get statKmWalked => 'كم مشي';
+  String get statKmWalked => 'كيلومترات المشي';
 
   @override
   String get all => 'الكل';
@@ -128,9 +128,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get email => 'البريد الإلكتروني';
-
-  @override
-  String get emailCannotChange => 'البريد ما يتغير';
 
   @override
   String get saveChanges => 'حفظ التعديلات';
@@ -516,7 +513,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get authCheckConnection => 'تأكد من اتصالك بالإنترنت';
 
   @override
-  String get authFillEmailPassword => 'عبّ الإيميل وكلمة المرور';
+  String get authFillEmailPassword => 'عبّ الإيميل أو اليوزر وكلمة المرور';
 
   @override
   String get authLoginTitle => 'أهلًا من جديد';
@@ -531,7 +528,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get authNoAccount => 'ما عندك حساب؟';
 
   @override
-  String get authCreateAccount => 'أنشئ حساب جديد';
+  String get authCreateAccount => 'إنشاء حساب جديد';
 
   @override
   String get authOr => 'أو';
@@ -546,7 +543,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get authPasswordMinLength => 'كلمة المرور 8 أحرف على الأقل';
 
   @override
-  String get authSignupTitle => 'أنشئ حسابك';
+  String get authSignupTitle => 'إنشاء حساب';
 
   @override
   String get authSignupSubtitle => 'حساب واحد تحفظ فيه مساراتك وإنجازاتك.';
@@ -899,7 +896,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get authForgotSubtitle =>
-      'اكتب إيميلك ونرسل لك رمز تعيدين فيه كلمة المرور.';
+      'أدخل بريدك الإلكتروني وسنرسل لك رمزاً لإعادة تعيين كلمة المرور.';
 
   @override
   String get authSendResetCode => 'إرسال الرمز';
@@ -987,4 +984,293 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get contactUs => 'تواصل معنا';
+
+  @override
+  String get trailSaved => 'تمت إضافة المسار للمحفوظات';
+
+  @override
+  String get trailUnsaved => 'تمت إزالة الحفظ';
+
+  @override
+  String get trailUnsavedHint => 'تقدر تضيفه مرة ثانية';
+
+  @override
+  String get reviewsAddPhotos => 'إضافة صور';
+
+  @override
+  String get reviewsPhotosFailed =>
+      'انحفظ تقييمك بس الصور ما انرفعت، جرّب تضيفها من التعديل';
+
+  @override
+  String get username => 'اسم المستخدم';
+
+  @override
+  String get emailOrUsername => 'الإيميل أو اسم المستخدم';
+
+  @override
+  String get usernameRules =>
+      'من 3 إلى 30، يبدأ بحرف إنجليزي، وبعده حروف أو أرقام أو _';
+
+  @override
+  String get changeUsername => 'تغيير اسم المستخدم';
+
+  @override
+  String get changeUsernameWarning =>
+      'تقدر تغيره مرة وحدة بس، فتأكد منه قبل الحفظ.';
+
+  @override
+  String get usernameTaken => 'اسم المستخدم محجوز، جرب غيره';
+
+  @override
+  String get routeSectionTitle => 'إحداثيات المسار';
+
+  @override
+  String get routeNone => 'ما فيه مسار محدد';
+
+  @override
+  String routeSummary(String km, int count) {
+    return '$km كم، $count نقطة';
+  }
+
+  @override
+  String get routeRecordGps => 'تسجيل GPS';
+
+  @override
+  String get routeDraw => 'رسم يدوي';
+
+  @override
+  String routeUseDraft(int count) {
+    return 'استخدم المسار المحفوظ ($count نقطة)';
+  }
+
+  @override
+  String get routeRecordTitle => 'تسجيل المسار';
+
+  @override
+  String get routeStart => 'بدء التسجيل';
+
+  @override
+  String get routePause => 'إيقاف مؤقت';
+
+  @override
+  String get routeResume => 'استئناف';
+
+  @override
+  String get routeFinish => 'إنهاء';
+
+  @override
+  String get routeDistance => 'المسافة (كم)';
+
+  @override
+  String get routeDuration => 'مدة التسجيل';
+
+  @override
+  String get routePoints => 'النقاط';
+
+  @override
+  String get routeSource => 'المصدر';
+
+  @override
+  String get routeManual => 'يدوي';
+
+  @override
+  String get routeWeakSignal => 'إشارة GPS ضعيفة، بانتظار قراءة أدق';
+
+  @override
+  String get routeGpsOff => 'شغّل خدمة الموقع (GPS)';
+
+  @override
+  String get routeNoPermission => 'نحتاج إذن الموقع من الإعدادات';
+
+  @override
+  String get routeTooShort => 'المسار قصير، امشِ أكثر ثم أنهِ';
+
+  @override
+  String get routeRecordingNotification => 'جارٍ تسجيل المسار';
+
+  @override
+  String get routeDraftTitle => 'تسجيل محفوظ';
+
+  @override
+  String routeDraftMessage(int count) {
+    return 'عندك تسجيل فيه $count نقطة. تكمله؟';
+  }
+
+  @override
+  String get routeContinue => 'أكمل';
+
+  @override
+  String get routeDiscard => 'احذفه';
+
+  @override
+  String get routeLeaveTitle => 'التسجيل شغال';
+
+  @override
+  String get routeLeaveMessage => 'بنوقف التسجيل مؤقتاً ونحفظه.';
+
+  @override
+  String get routeLeave => 'إيقاف وخروج';
+
+  @override
+  String get routePreviewTitle => 'معاينة المسار';
+
+  @override
+  String get routeEditTitle => 'تعديل المسار';
+
+  @override
+  String get routeTapToAdd =>
+      'اضغط على الخريطة لإضافة نقطة، أو على نقطة لتحديدها';
+
+  @override
+  String get routeTapToMove => 'اضغط على المكان الجديد لنقل النقطة، أو احذفها';
+
+  @override
+  String get routeZoomToEdit => 'كبّر الخريطة عشان تظهر النقاط';
+
+  @override
+  String get routeUndo => 'تراجع';
+
+  @override
+  String get routeDeletePoint => 'حذف نقطة';
+
+  @override
+  String get routeClear => 'مسح الكل';
+
+  @override
+  String get routeClearTitle => 'مسح المسار';
+
+  @override
+  String get routeClearMessage => 'تمسح كل النقاط؟';
+
+  @override
+  String get routeDone => 'تم';
+
+  @override
+  String get routeEdit => 'تعديل';
+
+  @override
+  String get routeRedo => 'إعادة';
+
+  @override
+  String get routeRedoTitle => 'إعادة المسار';
+
+  @override
+  String get routeRedoMessage => 'المسار الحالي بينحذف.';
+
+  @override
+  String get routeApprove => 'اعتماد';
+
+  @override
+  String get routeSavedOnDevice =>
+      'انحفظ المسار بالجهاز، اربطه من نموذج إضافة أو تعديل المسار';
+
+  @override
+  String get routeQueued => 'ما فيه اتصال، انحفظ وبينرفع لحاله';
+
+  @override
+  String get routeQueuedNoImages =>
+      'ما فيه اتصال، انحفظ بدون الصور وبينرفع لحاله';
+
+  @override
+  String routePending(int count) {
+    return 'بانتظار الرفع: $count';
+  }
+
+  @override
+  String get routeSyncNow => 'ارفع الحين';
+
+  @override
+  String get avatarTitle => 'صورتك الشخصية';
+
+  @override
+  String get avatarFromGallery => 'اختيار من صور الجوال';
+
+  @override
+  String get avatarCrop => 'قص الصورة';
+
+  @override
+  String get avatarDone => 'تم';
+
+  @override
+  String get avatarSaved => 'تم تحديث صورتك';
+
+  @override
+  String get avatarPickFailed => 'ما قدرنا نفتح الصورة، جرّب مرة ثانية';
+
+  @override
+  String get adminFieldRequired => 'هذا الحقل مطلوب';
+
+  @override
+  String get adminFixErrors => 'أكمل الحقول الناقصة';
+
+  @override
+  String get adminPhotoRequired => 'أضف صورة واحدة على الأقل';
+
+  @override
+  String get adminNameArInvalid => 'اكتب الاسم بالعربي';
+
+  @override
+  String get adminNameEnInvalid => 'اكتب الاسم بالإنجليزي';
+
+  @override
+  String get adminRouteRequired => 'سجّل المسار أو ارسمه';
+
+  @override
+  String get adminDistanceInvalid => 'اكتب مسافة صحيحة';
+
+  @override
+  String get adminMapLink => 'رابط قوقل ماب';
+
+  @override
+  String get adminMapLinkHelp =>
+      'من قوقل ماب: مشاركة ثم نسخ الرابط. يستخدم لزر الاتجاهات';
+
+  @override
+  String get adminMapLinkInvalid => 'الصق رابط من قوقل ماب';
+
+  @override
+  String get adminPaste => 'لصق';
+
+  @override
+  String get adminSectionPhotos => 'الصور';
+
+  @override
+  String get adminSectionBasics => 'المعلومات الأساسية';
+
+  @override
+  String get adminSectionLocation => 'المسار والموقع';
+
+  @override
+  String get adminSectionAbout => 'الوصف';
+
+  @override
+  String get adminRegionSearchHint => 'ابحث أو اكتب منطقة جديدة';
+
+  @override
+  String adminRegionAddNew(String name) {
+    return 'إضافة «$name» كمنطقة جديدة';
+  }
+
+  @override
+  String trailsAddedBy(String name) {
+    return 'بواسطة $name';
+  }
+
+  @override
+  String get adminAddedBy => 'اسم مضيف المسار (اختياري)';
+
+  @override
+  String get adminAddedByHelp => 'يظهر للمستخدمين مع المسار';
+
+  @override
+  String get hikerAllow => 'السماح بإضافة المسارات';
+
+  @override
+  String get hikerRemove => 'سحب صلاحية إضافة المسارات';
+
+  @override
+  String get descriptionEnLabel => 'نبذة بالإنجليزي';
+
+  @override
+  String get descriptionEnInvalid => 'اكتب النبذة بالإنجليزي';
 }

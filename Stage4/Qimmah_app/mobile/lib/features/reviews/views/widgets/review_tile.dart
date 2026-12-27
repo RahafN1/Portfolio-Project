@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
-
+import 'package:cached_network_image/cached_network_image.dart';
+import '../../../../core/storage/image_cache.dart';
+import '../../../trails/views/widgets/photo_viewer.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../l10n/l10n.dart';
 import '../../models/review.dart';
 import 'star_rating.dart';
+import '../../../profile/views/widgets/user_avatar.dart';
 
 // كرت تقييم واحد. زر التعديل والحذف يطلعون بس لو التقييم تقييمي
 class ReviewTile extends StatelessWidget {
@@ -41,7 +44,14 @@ class ReviewTile extends StatelessWidget {
         children: [
           Row(
             children: [
-              CircleAvatar(
+              if (review.userAvatar != null)
+                UserAvatar(
+                  avatar: review.userAvatar,
+                  initial: name.characters.first,
+                  radius: 18,
+                )
+              else
+                CircleAvatar(
                 radius: 18,
                 backgroundColor: AppColors.primaryLight,
                 child: Text(
@@ -84,15 +94,15 @@ class ReviewTile extends StatelessWidget {
               if (isMine && onEdit != null)
                 IconButton(
                   onPressed: onEdit,
-                  icon: const Icon(Icons.edit_outlined,
-                      color: AppColors.primary),
+                  icon:
+                      const Icon(Icons.edit_outlined, color: AppColors.primary),
                 ),
               if (isMine && onDelete != null)
                 IconButton(
                   onPressed: onDelete,
                   tooltip: context.l10n.reviewsDeleteYours,
-                  icon: const Icon(Icons.delete_outline,
-                      color: AppColors.hardFg),
+                  icon:
+                      const Icon(Icons.delete_outline, color: AppColors.hardFg),
                 ),
               if (!isMine && onReport != null)
                 IconButton(
@@ -107,6 +117,29 @@ class ReviewTile extends StatelessWidget {
             review.comment,
             style: const TextStyle(fontSize: 14, height: 1.6),
           ),
+          if (review.images.isNotEmpty) ...[
+            const SizedBox(height: 10),
+            Wrap(
+              spacing: 8,
+              children: [
+                for (int i = 0; i < review.images.length; i++)
+                  GestureDetector(
+                    onTap: () => showPhotoViewer(context, review.images, i),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(10),
+                      child: CachedNetworkImage(
+                        imageUrl: review.images[i],
+                        cacheManager: AppImageCache.instance,
+                        width: 72,
+                        height: 72,
+                        fit: BoxFit.cover,
+                        memCacheWidth: 250,
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ],
         ],
       ),
     );

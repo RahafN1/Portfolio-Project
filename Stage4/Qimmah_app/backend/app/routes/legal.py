@@ -1,5 +1,5 @@
 """Public privacy policy page (linked from the app and App Store Connect)."""
-from flask import Blueprint
+from flask import Blueprint, jsonify
 
 legal_bp = Blueprint("legal", __name__)
 
@@ -77,3 +77,9 @@ PAGE = """<!doctype html>
 @legal_bp.get("/privacy")
 def privacy():
     return PAGE
+
+
+@legal_bp.get("/.well-known/apple-app-site-association")
+def apple_app_site_association():
+    """Lets iOS link saved passwords (iCloud Keychain) to the Qimmah app."""
+    return jsonify({"webcredentials": {"apps": ["CZ676T8F9F.com.Dhay-Qimmah"]}})

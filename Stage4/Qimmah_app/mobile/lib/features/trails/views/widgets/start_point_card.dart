@@ -11,6 +11,7 @@ class StartPointCard extends StatelessWidget {
   final List<LatLng> route; // نقاط خط المسار (ممكن تكون فاضية)
   final VoidCallback onDirections;
   final VoidCallback? onMapTap; // الضغط على الخريطة (يفتح التتبّع)
+  final Widget? mapAction; // زر فوق الخريطة (التحميل)
 
   const StartPointCard({
     super.key,
@@ -18,6 +19,7 @@ class StartPointCard extends StatelessWidget {
     this.route = const [],
     required this.onDirections,
     this.onMapTap,
+    this.mapAction,
   });
 
   @override
@@ -33,67 +35,74 @@ class StartPointCard extends StatelessWidget {
       ),
       child: Column(
         children: [
-          SizedBox(
-            height: 160,
-            width: double.infinity,
-            child: FlutterMap(
-              options: MapOptions(
-                initialCenter: point,
-                initialZoom: 14,
-                onTap: onMapTap == null ? null : (_, __) => onMapTap!(),
-                // لو فيه مسار نضبط الكاميرا عشان يبان كله
-                initialCameraFit: route.length >= 2
-                    ? CameraFit.coordinates(
-                        coordinates: route,
-                        padding: const EdgeInsets.all(28),
-                      )
-                    : null,
-                // خريطة للعرض فقط (ما تتحرك ولا تتكبر)
-                interactionOptions: const InteractionOptions(
-                  flags: InteractiveFlag.none,
-                ),
-              ),
-              children: [
-                TileLayer(
-                  urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-                  userAgentPackageName: 'com.qimmah.app',
-                ),
-                // شكل المسار (برتقالي)
-                if (route.length >= 2)
-                  PolylineLayer(
-                    polylines: [
-                      Polyline(
-                        points: route,
-                        strokeWidth: 4,
-                        color: AppColors.accent,
-                        strokeCap: StrokeCap.round,
-                        strokeJoin: StrokeJoin.round,
-                      ),
-                    ],
+          Stack(
+            children: [
+              SizedBox(
+                height: 160,
+                width: double.infinity,
+                child: FlutterMap(
+                  options: MapOptions(
+                    initialCenter: point,
+                    initialZoom: 14,
+                    onTap: onMapTap == null ? null : (_, __) => onMapTap!(),
+                    // لو فيه مسار نضبط الكاميرا عشان يبان كله
+                    initialCameraFit: route.length >= 2
+                        ? CameraFit.coordinates(
+                            coordinates: route,
+                            padding: const EdgeInsets.all(28),
+                          )
+                        : null,
+                    // خريطة للعرض فقط (ما تتحرك ولا تتكبر)
+                    interactionOptions: const InteractionOptions(
+                      flags: InteractiveFlag.none,
+                    ),
                   ),
-                MarkerLayer(
-                  markers: [
-                    Marker(
-                      point: point,
-                      width: 44,
-                      height: 44,
-                      alignment: Alignment.topCenter, // رأس الدبوس على النقطة
-                      child: const Icon(
-                        Icons.location_on,
-                        size: 44,
-                        color: AppColors.accent, // برتقالي
+                  children: [
+                    TileLayer(
+                      urlTemplate:
+                          'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+                      userAgentPackageName: 'com.qimmah.app',
+                    ),
+                    // شكل المسار (برتقالي)
+                    if (route.length >= 2)
+                      PolylineLayer(
+                        polylines: [
+                          Polyline(
+                            points: route,
+                            strokeWidth: 4,
+                            color: AppColors.accent,
+                            strokeCap: StrokeCap.round,
+                            strokeJoin: StrokeJoin.round,
+                          ),
+                        ],
                       ),
+                    MarkerLayer(
+                      markers: [
+                        Marker(
+                          point: point,
+                          width: 44,
+                          height: 44,
+                          alignment: Alignment.topCenter,
+                          child: const Icon(
+                            Icons.location_on,
+                            size: 44,
+                            color: AppColors.accent,
+                          ),
+                        ),
+                      ],
+                    ),
+                    // ذكر مصدر الخريطة (شرط من OpenStreetMap)
+                    const RichAttributionWidget(
+                      attributions: [
+                        TextSourceAttribution('OpenStreetMap contributors'),
+                      ],
                     ),
                   ],
                 ),
-                // ذكر مصدر الخريطة (شرط من OpenStreetMap)
-              const RichAttributionWidget(
-  attributions: [
-    TextSourceAttribution('OpenStreetMap contributors'),
-  ],
-),
-              ],
-            ),
+              ),
+              if (mapAction != null)
+                Positioned(top: 8, left: 8, child: mapAction!),
+            ],
           ),
           Padding(
             padding: const EdgeInsets.all(12),
@@ -113,7 +122,8 @@ class StartPointCard extends StatelessWidget {
                       const SizedBox(height: 2),
                       Text(
                         context.l10n.mapStartPointSubtitle,
-                        style: const TextStyle(fontSize: 12, color: AppColors.grey),
+                        style: const TextStyle(
+                            fontSize: 12, color: AppColors.grey),
                       ),
                     ],
                   ),

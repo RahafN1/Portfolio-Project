@@ -9,6 +9,7 @@ import '../../../l10n/l10n.dart';
 import '../../auth/viewmodels/auth_viewmodel.dart';
 import '../../trails/data/trails_repository.dart';
 import '../data/admin_repository.dart';
+import '../route/views/route_tools_bar.dart';
 import '../viewmodels/admin_viewmodel.dart';
 import 'manage_reviews_screen.dart';
 import 'manage_trails_screen.dart';
@@ -131,7 +132,12 @@ class _AdminView extends StatelessWidget {
             const SizedBox(width: 12),
           ],
         ),
-        body: _buildBody(context, vm),
+        body: Column(
+          children: [
+            const RouteToolsBar(), // يظهر حتى بدون نت
+            Expanded(child: _buildBody(context, vm)),
+          ],
+        ),
       ),
     );
   }
