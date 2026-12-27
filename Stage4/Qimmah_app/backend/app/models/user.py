@@ -13,7 +13,7 @@ from app.services.content_filter import check_clean
 
 EMAIL_PATTERN = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 NAME_PATTERN = re.compile(r"^[a-zA-Z\u0621-\u063A\u0641-\u0652 ]+$")
-USERNAME_PATTERN = re.compile(r"^[a-z0-9_]{3,30}$")
+USERNAME_PATTERN = re.compile(r"^[a-z][a-z0-9_]{2,29}$")
 MIN_PASSWORD_LENGTH = 8
 OTP_LIFETIME = timedelta(minutes=10)
 OTP_MAX_ATTEMPTS = 5
@@ -79,6 +79,8 @@ class User(_OtpMixin, db.Model):
     id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String(100), nullable=False)
     username = db.Column(db.String(30), unique=True, nullable=True)
+    username_changed = db.Column("usernameChanged", db.Boolean, nullable=False,
+                                 default=False, server_default=db.false())
     email = db.Column(db.String(255), unique=True, nullable=False)
     password = db.Column(db.String(255), nullable=False)
     role = db.Column(db.Enum("user", "admin"), nullable=False, default="user")
@@ -95,6 +97,7 @@ class User(_OtpMixin, db.Model):
     def to_dict(self):
         """The user object returned by the API (password and OTP never included)."""
         return {"id": self.id, "name": self.name, "username": self.username,
+                "can_change_username": not self.username_changed,
                 "email": self.email, "role": self.role}
 
     def create_token(self):
@@ -113,6 +116,14 @@ class User(_OtpMixin, db.Model):
     @staticmethod
     def _clean_email(email):
         return _text(email).strip().lower()
+
+    @staticmethod
+    def _generate_username():
+        """A free username like user_483920, for accounts that did not pick one."""
+        while True:
+            username = f"user_{secrets.randbelow(1_000_000):06d}"
+            if User.query.filter_by(username=username).first() is None:
+                return username
 
     @classmethod
     def _get_by_email(cls, email):
@@ -145,7 +156,7 @@ class User(_OtpMixin, db.Model):
         check_clean(name)
         if username:
             if not USERNAME_PATTERN.fullmatch(username):
-                raise APIError("Username must be 3-30 letters, numbers or _", 400)
+                raise APIError("Username must be 3-30 letters, numbers or _ and start with a letter", 400)
             check_clean(username)
         if not EMAIL_PATTERN.match(email):
             raise APIError("Invalid email", 400)
@@ -197,7 +208,8 @@ class User(_OtpMixin, db.Model):
         if pending.username and User.query.filter_by(username=pending.username).first():
             raise APIError("Username already taken, please register again", 409)
 
-        user = User(name=pending.name, email=pending.email, username=pending.username,
+        user = User(name=pending.name, email=pending.email,
+                    username=pending.username or cls._generate_username(),
                     password=pending.password, is_verified=True)
         db.session.add(user)
         db.session.delete(pending)
@@ -251,6 +263,25 @@ class User(_OtpMixin, db.Model):
             raise APIError("Name can only contain letters", 400)
 
         self.name = check_clean(name)
+        db.session.commit()
+        return self
+
+    def change_username(self, username):
+        """Change the username. Allowed only once per account."""
+        if self.username_changed:
+            raise APIError("Username can only be changed once", 403)
+        username = _text(username).strip().lower()
+        if not USERNAME_PATTERN.fullmatch(username):
+            raise APIError("Username must be 3-30 letters, numbers or _ "
+                           "and start with a letter", 400)
+        if username == self.username:
+            raise APIError("This is already your username", 400)
+        check_clean(username)
+        if User.query.filter_by(username=username).first():
+            raise APIError("Username already taken", 409)
+
+        self.username = username
+        self.username_changed = True
         db.session.commit()
         return self
 

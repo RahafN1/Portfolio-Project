@@ -39,3 +39,26 @@ def test_old_app_can_still_sign_up(client):
     response = client.post("/api/auth/login",
                            json={"email": USER["email"], "password": "Pass1234"})
     assert response.status_code == 200
+
+
+def test_username_is_generated_when_missing(client):
+    old = {k: v for k, v in USER.items() if k != "username"}
+    username = sign_up(client, old).get_json()["user"]["username"]
+    assert username.startswith("user_")
+    assert login(client, username).status_code == 200
+
+
+def test_username_can_be_changed_only_once(client):
+    token = sign_up(client, USER).get_json()["token"]
+    auth = {"Authorization": f"Bearer {token}"}
+
+    def change(name):
+        return client.put("/api/users/me/username", json={"username": name}, headers=auth)
+
+    assert change("1abc").status_code == 400
+    assert change("sara_1").status_code == 400
+    response = change("sara_new")
+    assert response.status_code == 200
+    assert response.get_json()["user"]["can_change_username"] is False
+    assert change("sara_again").status_code == 403
+    assert login(client, "sara_new").status_code == 200

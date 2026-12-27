@@ -77,6 +77,42 @@ def update_current_user(current_user):
     return jsonify({"user": user.to_dict()}), 200
 
 
+@users_bp.put("/me/username")
+@login_required
+def update_username(current_user):
+    """Change my username (only once).
+    ---
+    tags:
+      - Users
+    security:
+      - Bearer: []
+    parameters:
+      - in: body
+        name: body
+        required: true
+        schema:
+          type: object
+          properties:
+            username:
+              type: string
+              example: sara_1
+    responses:
+      200:
+        description: Username changed
+      400:
+        description: Invalid username
+      401:
+        description: Missing or expired token
+      403:
+        description: Already changed once
+      409:
+        description: Username already taken
+    """
+    data = request.get_json(silent=True) or {}
+    user = current_user.change_username(data.get("username"))
+    return jsonify({"user": user.to_dict()}), 200
+
+
 # ---------- Reviews (endpoint 7) ----------
 
 @users_bp.get("/me/reviews")
