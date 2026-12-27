@@ -81,8 +81,7 @@ class User(_OtpMixin, db.Model):
     id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String(100), nullable=False)
     username = db.Column(db.String(30), unique=True, nullable=True)
-    username_changed = db.Column("usernameChanged", db.Boolean, nullable=False,
-                                 default=False, server_default=db.false())
+    username_changed = True  # مؤقتًا لين ينضاف العمود في السيرفر
     email = db.Column(db.String(255), unique=True, nullable=False)
     password = db.Column(db.String(255), nullable=False)
     role = db.Column(db.Enum("user", "admin"), nullable=False, default="user")
