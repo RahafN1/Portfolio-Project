@@ -15,6 +15,8 @@ import '../../../core/constants/api_endpoints.dart';
 import 'change_username_dialog.dart';
 import 'widgets/avatar_picker_sheet.dart';
 import 'widgets/user_avatar.dart';
+import '../../admin/route/route_sync_service.dart';
+import '../../admin/views/my_requests_screen.dart';
 
 // صفحة حسابي: زائر أو مسجّلة
 class ProfileScreen extends StatelessWidget {
@@ -347,6 +349,20 @@ class ProfileScreen extends StatelessWidget {
                   onTap: () => showDialog(
                     context: context,
                     builder: (_) => const ChangeUsernameDialog(),
+                  ),
+                ),
+              // طلبات الهايكر
+              if (user.canAddTrails)
+                _row(
+                  icon: Icons.pending_actions_outlined,
+                  title: context.l10n.myRequestsTitle,
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => MyRequestsScreen(
+                        repository: context.read<RouteSyncService>().repository,
+                      ),
+                    ),
                   ),
                 ),
               const _DistanceUnitTile(),

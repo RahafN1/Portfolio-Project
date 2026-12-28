@@ -36,7 +36,8 @@ def add_hiker_trail(user, body):
                 map_url=body.get("map_url"),
                 route_coordinates=body.get("route_coordinates"))
 
-    trail = Admin.create_trail(data, created_by=user.id)
+    status = Trail.APPROVED if user.role == "admin" else Trail.PENDING
+    trail = Admin.create_trail(data, created_by=user.id, status=status)
     # نفس الاسم ونفس الخط موجود من شخص ثاني
     if user.role != "admin" and trail.created_by != user.id:
         raise APIError("This trail already exists", 409)

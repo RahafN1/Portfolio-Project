@@ -14,6 +14,7 @@ import '../viewmodels/admin_viewmodel.dart';
 import 'manage_reviews_screen.dart';
 import 'manage_trails_screen.dart';
 import 'manage_users_screen.dart';
+import 'requests_screen.dart';
 import 'widgets/admin_helpers.dart';
 
 class AdminDashboardScreen extends StatelessWidget {
@@ -59,7 +60,7 @@ class _AdminView extends StatelessWidget {
     final isDark = Theme.of(context).brightness == Brightness.dark; // جديد
 
     return DefaultTabController(
-      length: 3,
+      length: 4,
       child: Scaffold(
         appBar: AppBar(
           centerTitle: true,
@@ -202,12 +203,18 @@ class _AdminView extends StatelessWidget {
                 borderRadius: BorderRadius.circular(12),
               ),
               labelColor: AppColors.primary,
+              labelPadding: const EdgeInsets.symmetric(horizontal: 2),
               unselectedLabelColor: AppColors.grey,
               labelStyle: const TextStyle(fontWeight: FontWeight.bold),
               tabs: [
                 Tab(text: context.l10n.trailsSection),
                 Tab(text: context.l10n.adminTabReviews),
                 Tab(text: context.l10n.adminTabUsers),
+                Tab(
+                  text: vm.requests.isEmpty
+                      ? context.l10n.adminTabRequests
+                      : '${context.l10n.adminTabRequests} (${vm.requests.length})',
+                ),
               ],
             ),
           ),
@@ -220,6 +227,7 @@ class _AdminView extends StatelessWidget {
               ManageTrailsScreen(),
               ManageReviewsScreen(),
               ManageUsersScreen(),
+              RequestsScreen(),
             ],
           ),
         ),

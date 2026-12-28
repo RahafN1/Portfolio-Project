@@ -42,7 +42,7 @@ class Favorite(db.Model):
     def add_favorite(cls, user_id, trail_id):
         """Save a trail. 404 if the trail does not exist, 409 if already saved."""
         from app.models.trail import Trail
-        if db.session.get(Trail, trail_id) is None:
+        if Trail.get_public(trail_id) is None:
             raise APIError("Trail not found", 404)
         if cls.query.filter_by(user_id=user_id, trail_id=trail_id).first():
             raise APIError("Trail already in favorites", 409)

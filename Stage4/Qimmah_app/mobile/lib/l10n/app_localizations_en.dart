@@ -1326,4 +1326,47 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get unblock => 'Unblock';
+
+  @override
+  String get adminTabRequests => 'Requests';
+
+  @override
+  String get adminNoRequests => 'No requests';
+
+  @override
+  String get adminApprove => 'Approve';
+
+  @override
+  String get adminReject => 'Reject';
+
+  @override
+  String get adminRejectTitle => 'Reject this trail?';
+
+  @override
+  String get adminRejectMessage =>
+      'It will not be published, and the sender will see it was rejected.';
+
+  @override
+  String get adminRequestRejected => 'Request rejected';
+
+  @override
+  String get adminNoPhotos => 'No photos';
+
+  @override
+  String get myRequestsTitle => 'My requests';
+
+  @override
+  String get myRequestsEmpty => 'You have not sent any trail yet';
+
+  @override
+  String get statusPending => 'Pending';
+
+  @override
+  String get statusApproved => 'Approved';
+
+  @override
+  String get statusRejected => 'Rejected';
+
+  @override
+  String get trailSentForReview => 'Trail sent, waiting for admin approval';
 }

@@ -98,3 +98,38 @@ def test_reviews_show_avatar(client, app, db):
     db.session.commit()
     review = client.get("/api/trails/1/reviews").get_json()["reviews"][0]
     assert review["user"]["avatar"] == "avatar:3"
+
+
+def test_hiker_trail_waits_for_approval(client, hiker, admin_token):
+    headers = auth(hiker[1])
+    trail_id = client.post("/api/trails", json=FORM,
+                           headers=headers).get_json()["trail"]["id"]
+
+    def public_ids():
+        return [t["id"] for t in
+                client.get("/api/trails?limit=100").get_json()["trails"]]
+
+    assert trail_id not in public_ids()
+    assert client.get(f"/api/trails/{trail_id}").status_code == 404
+    mine = client.get("/api/trails/mine", headers=headers).get_json()["trails"]
+    assert [(t["id"], t["status"]) for t in mine] == [(trail_id, "pending")]
+
+    requests = client.get("/api/admin/trail-requests",
+                          headers=auth(admin_token)).get_json()["trails"]
+    assert requests[0]["id"] == trail_id and requests[0]["creator_name"] == "Sara"
+
+    url = f"/api/admin/trails/{trail_id}/approve"
+    assert client.patch(url, headers=headers).status_code == 403
+    assert client.patch(url, headers=auth(admin_token)).status_code == 200
+    assert client.patch(url, headers=auth(admin_token)).status_code == 409
+    assert trail_id in public_ids()
+
+
+def test_rejected_trail_stays_hidden_and_can_be_resent(client, hiker, admin_token):
+    headers = auth(hiker[1])
+    first = client.post("/api/trails", json=FORM,
+                        headers=headers).get_json()["trail"]["id"]
+    client.patch(f"/api/admin/trails/{first}/reject", headers=auth(admin_token))
+    assert client.get(f"/api/trails/{first}").status_code == 404
+    again = client.post("/api/trails", json=FORM, headers=headers)
+    assert again.status_code == 201 and again.get_json()["trail"]["id"] != first

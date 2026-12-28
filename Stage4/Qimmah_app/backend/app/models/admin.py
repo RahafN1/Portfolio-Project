@@ -99,7 +99,9 @@ class Admin(User):
         example when the app retries an upload whose answer was lost."""
         _, coords = cls._validate_route(trail_data["route_coordinates"])
         name = str(trail_data.get("name") or "").strip()
-        for trail in Trail.query.filter_by(name=name).all():
+        # المرفوض ما نعتبره موجود، عشان الهايكر يقدر يرسله من جديد
+        for trail in Trail.query.filter(Trail.name == name,
+                                        Trail.status != Trail.REJECTED).all():
             if trail.route_coordinates:
                 _, saved = cls._validate_route(trail.route_coordinates)
                 if saved == coords:
@@ -170,10 +172,31 @@ class Admin(User):
     # ---------- Methods (UML) ----------
     def add_trail(self, trail_data):
         """UML: addTrail(trailData) — create a trail (endpoint 20)."""
-        return self.create_trail(trail_data)
+        trail = self.create_trail(trail_data)
+        # الأدمن أضاف نفس مسار هايكر ينتظر: نعتبره موافقة
+        if trail.status != Trail.APPROVED:
+            trail.status = Trail.APPROVED
+            db.session.commit()
+        return trail
+
+    def list_trail_requests(self):
+        """Trails from hikers that wait for approval, oldest first."""
+        return (db.session.query(Trail, User)
+                .outerjoin(User, Trail.created_by == User.id)
+                .filter(Trail.status == Trail.PENDING)
+                .order_by(Trail.id).all())
+
+    def review_trail_request(self, trail_id, approve):
+        """Publish a waiting trail, or reject it."""
+        trail = self._get_trail(trail_id)
+        if trail.status != Trail.PENDING:
+            raise APIError("This trail is not waiting for approval", 409)
+        trail.status = Trail.APPROVED if approve else Trail.REJECTED
+        db.session.commit()
+        return trail
 
     @classmethod
-    def create_trail(cls, trail_data, created_by=None):
+    def create_trail(cls, trail_data, created_by=None, status=Trail.APPROVED):
         """Shared by admins and hikers."""
         missing = [f for f in REQUIRED_TRAIL_FIELDS if not trail_data.get(f)]
         if missing:
@@ -184,7 +207,7 @@ class Admin(User):
             if existing is not None:
                 return existing
 
-        trail = Trail(created_by=created_by)
+        trail = Trail(created_by=created_by, status=status)
         cls._apply_trail_fields(trail, trail_data)
         trail.images = json.dumps(trail_data.get("images") or [])
         db.session.add(trail)
@@ -263,7 +286,7 @@ class Admin(User):
         """Dashboard counters (endpoint 27)."""
         from app.models.review import Review
         return {
-            "trails": Trail.query.count(),
+            "trails": Trail.query.filter_by(status=Trail.APPROVED).count(),
             "reviews": Review.query.count(),
             "users": User.query.filter(User.role == "user").count(),
         }

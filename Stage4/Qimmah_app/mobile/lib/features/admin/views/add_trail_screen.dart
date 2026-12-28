@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 
 import '../../../core/storage/image_cache.dart';
+import '../../../core/locale/locale_viewmodel.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../l10n/l10n.dart';
 import '../../trails/data/trails_repository.dart';
@@ -396,7 +397,11 @@ class _AddTrailScreenState extends State<AddTrailScreen> {
     } else if (ok) {
       showAdminToast(
         context,
-        _isEdit ? l10n.changesSaved : l10n.adminTrailPublished,
+        _isEdit
+            ? l10n.changesSaved
+            : vm.hikerMode
+                ? l10n.trailSentForReview
+                : l10n.adminTrailPublished,
       );
       Navigator.pop(context);
     } else {
@@ -468,36 +473,42 @@ class _AddTrailScreenState extends State<AddTrailScreen> {
             ),
           ],
         ),
-        // زر اللغة (يسار في العربي)، مثل صفحة البداية غير مفعل للحين
+        // زر اللغة (يسار في العربي)
         actions: [
           Padding(
             padding: const EdgeInsetsDirectional.only(end: 16),
             child: Center(
-              child: Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 9,
-                ),
-                decoration: BoxDecoration(
-                  color: Theme.of(context).colorScheme.surface,
-                  borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: AppColors.border),
-                ),
-                child: const Directionality(
-                  textDirection: TextDirection.ltr,
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        'EN',
-                        style: TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w700,
+              child: InkWell(
+                onTap: () => context.read<LocaleViewModel>().toggle(),
+                borderRadius: BorderRadius.circular(20),
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 9,
+                  ),
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).colorScheme.surface,
+                    borderRadius: BorderRadius.circular(20),
+                    border: Border.all(color: AppColors.border),
+                  ),
+                  child: Directionality(
+                    textDirection: TextDirection.ltr,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          context.watch<LocaleViewModel>().isEnglish
+                              ? 'AR'
+                              : 'EN',
+                          style: const TextStyle(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w700,
+                          ),
                         ),
-                      ),
-                      SizedBox(width: 6),
-                      Icon(Icons.language, size: 18),
-                    ],
+                        const SizedBox(width: 6),
+                        const Icon(Icons.language, size: 18),
+                      ],
+                    ),
                   ),
                 ),
               ),

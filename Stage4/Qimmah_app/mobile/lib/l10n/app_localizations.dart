@@ -2449,6 +2449,90 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'إلغاء الحظر'**
   String get unblock;
+
+  /// No description provided for @adminTabRequests.
+  ///
+  /// In ar, this message translates to:
+  /// **'الطلبات'**
+  String get adminTabRequests;
+
+  /// No description provided for @adminNoRequests.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما فيه طلبات'**
+  String get adminNoRequests;
+
+  /// No description provided for @adminApprove.
+  ///
+  /// In ar, this message translates to:
+  /// **'موافقة'**
+  String get adminApprove;
+
+  /// No description provided for @adminReject.
+  ///
+  /// In ar, this message translates to:
+  /// **'رفض'**
+  String get adminReject;
+
+  /// No description provided for @adminRejectTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ترفض هذا المسار؟'**
+  String get adminRejectTitle;
+
+  /// No description provided for @adminRejectMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما راح ينشر، وصاحبه بيشوف إنه مرفوض.'**
+  String get adminRejectMessage;
+
+  /// No description provided for @adminRequestRejected.
+  ///
+  /// In ar, this message translates to:
+  /// **'انرفض الطلب'**
+  String get adminRequestRejected;
+
+  /// No description provided for @adminNoPhotos.
+  ///
+  /// In ar, this message translates to:
+  /// **'بدون صور'**
+  String get adminNoPhotos;
+
+  /// No description provided for @myRequestsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلباتي'**
+  String get myRequestsTitle;
+
+  /// No description provided for @myRequestsEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما أرسلت أي مسار للحين'**
+  String get myRequestsEmpty;
+
+  /// No description provided for @statusPending.
+  ///
+  /// In ar, this message translates to:
+  /// **'قيد الانتظار'**
+  String get statusPending;
+
+  /// No description provided for @statusApproved.
+  ///
+  /// In ar, this message translates to:
+  /// **'مقبول'**
+  String get statusApproved;
+
+  /// No description provided for @statusRejected.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرفوض'**
+  String get statusRejected;
+
+  /// No description provided for @trailSentForReview.
+  ///
+  /// In ar, this message translates to:
+  /// **'انرسل المسار، وينتظر موافقة الأدمن'**
+  String get trailSentForReview;
 }
 
 class _AppLocalizationsDelegate

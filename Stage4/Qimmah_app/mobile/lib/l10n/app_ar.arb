@@ -612,5 +612,19 @@
   "userBlocked": "تم حظر المستخدم",
   "blockedUsers": "المستخدمين المحظورين",
   "noBlockedUsers": "ما حظرت أحد",
-  "unblock": "إلغاء الحظر"
+  "unblock": "إلغاء الحظر",
+  "adminTabRequests": "الطلبات",
+  "adminNoRequests": "ما فيه طلبات",
+  "adminApprove": "موافقة",
+  "adminReject": "رفض",
+  "adminRejectTitle": "ترفض هذا المسار؟",
+  "adminRejectMessage": "ما راح ينشر، وصاحبه بيشوف إنه مرفوض.",
+  "adminRequestRejected": "انرفض الطلب",
+  "adminNoPhotos": "بدون صور",
+  "myRequestsTitle": "طلباتي",
+  "myRequestsEmpty": "ما أرسلت أي مسار للحين",
+  "statusPending": "قيد الانتظار",
+  "statusApproved": "مقبول",
+  "statusRejected": "مرفوض",
+  "trailSentForReview": "انرسل المسار، وينتظر موافقة الأدمن"
 }

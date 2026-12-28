@@ -66,7 +66,7 @@ class Review(db.Model):
         """UML: addReview(userId, trailId, rating, comment) (endpoint 17)."""
         from app.models import Trail
 
-        if db.session.get(Trail, trail_id) is None:
+        if Trail.get_public(trail_id) is None:
             raise APIError("Trail not found", 404)
         review = cls(user_id=user_id, trail_id=trail_id,
                      rating=cls.validate_rating(rating),

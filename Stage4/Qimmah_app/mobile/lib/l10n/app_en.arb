@@ -596,5 +596,19 @@
   "userBlocked": "User blocked",
   "blockedUsers": "Blocked users",
   "noBlockedUsers": "You have not blocked anyone",
-  "unblock": "Unblock"
+  "unblock": "Unblock",
+  "adminTabRequests": "Requests",
+  "adminNoRequests": "No requests",
+  "adminApprove": "Approve",
+  "adminReject": "Reject",
+  "adminRejectTitle": "Reject this trail?",
+  "adminRejectMessage": "It will not be published, and the sender will see it was rejected.",
+  "adminRequestRejected": "Request rejected",
+  "adminNoPhotos": "No photos",
+  "myRequestsTitle": "My requests",
+  "myRequestsEmpty": "You have not sent any trail yet",
+  "statusPending": "Pending",
+  "statusApproved": "Approved",
+  "statusRejected": "Rejected",
+  "trailSentForReview": "Trail sent, waiting for admin approval"
 }

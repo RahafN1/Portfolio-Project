@@ -1292,4 +1292,46 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get unblock => 'إلغاء الحظر';
+
+  @override
+  String get adminTabRequests => 'الطلبات';
+
+  @override
+  String get adminNoRequests => 'ما فيه طلبات';
+
+  @override
+  String get adminApprove => 'موافقة';
+
+  @override
+  String get adminReject => 'رفض';
+
+  @override
+  String get adminRejectTitle => 'ترفض هذا المسار؟';
+
+  @override
+  String get adminRejectMessage => 'ما راح ينشر، وصاحبه بيشوف إنه مرفوض.';
+
+  @override
+  String get adminRequestRejected => 'انرفض الطلب';
+
+  @override
+  String get adminNoPhotos => 'بدون صور';
+
+  @override
+  String get myRequestsTitle => 'طلباتي';
+
+  @override
+  String get myRequestsEmpty => 'ما أرسلت أي مسار للحين';
+
+  @override
+  String get statusPending => 'قيد الانتظار';
+
+  @override
+  String get statusApproved => 'مقبول';
+
+  @override
+  String get statusRejected => 'مرفوض';
+
+  @override
+  String get trailSentForReview => 'انرسل المسار، وينتظر موافقة الأدمن';
 }

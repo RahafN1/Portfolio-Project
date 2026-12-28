@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import '../../../core/constants/api_endpoints.dart';
 import '../../../core/network/api_client.dart';
 import '../models/admin_models.dart';
+import '../models/trail_request.dart';
 
 // أرقام لوحة التحكم
 class AdminStats {
@@ -81,6 +82,26 @@ class AdminRepository {
     await api.patch(
       '${ApiEndpoints.adminUsers}/$userId/trail-permission',
       {'can_add_trails': allowed},
+    );
+  }
+
+  // مسارات الهايكرز اللي تنتظر الموافقة
+  Future<List<TrailRequest>> getTrailRequests() =>
+      _requests('/api/admin/trail-requests');
+
+  // مساراتي أنا (للهايكر)
+  Future<List<TrailRequest>> getMyRequests() =>
+      _requests('${ApiEndpoints.trails}/mine');
+
+  Future<List<TrailRequest>> _requests(String path) async {
+    final data = await api.get(path, fresh: true);
+    final List list = data['trails'] ?? [];
+    return list.map((item) => TrailRequest.fromJson(item)).toList();
+  }
+
+  Future<void> reviewTrail(int trailId, bool approve) async {
+    await api.patch(
+      '${ApiEndpoints.adminTrails}/$trailId/${approve ? 'approve' : 'reject'}',
     );
   }
 
