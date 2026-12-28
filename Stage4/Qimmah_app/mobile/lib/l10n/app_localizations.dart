@@ -2545,6 +2545,126 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'رجوع لأعلى الصفحة'**
   String get trailsBackToTop;
+
+  /// No description provided for @sosTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'طوارئ SOS'**
+  String get sosTitle;
+
+  /// No description provided for @sosHoldHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اضغط مطولاً للطوارئ'**
+  String get sosHoldHint;
+
+  /// No description provided for @sosCallAmbulance.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتصل بالإسعاف {number}'**
+  String sosCallAmbulance(String number);
+
+  /// No description provided for @sosSendLocation.
+  ///
+  /// In ar, this message translates to:
+  /// **'أرسل موقعي لأهلي'**
+  String get sosSendLocation;
+
+  /// No description provided for @sosCallFamily.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتصل بأهلي'**
+  String get sosCallFamily;
+
+  /// No description provided for @sosAddContact.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف جهة اتصال'**
+  String get sosAddContact;
+
+  /// No description provided for @sosEditContact.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل جهة الاتصال'**
+  String get sosEditContact;
+
+  /// No description provided for @sosContactName.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاسم'**
+  String get sosContactName;
+
+  /// No description provided for @sosContactPhone.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم الجوال'**
+  String get sosContactPhone;
+
+  /// No description provided for @sosPhoneRequired.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب رقم جوال صحيح'**
+  String get sosPhoneRequired;
+
+  /// No description provided for @sosSave.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ'**
+  String get sosSave;
+
+  /// No description provided for @sosDelete.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف'**
+  String get sosDelete;
+
+  /// No description provided for @sosLocating.
+  ///
+  /// In ar, this message translates to:
+  /// **'جاري تحديد موقعك...'**
+  String get sosLocating;
+
+  /// No description provided for @sosNoLocation.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر تحديد موقعك'**
+  String get sosNoLocation;
+
+  /// No description provided for @sosAccuracy.
+  ///
+  /// In ar, this message translates to:
+  /// **'دقة الموقع: {meters} متر'**
+  String sosAccuracy(int meters);
+
+  /// No description provided for @sosLocationAt.
+  ///
+  /// In ar, this message translates to:
+  /// **'وقت الموقع: {time}'**
+  String sosLocationAt(String time);
+
+  /// No description provided for @sosCopy.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسخ الإحداثيات'**
+  String get sosCopy;
+
+  /// No description provided for @sosCopied.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم النسخ'**
+  String get sosCopied;
+
+  /// No description provided for @sosNetworkNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاتصال والرسائل يحتاجون تغطية جوال. التطبيق ما يبلغ أحد تلقائياً.'**
+  String get sosNetworkNote;
+
+  /// No description provided for @sosActionFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر فتح الاتصال أو الرسائل'**
+  String get sosActionFailed;
 }
 
 class _AppLocalizationsDelegate

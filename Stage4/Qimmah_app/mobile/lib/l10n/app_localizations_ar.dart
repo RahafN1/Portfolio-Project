@@ -1340,4 +1340,71 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get trailsBackToTop => 'رجوع لأعلى الصفحة';
+
+  @override
+  String get sosTitle => 'طوارئ SOS';
+
+  @override
+  String get sosHoldHint => 'اضغط مطولاً للطوارئ';
+
+  @override
+  String sosCallAmbulance(String number) {
+    return 'اتصل بالإسعاف $number';
+  }
+
+  @override
+  String get sosSendLocation => 'أرسل موقعي لأهلي';
+
+  @override
+  String get sosCallFamily => 'اتصل بأهلي';
+
+  @override
+  String get sosAddContact => 'أضف جهة اتصال';
+
+  @override
+  String get sosEditContact => 'تعديل جهة الاتصال';
+
+  @override
+  String get sosContactName => 'الاسم';
+
+  @override
+  String get sosContactPhone => 'رقم الجوال';
+
+  @override
+  String get sosPhoneRequired => 'اكتب رقم جوال صحيح';
+
+  @override
+  String get sosSave => 'حفظ';
+
+  @override
+  String get sosDelete => 'حذف';
+
+  @override
+  String get sosLocating => 'جاري تحديد موقعك...';
+
+  @override
+  String get sosNoLocation => 'تعذر تحديد موقعك';
+
+  @override
+  String sosAccuracy(int meters) {
+    return 'دقة الموقع: $meters متر';
+  }
+
+  @override
+  String sosLocationAt(String time) {
+    return 'وقت الموقع: $time';
+  }
+
+  @override
+  String get sosCopy => 'نسخ الإحداثيات';
+
+  @override
+  String get sosCopied => 'تم النسخ';
+
+  @override
+  String get sosNetworkNote =>
+      'الاتصال والرسائل يحتاجون تغطية جوال. التطبيق ما يبلغ أحد تلقائياً.';
+
+  @override
+  String get sosActionFailed => 'تعذر فتح الاتصال أو الرسائل';
 }

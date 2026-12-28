@@ -1375,4 +1375,71 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get trailsBackToTop => 'Back to top';
+
+  @override
+  String get sosTitle => 'Emergency SOS';
+
+  @override
+  String get sosHoldHint => 'Hold for emergency';
+
+  @override
+  String sosCallAmbulance(String number) {
+    return 'Call ambulance $number';
+  }
+
+  @override
+  String get sosSendLocation => 'Send my location to family';
+
+  @override
+  String get sosCallFamily => 'Call my family';
+
+  @override
+  String get sosAddContact => 'Add emergency contact';
+
+  @override
+  String get sosEditContact => 'Edit emergency contact';
+
+  @override
+  String get sosContactName => 'Name';
+
+  @override
+  String get sosContactPhone => 'Phone number';
+
+  @override
+  String get sosPhoneRequired => 'Enter a valid phone number';
+
+  @override
+  String get sosSave => 'Save';
+
+  @override
+  String get sosDelete => 'Delete';
+
+  @override
+  String get sosLocating => 'Finding your location...';
+
+  @override
+  String get sosNoLocation => 'Could not get your location';
+
+  @override
+  String sosAccuracy(int meters) {
+    return 'Accuracy: $meters m';
+  }
+
+  @override
+  String sosLocationAt(String time) {
+    return 'Location time: $time';
+  }
+
+  @override
+  String get sosCopy => 'Copy coordinates';
+
+  @override
+  String get sosCopied => 'Copied';
+
+  @override
+  String get sosNetworkNote =>
+      'Calls and texts need mobile coverage. The app does not alert anyone automatically.';
+
+  @override
+  String get sosActionFailed => 'Could not open calls or messages';
 }

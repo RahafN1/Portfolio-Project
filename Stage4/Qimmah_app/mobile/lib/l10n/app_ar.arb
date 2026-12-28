@@ -629,4 +629,29 @@
   "trailSentForReview": "انرسل المسار، وينتظر موافقة الأدمن",
   "trailsNearest": "الأقرب لك",
   "trailsBackToTop": "رجوع لأعلى الصفحة"
+  ,"sosTitle": "طوارئ SOS",
+  "sosHoldHint": "اضغط مطولاً للطوارئ",
+  "sosCallAmbulance": "اتصل بالإسعاف {number}",
+  "@sosCallAmbulance": {"placeholders": {"number": {"type": "String"}}},
+  "sosSendLocation": "أرسل موقعي لأهلي",
+  "sosCallFamily": "اتصل بأهلي",
+  "sosAddContact": "أضف جهة اتصال",
+  "sosEditContact": "تعديل جهة الاتصال",
+  "sosContactName": "الاسم",
+  "sosContactPhone": "رقم الجوال",
+  "sosPhoneRequired": "اكتب رقم جوال صحيح",
+  "sosSave": "حفظ",
+  "sosDelete": "حذف",
+  "sosLocating": "جاري تحديد موقعك...",
+  "sosNoLocation": "تعذر تحديد موقعك",
+  "sosAccuracy": "دقة الموقع: {meters} متر",
+  "@sosAccuracy": {"placeholders": {"meters": {"type": "int"}}},
+  "sosLocationAt": "وقت الموقع: {time}",
+  "@sosLocationAt": {"placeholders": {"time": {"type": "String"}}},
+  "sosCopy": "نسخ الإحداثيات",
+  "sosCopied": "تم النسخ",
+  "sosNetworkNote": "الاتصال والرسائل يحتاجون تغطية جوال. التطبيق ما يبلغ أحد تلقائياً.",
+  "sosActionFailed": "تعذر فتح الاتصال أو الرسائل"
+  
 }
+

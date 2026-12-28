@@ -10,6 +10,8 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../core/services/location_service.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../l10n/l10n.dart';
+import '../../sos/views/sos_screen.dart';
+import '../../sos/views/widgets/sos_button.dart';
 import '../models/trail.dart';
 import '../utils/map_camera_animator.dart';
 import '../viewmodels/explore_viewmodel.dart';
@@ -72,6 +74,9 @@ class _TrailMapScreenState extends State<TrailMapScreen>
 
   // المسار اللي ضغطنا على علامته (null = ما اخترنا شي)
   Trail? _selected;
+
+  // المسار اللي نمشي عليه (يبقى حتى لو تسكر الكرت أثناء البحث)
+  Trail? _trackedTrail;
 
   // النص اللي في البحث ('' = ما كتبنا شي)
   String _query = '';
@@ -301,6 +306,7 @@ class _TrailMapScreenState extends State<TrailMapScreen>
     if (!found || !mounted) return;
 
     // 5) نبدأ التتبّع ونقرّب على المستخدم
+    _trackedTrail = _selected;
     _tracking.start(_routePoints);
     _camera.animateTo(_tracking.myLocation!, 17);
   }
@@ -329,6 +335,17 @@ class _TrailMapScreenState extends State<TrailMapScreen>
     if (!opened && mounted) _showMessage(context.l10n.mapDirectionsError);
   }
 
+  // فتح شاشة الطوارئ
+  void _openSos(Trail trail) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) =>
+            SosScreen(trailName: trail.name, regionAr: trail.regionAr),
+      ),
+    );
+  }
+
   // فتح صفحة التفاصيل
   void _openDetails(Trail trail) {
     if (widget.initialTrail != null) {
@@ -353,6 +370,9 @@ class _TrailMapScreenState extends State<TrailMapScreen>
     // مكان الأزرار العائمة: فوق الكرت لو ظاهر
     final floatingBottom = _selected == null ? 90.0 : 260.0;
 
+    // مسار زر SOS: اللي نمشي عليه، وإلا المختار
+    final sosTrail = _tracking.onTrail ? _trackedTrail : _selected;
+
     return Scaffold(
       // Stack: طبقات فوق بعض
       body: Stack(
@@ -372,6 +392,13 @@ class _TrailMapScreenState extends State<TrailMapScreen>
               onTap: () => _findMyLocation(),
             ),
           ),
+          // زر SOS فوق زر "موقعي"
+          if (sosTrail != null)
+            Positioned(
+              left: 16,
+              bottom: floatingBottom + 72,
+              child: SosButton(onActivate: () => _openSos(sosTrail)),
+            ),
           // زر "تتبّعني": يطلع لو حرّك الخريطة وإحنا على المسار
           if (_tracking.onTrail && !_tracking.following)
             Positioned(
