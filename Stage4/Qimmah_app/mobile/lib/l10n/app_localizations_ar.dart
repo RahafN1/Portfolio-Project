@@ -1334,4 +1334,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get trailSentForReview => 'انرسل المسار، وينتظر موافقة الأدمن';
+
+  @override
+  String get trailsNearest => 'الأقرب لك';
+
+  @override
+  String get trailsBackToTop => 'رجوع لأعلى الصفحة';
 }

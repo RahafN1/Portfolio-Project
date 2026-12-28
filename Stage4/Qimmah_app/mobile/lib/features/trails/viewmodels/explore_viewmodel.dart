@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 
+import 'package:latlong2/latlong.dart';
+
+import '../../../core/services/location_service.dart';
 import '../data/trails_repository.dart';
+import '../models/nearest_sort.dart';
 import '../models/trail.dart';
 import 'dart:async';//عشان نستخدم Timer في البحث
 import '../../../l10n/l10n.dart';
@@ -9,6 +13,50 @@ class ExploreViewModel extends ChangeNotifier {
   final TrailsRepository repository;
 
   ExploreViewModel(this.repository);
+
+  final LocationService _location = LocationService();
+  LatLng? userLocation; // null = الموقع مقفل، فنعرض الترتيب العادي
+
+  // يجيب الموقع، ولو تغيّر يعيد ترتيب القائمة. الموقع ما يطلع من الجهاز
+  Future<void> useLocation() async {
+    LatLng? next;
+    try {
+      final position = await _location.getCurrentLocation();
+      if (position != null) {
+        next = LatLng(position.latitude, position.longitude);
+      }
+    } catch (_) {}
+    final old = userLocation;
+    if (next == null && old == null) return;
+    // حركة بسيطة ما تستاهل نعيد التحميل
+    if (next != null &&
+        old != null &&
+        const Distance().distance(old, next) < 500) {
+      return;
+    }
+    userLocation = next;
+    await loadTrails();
+  }
+
+  // للترتيب حسب القرب نحتاج كل المسارات، مو أول صفحة بس
+  Future<TrailsPage> _allByNearest(LatLng from) async {
+    final all = <Trail>[];
+    var page = 1;
+    while (true) {
+      final result = await repository.getTrails(
+        page: page,
+        limit: 100,
+        search: searchQuery,
+        region: _regionParam,
+        difficulty: selectedDifficulty,
+      );
+      all.addAll(result.trails);
+      if (result.trails.isEmpty || all.length >= result.total) break;
+      page++;
+    }
+    return TrailsPage(
+        trails: sortByNearest(all, from), page: 1, total: all.length);
+  }
 
   // قيمة داخلية فقط، ما تنعرض للمستخدم (العرض من l10n.allRegions)
   static const String allRegions = '__all__';
@@ -71,13 +119,16 @@ if (_loadedLang != L10n.languageCode) {
   notifyListeners();
 
   try {
-    final result = await repository.getTrails(
-      page: 1,
-      limit: pageSize,
-      search: searchQuery,
-      region: _regionParam,
-      difficulty: selectedDifficulty,
-    );
+    final from = userLocation;
+    final result = from != null
+        ? await _allByNearest(from)
+        : await repository.getTrails(
+            page: 1,
+            limit: pageSize,
+            search: searchQuery,
+            region: _regionParam,
+            difficulty: selectedDifficulty,
+          );
     if (id != _requestId) return; // فيه طلب أحدث، نتجاهل هذا
     _trails
       ..clear()

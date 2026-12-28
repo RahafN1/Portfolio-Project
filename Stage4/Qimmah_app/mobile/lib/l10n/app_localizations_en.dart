@@ -1369,4 +1369,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get trailSentForReview => 'Trail sent, waiting for admin approval';
+
+  @override
+  String get trailsNearest => 'Nearest to you';
+
+  @override
+  String get trailsBackToTop => 'Back to top';
 }

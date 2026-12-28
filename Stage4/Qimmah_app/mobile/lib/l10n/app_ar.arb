@@ -626,5 +626,7 @@
   "statusPending": "قيد الانتظار",
   "statusApproved": "مقبول",
   "statusRejected": "مرفوض",
-  "trailSentForReview": "انرسل المسار، وينتظر موافقة الأدمن"
+  "trailSentForReview": "انرسل المسار، وينتظر موافقة الأدمن",
+  "trailsNearest": "الأقرب لك",
+  "trailsBackToTop": "رجوع لأعلى الصفحة"
 }

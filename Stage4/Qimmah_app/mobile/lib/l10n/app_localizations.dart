@@ -2533,6 +2533,18 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'انرسل المسار، وينتظر موافقة الأدمن'**
   String get trailSentForReview;
+
+  /// No description provided for @trailsNearest.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأقرب لك'**
+  String get trailsNearest;
+
+  /// No description provided for @trailsBackToTop.
+  ///
+  /// In ar, this message translates to:
+  /// **'رجوع لأعلى الصفحة'**
+  String get trailsBackToTop;
 }
 
 class _AppLocalizationsDelegate
