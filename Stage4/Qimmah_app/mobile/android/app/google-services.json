@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "387121672537",
+    "project_id": "qimmah-2eaa5",
+    "storage_bucket": "qimmah-2eaa5.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:387121672537:android:977cb51fb2dc6691cedc48",
+        "android_client_info": {
+          "package_name": "com.qimmah.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAPZ_Pv1HsMHyGyaX5U--H3KR9DbSP8cpE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

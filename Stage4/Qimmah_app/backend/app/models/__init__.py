@@ -5,3 +5,4 @@ from app.models.review import Review  # noqa: F401
 from app.models.favorite import Favorite  # noqa: F401
 from app.models.completed_trail import CompletedTrail  # noqa: F401
 from app.models.review_report import ReviewReport  # noqa: F401
+from app.models.device_token import DeviceToken  # noqa: F401

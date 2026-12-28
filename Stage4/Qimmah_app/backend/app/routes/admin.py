@@ -15,6 +15,7 @@ from flask import Blueprint, jsonify, request
 
 from app.errors import APIError
 
+from app.services.push_service import notify_creator_reviewed
 from app.utils.decorators import admin_required
 
 admin_bp = Blueprint("admin", __name__)
@@ -273,6 +274,7 @@ def review_trail_request(current_user, trail_id, action):
         description: The trail is not waiting
     """
     trail = current_user.review_trail_request(trail_id, action == "approve")
+    notify_creator_reviewed(trail, action == "approve")
     return jsonify({"status": trail.status}), 200
 
 
