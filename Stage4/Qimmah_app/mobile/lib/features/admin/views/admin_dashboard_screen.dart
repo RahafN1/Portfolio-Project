@@ -18,7 +18,9 @@ import 'requests_screen.dart';
 import 'widgets/admin_helpers.dart';
 
 class AdminDashboardScreen extends StatelessWidget {
-  const AdminDashboardScreen({super.key});
+  final int initialTab; // 3 = الطلبات
+
+  const AdminDashboardScreen({super.key, this.initialTab = 0});
 
   @override
   Widget build(BuildContext context) {
@@ -27,13 +29,15 @@ class AdminDashboardScreen extends StatelessWidget {
         ctx.read<AdminRepository>(),
         ctx.read<TrailsRepository>(),
       )..load(),
-      child: const _AdminView(),
+      child: _AdminView(initialTab: initialTab),
     );
   }
 }
 
 class _AdminView extends StatelessWidget {
-  const _AdminView();
+  final int initialTab;
+
+  const _AdminView({required this.initialTab});
 
   // الخروج: نمسح الجلسة ونرجع لصفحة البداية (بدون رجوع للأدمن)
   Future<void> _onLogout(BuildContext context) async {
@@ -61,6 +65,7 @@ class _AdminView extends StatelessWidget {
 
     return DefaultTabController(
       length: 4,
+      initialIndex: initialTab,
       child: Scaffold(
         appBar: AppBar(
           centerTitle: true,

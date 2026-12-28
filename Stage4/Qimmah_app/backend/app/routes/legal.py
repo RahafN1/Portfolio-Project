@@ -22,7 +22,7 @@ PAGE = """<!doctype html>
 <h2>استخدام البيانات</h2>
 <p>لتشغيل حسابك، وإرسال رمز التحقق، وعرض تقييماتك باسمك للآخرين، ومراجعة البلاغات. لا نبيع بياناتك ولا نستخدمها للإعلانات أو التتبع.</p>
 <h2>خدمات خارجية</h2>
-<p>Railway (استضافة الخادم)، Aiven (قاعدة البيانات)، Resend (إرسال البريد)، Cloudinary (صور المسارات والتقييمات والحسابات)، OpenStreetMap (صور الخريطة، ويصلها عنوان IP والمنطقة المعروضة، وقد تكون قريبة من موقعك).</p>
+<p>Railway (استضافة الخادم)، Aiven (قاعدة البيانات)، Resend (إرسال البريد)، Cloudinary (صور المسارات والتقييمات والحسابات)، Google Firebase Cloud Messaging (الإشعارات، ونحفظ رمز جهازك لإرسالها)، OpenStreetMap (صور الخريطة، ويصلها عنوان IP والمنطقة المعروضة، وقد تكون قريبة من موقعك).</p>
 <h2>نقل البيانات وأمانها</h2>
 <p>تُخزَّن بياناتك وتُعالَج لدى مزوّدي الخدمات المذكورين أعلاه، وقد تكون خوادمهم خارج المملكة العربية السعودية. وتنتقل البيانات بين التطبيق وخوادمنا عبر اتصال مشفّر (HTTPS)، وتُحفظ كلمات المرور بصيغة مجزّأة وليست نصًا واضحًا.</p>
 <h2>الأطفال</h2>
@@ -51,7 +51,7 @@ PAGE = """<!doctype html>
 <h2>How we use data</h2>
 <p>To run your account, send verification codes, show your reviews with your name to others, and review reports. We do not sell your data or use it for advertising or tracking.</p>
 <h2>Third-party services</h2>
-<p>Railway (server hosting), Aiven (database), Resend (email delivery), Cloudinary (trail, review and profile images), OpenStreetMap (map tiles; it receives your IP address and the map area shown, which may be near your location).</p>
+<p>Railway (server hosting), Aiven (database), Resend (email delivery), Cloudinary (trail, review and profile images), Google Firebase Cloud Messaging (notifications; we store your device token to send them), OpenStreetMap (map tiles; it receives your IP address and the map area shown, which may be near your location).</p>
 <h2>Data transfer and security</h2>
 <p>Your data is stored and processed by the third-party services listed above, whose servers may be located outside Saudi Arabia. Data is sent between the app and our servers over an encrypted connection (HTTPS), and passwords are stored as hashes, not in plain text.</p>
 <h2>Children</h2>

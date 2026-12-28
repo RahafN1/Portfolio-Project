@@ -146,9 +146,12 @@ class ApiClient {
     return data;
   }
 
-  Future<Map<String, dynamic>> post(String path, Map<String, dynamic> body) =>
+  // keepCache: طلب ما يغير بيانات تنعرض، فما نمسح الكاش
+  Future<Map<String, dynamic>> post(String path, Map<String, dynamic> body,
+          {bool keepCache = false}) =>
       _send(path,
-          (h) => _client.post(_uri(path), headers: h, body: jsonEncode(body)));
+          (h) => _client.post(_uri(path), headers: h, body: jsonEncode(body)),
+          mutates: !keepCache);
 
   Future<Map<String, dynamic>> put(String path, Map<String, dynamic> body) =>
       _send(path,

@@ -12,3 +12,4 @@ resend==2.50.0
 python-dotenv==1.2.4
 flasgger==0.9.7.1
 cloudinary==1.47.0
+firebase-admin==7.8.0

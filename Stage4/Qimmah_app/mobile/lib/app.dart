@@ -6,6 +6,7 @@ import 'core/units/units_viewmodel.dart';
 import 'core/locale/locale_viewmodel.dart';
 import 'core/network/api_client.dart';
 import 'core/routing/app_router.dart';
+import 'core/services/push_service.dart';
 import 'features/reviews/viewmodels/blocked_users.dart';
 import 'core/storage/token_storage.dart';
 import 'core/theme/app_theme.dart';
@@ -57,7 +58,15 @@ class _QimmahAppState extends State<QimmahApp> {
     _reviewsRepository = ReviewsRepository(_apiClient);
     _adminRepository = AdminRepository(_apiClient);
     _favoritesRepository = FavoritesRepository(_apiClient);
-    _authViewModel = AuthViewModel(AuthRepository(_apiClient, _tokenStorage));
+    final authRepository = AuthRepository(_apiClient, _tokenStorage)
+      ..beforeLogout = PushService.unregister;
+    _authViewModel = AuthViewModel(authRepository);
+    PushService.start(
+      api: _apiClient,
+      auth: _authViewModel,
+      locale: widget.localeViewModel,
+      navigator: _navigatorKey,
+    );
 
     _routeSync = RouteSyncService(
       store: RouteStore(getApplicationSupportDirectory),
@@ -87,6 +96,7 @@ class _QimmahAppState extends State<QimmahApp> {
 
   @override
   void dispose() {
+    PushService.stop();
     _apiClient.onSessionExpired = null;
     _authViewModel.removeListener(_syncAfterLogin);
     _routeSync.dispose();

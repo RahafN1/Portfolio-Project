@@ -13,6 +13,9 @@ class AuthRepository {
 
   AuthRepository(this.api, this.storage);
 
+  // شغلات تحتاج الجلسة قبل ما تنمسح (مثل إلغاء توكن الإشعارات)
+  Future<void> Function()? beforeLogout;
+
   // 1) إنشاء حساب ← السيرفر يرسل الرمز للإيميل
   Future<void> register(
       String name, String username, String email, String password) async {
@@ -125,6 +128,7 @@ class AuthRepository {
 
   Future<void> logout() async {
     try {
+      await beforeLogout?.call();
       // نلغي التوكن في الباكند (ApiClient يرسل التوكن في الـ headers)
       // ونرسل الـ refresh token عشان يلغيه بعد
       await api.post(ApiEndpoints.logout, {
