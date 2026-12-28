@@ -27,7 +27,7 @@ class CompletedTrail(db.Model):
         """UML: markAsCompleted(userId, trailId) (endpoint 12)."""
         from app.models import Trail
 
-        if db.session.get(Trail, trail_id) is None:
+        if Trail.get_public(trail_id) is None:
             raise APIError("Trail not found", 404)
         if cls.is_completed(user_id, trail_id):
             raise APIError("Trail already marked as completed", 409)

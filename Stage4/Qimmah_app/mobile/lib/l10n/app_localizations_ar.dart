@@ -1273,4 +1273,144 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get descriptionEnInvalid => 'اكتب النبذة بالإنجليزي';
+
+  @override
+  String get blockUser => 'حظر المستخدم';
+
+  @override
+  String get blockUserMessage =>
+      'ما راح تشوف تعليقات هذا المستخدم، وبنراجع محتواه.';
+
+  @override
+  String get userBlocked => 'تم حظر المستخدم';
+
+  @override
+  String get blockedUsers => 'المستخدمين المحظورين';
+
+  @override
+  String get noBlockedUsers => 'ما حظرت أحد';
+
+  @override
+  String get unblock => 'إلغاء الحظر';
+
+  @override
+  String get adminTabRequests => 'الطلبات';
+
+  @override
+  String get adminNoRequests => 'ما فيه طلبات';
+
+  @override
+  String get adminApprove => 'موافقة';
+
+  @override
+  String get adminReject => 'رفض';
+
+  @override
+  String get adminRejectTitle => 'ترفض هذا المسار؟';
+
+  @override
+  String get adminRejectMessage => 'ما راح ينشر، وصاحبه بيشوف إنه مرفوض.';
+
+  @override
+  String get adminRequestRejected => 'انرفض الطلب';
+
+  @override
+  String get adminNoPhotos => 'بدون صور';
+
+  @override
+  String get myRequestsTitle => 'طلباتي';
+
+  @override
+  String get myRequestsEmpty => 'ما أرسلت أي مسار للحين';
+
+  @override
+  String get statusPending => 'قيد الانتظار';
+
+  @override
+  String get statusApproved => 'مقبول';
+
+  @override
+  String get statusRejected => 'مرفوض';
+
+  @override
+  String get trailSentForReview => 'انرسل المسار، وينتظر موافقة الأدمن';
+
+  @override
+  String get trailsNearest => 'الأقرب لك';
+
+  @override
+  String get trailsBackToTop => 'رجوع لأعلى الصفحة';
+
+  @override
+  String get sosTitle => 'طوارئ SOS';
+
+  @override
+  String get sosCancel => 'إلغاء';
+
+  @override
+  String get sosShareLocation => 'شارك موقعي مع شخص أثق فيه';
+
+  @override
+  String get sosShareOther => 'مشاركة بتطبيق ثاني';
+
+  @override
+  String sosCallAmbulance(String number) {
+    return 'اتصل بالإسعاف $number';
+  }
+
+  @override
+  String get sosSendLocation => 'أرسل موقعي لشخص أثق فيه';
+
+  @override
+  String get sosCallFamily => 'اتصل بالشخص الموثوق';
+
+  @override
+  String get sosAddContact => 'أضف جهة اتصال';
+
+  @override
+  String get sosEditContact => 'تعديل جهة الاتصال';
+
+  @override
+  String get sosContactName => 'الاسم';
+
+  @override
+  String get sosContactPhone => 'رقم الجوال';
+
+  @override
+  String get sosPhoneRequired => 'اكتب رقم جوال صحيح';
+
+  @override
+  String get sosSave => 'حفظ';
+
+  @override
+  String get sosDelete => 'حذف';
+
+  @override
+  String get sosLocating => 'جاري تحديد موقعك...';
+
+  @override
+  String get sosNoLocation => 'تعذر تحديد موقعك';
+
+  @override
+  String sosAccuracy(int meters) {
+    return 'دقة الموقع: $meters متر';
+  }
+
+  @override
+  String sosLocationAt(String time) {
+    return 'وقت الموقع: $time';
+  }
+
+  @override
+  String get sosCopy => 'نسخ الإحداثيات';
+
+  @override
+  String get sosCopied => 'تم النسخ';
+
+  @override
+  String get sosNetworkNote =>
+      'الاتصال والرسائل يحتاجون تغطية جوال. التطبيق ما يبلغ أحد تلقائياً.';
+
+  @override
+  String get sosActionFailed => 'تعذر فتح الاتصال أو الرسائل';
 }

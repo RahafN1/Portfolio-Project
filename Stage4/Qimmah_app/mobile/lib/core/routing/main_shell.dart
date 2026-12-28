@@ -5,6 +5,7 @@ import '../../features/auth/viewmodels/auth_viewmodel.dart';
 import '../../features/profile/views/profile_screen.dart';
 import '../../features/trails/views/explore_screen.dart';
 import '../theme/app_colors.dart';
+import '../services/push_service.dart';
 import '../../features/favorites/views/favorites_screen.dart';
 import '../../features/trails/views/trail_map_screen.dart';
 import '../../l10n/l10n.dart';
@@ -28,6 +29,21 @@ class _MainShellState extends State<MainShell> {
     _TabInfo((c) => c.l10n.tabMyTrails, Icons.bookmark_border, Icons.bookmark),
     _TabInfo((c) => c.l10n.tabProfile, Icons.person_outline, Icons.person),
   ];
+
+  @override
+  void initState() {
+    super.initState();
+    // لو التطبيق انفتح من إشعار، نفتح صفحته بعد ما تجهز الشاشة
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) PushService.shellReady();
+    });
+  }
+
+  @override
+  void dispose() {
+    PushService.shellClosed();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {

@@ -37,7 +37,7 @@ class TrailService:
     @staticmethod
     def get_trail_by_id(trail_id):
         """Endpoint 15 — one trail by its id, or 404 if it doesn't exist."""
-        trail = Trail.query.filter_by(id=trail_id).first()
+        trail = Trail.query.filter_by(id=trail_id, status=Trail.APPROVED).first()
         if trail is None:
             raise APIError("Trail not found", 404)
         return trail 
@@ -55,7 +55,7 @@ class TrailService:
             defer(Trail.description_en),
             defer(Trail.safety_tips),
             defer(Trail.safety_tips_en),
-        )
+        ).filter(Trail.status == Trail.APPROVED)
         if search:
             query = cls.search_by_name(search, query)
         if region:

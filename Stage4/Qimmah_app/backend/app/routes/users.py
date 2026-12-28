@@ -27,6 +27,7 @@ from app.services.cloudinary_service import (
     upload_avatar_image,
     validate_review_image,
 )
+from app.models.device_token import DeviceToken
 from app.utils.decorators import login_required
 
 users_bp = Blueprint("users", __name__)
@@ -472,3 +473,73 @@ def delete_current_user(current_user):
     db.session.commit()
     delete_avatar_image(avatar)
     return jsonify({"message": "Account deleted"}), 200
+
+
+# ---------- Push notification tokens ----------
+
+def _device_token():
+    body = request.get_json(silent=True)
+    body = body if isinstance(body, dict) else {}
+    token = body.get("token")
+    if not isinstance(token, str) or not 0 < len(token) <= 512:
+        raise APIError("token is required", 400)
+    return token, "en" if body.get("language") == "en" else "ar"
+
+
+@users_bp.post("/me/device-token")
+@login_required
+def save_device_token(current_user):
+    """Save this device's notification token.
+    ---
+    tags:
+      - Users
+    security:
+      - Bearer: []
+    parameters:
+      - in: body
+        name: body
+        required: true
+        schema:
+          type: object
+    responses:
+      200:
+        description: Saved
+      400:
+        description: Missing token
+    """
+    token, language = _device_token()
+    row = DeviceToken.query.filter_by(token=token).first()
+    if row is None:
+        row = DeviceToken(token=token)
+        db.session.add(row)
+    row.user_id = current_user.id  # the device may have changed accounts
+    row.language = language
+    db.session.commit()
+    return jsonify({"message": "Saved"}), 200
+
+
+@users_bp.post("/me/device-token/remove")
+@login_required
+def remove_device_token(current_user):
+    """Stop notifications for this device (before logout).
+    ---
+    tags:
+      - Users
+    security:
+      - Bearer: []
+    parameters:
+      - in: body
+        name: body
+        required: true
+        schema:
+          type: object
+    responses:
+      200:
+        description: Removed
+      400:
+        description: Missing token
+    """
+    token, _ = _device_token()
+    DeviceToken.query.filter_by(token=token, user_id=current_user.id).delete()
+    db.session.commit()
+    return jsonify({"message": "Removed"}), 200

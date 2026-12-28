@@ -34,6 +34,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
   final ScrollController _scrollController = ScrollController();
   // آخر لغة شفناها: لو تغيّرت نعيد تحميل المسارات بالأسماء الجديدة
   String? _lang;
+  bool _showTop = false; // زر الرجوع لفوق
 
   @override
   void didChangeDependencies() {
@@ -54,7 +55,9 @@ class _ExploreScreenState extends State<ExploreScreen> {
     _scrollController.addListener(_onScroll);
     // أول ما تفتح الشاشة نجيب المسارات
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      context.read<ExploreViewModel>().loadTrails();
+      final explore = context.read<ExploreViewModel>();
+      explore.loadTrails();
+      explore.useLocation(); // لو الموقع مسموح نرتب بالأقرب
     });
   }
 
@@ -67,6 +70,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
   // لما نقرب من آخر القائمة (٣٠٠ بكسل) نجيب الصفحة اللي بعدها
   void _onScroll() {
     final position = _scrollController.position;
+    final showTop = position.pixels > 600;
+    if (showTop != _showTop) setState(() => _showTop = showTop);
     if (position.pixels >= position.maxScrollExtent - 300) {
       context.read<ExploreViewModel>().loadMore();
     }
@@ -124,6 +129,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
     final list = RefreshIndicator(
         onRefresh: () {
           context.read<TrailsRepository>().api.clearCache();
+          explore.useLocation();
           return explore.loadTrails();
         },
         child: ListView(
@@ -159,6 +165,24 @@ class _ExploreScreenState extends State<ExploreScreen> {
       child: Stack(
         children: [
           list,
+          // end = يسار بالعربي، عشان ما يغطي زر الإضافة
+          if (_showTop)
+            PositionedDirectional(
+              end: 16,
+              bottom: 16,
+              child: FloatingActionButton.small(
+                heroTag: 'scroll-top',
+                tooltip: context.l10n.trailsBackToTop,
+                backgroundColor: AppColors.primary,
+                foregroundColor: Colors.white,
+                onPressed: () => _scrollController.animateTo(
+                  0,
+                  duration: const Duration(milliseconds: 400),
+                  curve: Curves.easeOut,
+                ),
+                child: const Icon(Icons.keyboard_arrow_up),
+              ),
+            ),
           // يطلع للهايكر بس (start = يمين بالعربي)
           if (user?.canAddTrails == true)
             PositionedDirectional(
@@ -243,7 +267,10 @@ class _ExploreScreenState extends State<ExploreScreen> {
 
     return [
       // كل المسارات (عمودي)
-      _SectionTitle(title: AppLocalizations.of(context).trailsSection),
+      _SectionTitle(
+          title: explore.userLocation == null
+              ? AppLocalizations.of(context).trailsSection
+              : context.l10n.trailsNearest),
       for (final trail in trails)
         Padding(
           key: ValueKey(

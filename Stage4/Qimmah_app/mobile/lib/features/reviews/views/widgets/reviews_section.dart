@@ -8,6 +8,7 @@ import '../../../../l10n/l10n.dart';
 import '../../../auth/viewmodels/auth_viewmodel.dart';
 import '../../models/review.dart';
 import '../../viewmodels/reviews_viewmodel.dart';
+import '../../viewmodels/blocked_users.dart';
 import '../delete_review_dialog.dart';
 import '../write_review_sheet.dart';
 import 'review_tile.dart';
@@ -75,6 +76,37 @@ class ReviewsSection extends StatelessWidget {
     _toast(context, error ?? context.l10n.reportSent);
   }
 
+  // الحظر يخفي تعليقاته، ويرسل بلاغ للإدارة إذا المستخدم مسجل دخول
+  Future<void> _onBlock(BuildContext context, Review review) async {
+    final blocked = context.read<BlockedUsers>();
+    final vm = context.read<ReviewsViewModel>();
+    final isGuest = context.read<AuthViewModel>().isGuest;
+    final message = context.l10n.userBlocked;
+
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(ctx.l10n.blockUser),
+        content: Text(ctx.l10n.blockUserMessage),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(MaterialLocalizations.of(ctx).cancelButtonLabel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(ctx.l10n.blockUser),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !context.mounted) return;
+
+    _toast(context, message);
+    await blocked.block(review.userId, review.userName);
+    if (!isGuest) await vm.reportReview(review, 'offensive');
+  }
+
   Future<void> _onDelete(BuildContext context, Review review) async {
     final confirmed = await showDeleteReviewDialog(context);
     if (!confirmed || !context.mounted) return;
@@ -91,6 +123,7 @@ class ReviewsSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final vm = context.watch<ReviewsViewModel>();
     final mine = vm.myReview;
+    final blocked = context.watch<BlockedUsers>();
 
     return CollapsibleSection(
       storageKey: 'reviews',
@@ -141,10 +174,11 @@ class ReviewsSection extends StatelessWidget {
                 onDelete: () => _onDelete(context, mine),
               ),
             for (final review in vm.reviews)
-              if (review.id != mine?.id)
+              if (review.id != mine?.id && !blocked.isBlocked(review.userId))
                 ReviewTile(
                   review: review,
                   onReport: () => _onReport(context, review),
+                  onBlock: () => _onBlock(context, review),
                 ),
           ],
         ],

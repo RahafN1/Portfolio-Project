@@ -27,6 +27,7 @@ import '../../reviews/views/widgets/reviews_section.dart';
 import 'widgets/photo_viewer.dart';
 import 'trail_map_screen.dart';
 import '../../../l10n/l10n.dart';
+import '../../sos/views/widgets/sos_button.dart';
 import 'widgets/weather_icon.dart';
 // مؤقت للرسالة، عشان تطلع مرة وحدة بعد ما يسكت المستخدم
 
@@ -150,6 +151,8 @@ class _DetailsView extends StatelessWidget {
     final reviews = context.watch<ReviewsViewModel>();
 
     return Scaffold(
+      // فوق الشريط السفلي، بالطرف
+      floatingActionButton: SosButton(trail: trail),
       bottomNavigationBar: DetailsBottomBar(
         isSaved: favorites.isSaved(trail.id),
         isCompleted: favorites.isCompleted(trail.id),
@@ -165,7 +168,7 @@ class _DetailsView extends StatelessWidget {
           ),
           SliverToBoxAdapter(
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 4, 16, 28),
+              padding: const EdgeInsets.fromLTRB(16, 4, 16, 96),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [

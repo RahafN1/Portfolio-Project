@@ -6,11 +6,12 @@
 from flask import Blueprint, jsonify, request
 
 from app.errors import APIError
+from app.models.trail import Trail
 from app.services.cloudinary_service import upload_image, validate_review_image
 from app.services.hiker_trail_service import (add_hiker_trail, check_can_add_images,
                                               save_images)
 from app.services.trail_service import TrailService
-from app.utils.decorators import trail_creator_required
+from app.utils.decorators import login_required, trail_creator_required
 
 trails_bp = Blueprint("trails", __name__)
 
@@ -102,6 +103,25 @@ def get_trail(trail_id):
 
 
 # ---------- Hikers: add a trail ----------
+
+@trails_bp.get("/mine")
+@login_required
+def my_trails(current_user):
+    """The trails I added, with their status (pending, approved, rejected).
+    ---
+    tags:
+      - Trails
+    security:
+      - Bearer: []
+    responses:
+      200:
+        description: My trails, newest first
+    """
+    lang = request.args.get("lang", "ar")
+    trails = (Trail.query.filter_by(created_by=current_user.id)
+              .order_by(Trail.id.desc()).all())
+    return jsonify({"trails": [{**t.get_details(lang), "status": t.status}
+                               for t in trails]}), 200
 
 @trails_bp.post("")
 @trail_creator_required

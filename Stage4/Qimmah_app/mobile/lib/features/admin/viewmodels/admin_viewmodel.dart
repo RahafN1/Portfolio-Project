@@ -6,6 +6,7 @@ import '../../trails/data/trails_repository.dart';
 import '../../trails/models/trail.dart';
 import '../data/admin_repository.dart';
 import '../models/admin_models.dart';
+import '../models/trail_request.dart';
 
 // كل بيانات لوحة التحكم: الأرقام + المسارات + التقييمات + المستخدمين
 class AdminViewModel extends ChangeNotifier {
@@ -24,6 +25,7 @@ class AdminViewModel extends ChangeNotifier {
   List<Trail> trails = [];
   List<AdminReview> reviews = [];
   List<AdminUser> users = [];
+  List<TrailRequest> requests = []; // مسارات تنتظر الموافقة
 
   bool isLoading = true;
   Object? lastError; // آخر خطأ في الحفظ (نعرف منه هل السبب النت)
@@ -51,6 +53,10 @@ class AdminViewModel extends ChangeNotifier {
       reviews = results[2] as List<AdminReview>;
       users = results[3] as List<AdminUser>;
       errorMessage = null;
+      // لحالها: لو فشلت ما تعطل باقي اللوحة
+      try {
+        requests = await repository.getTrailRequests();
+      } catch (_) {}
     } catch (_) {
       if (!silent) errorMessage = L10n.tr.adminLoadError;
     }
@@ -98,6 +104,18 @@ class AdminViewModel extends ChangeNotifier {
       lastError = e;
       return false;
     }
+    await load(silent: true);
+    return true;
+  }
+
+  Future<bool> reviewTrail(TrailRequest request, bool approve) async {
+    try {
+      await repository.reviewTrail(request.trail.id, approve);
+    } catch (_) {
+      return false;
+    }
+    requests.remove(request);
+    notifyListeners();
     await load(silent: true);
     return true;
   }

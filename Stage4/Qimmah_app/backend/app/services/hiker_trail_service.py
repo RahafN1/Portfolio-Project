@@ -6,6 +6,7 @@ from app.extensions import db
 from app.models.admin import Admin
 from app.models.trail import Trail
 from app.services.content_filter import check_clean
+from app.services.push_service import notify_admins_new_request
 
 MAX_TRAIL_IMAGES = 10
 # الحقول المسموحة وأطول طول لكل نص
@@ -36,10 +37,15 @@ def add_hiker_trail(user, body):
                 map_url=body.get("map_url"),
                 route_coordinates=body.get("route_coordinates"))
 
-    trail = Admin.create_trail(data, created_by=user.id)
+    status = Trail.APPROVED if user.role == "admin" else Trail.PENDING
+    last_id = db.session.query(db.func.max(Trail.id)).scalar() or 0
+    trail = Admin.create_trail(data, created_by=user.id, status=status)
     # نفس الاسم ونفس الخط موجود من شخص ثاني
     if user.role != "admin" and trail.created_by != user.id:
         raise APIError("This trail already exists", 409)
+    # إعادة المحاولة ترجّع نفس المسار، فما نرسل إشعار مرتين
+    if trail.id > last_id and trail.status == Trail.PENDING:
+        notify_admins_new_request(trail)
     return trail
 
 

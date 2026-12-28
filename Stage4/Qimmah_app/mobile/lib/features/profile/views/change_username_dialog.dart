@@ -73,13 +73,37 @@ class _ChangeUsernameDialogState extends State<ChangeUsernameDialog> {
         ],
       ),
       actions: [
-        TextButton(
-          onPressed: _saving ? null : () => Navigator.pop(context),
-          child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
-        ),
-        FilledButton(
-          onPressed: _saving ? null : _save,
-          child: Text(context.l10n.saveChanges),
+        // الزرين جنب بعض بنفس العرض والارتفاع (مثل نافذة حذف الحساب)
+        Row(
+          children: [
+            Expanded(
+              child: OutlinedButton(
+                style: OutlinedButton.styleFrom(
+                  minimumSize: const Size(0, 48),
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                ),
+                onPressed: _saving ? null : () => Navigator.pop(context),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(context.l10n.profileCancel, maxLines: 1),
+                ),
+              ),
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: FilledButton(
+                style: FilledButton.styleFrom(
+                  minimumSize: const Size(0, 48),
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                ),
+                onPressed: _saving ? null : _save,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(context.l10n.saveChanges, maxLines: 1),
+                ),
+              ),
+            ),
+          ],
         ),
       ],
     );

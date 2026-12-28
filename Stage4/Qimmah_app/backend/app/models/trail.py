@@ -9,6 +9,9 @@ class Trail(db.Model):
     """A hiking trail (UML: Trail)."""
     __tablename__ = "trails"
 
+    # مسار الهايكر يبقى pending لين يوافق الأدمن
+    APPROVED, PENDING, REJECTED = "approved", "pending", "rejected"
+
     # ---------- Attributes ----------
     id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String(150), nullable=False, index=True)
@@ -38,6 +41,8 @@ class Trail(db.Model):
     # حساب الهايكر اللي أضافه (عشان ما يرفع صور إلا لمساراته)
     created_by = db.Column("createdBy", db.Integer,
                            db.ForeignKey("users.id", ondelete="SET NULL"))
+    status = db.Column(db.String(10), nullable=False, default="approved",
+                       server_default="approved", index=True)
     created_at = db.Column("createdAt", db.DateTime, server_default=db.func.now())
 
     # ---------- English versions of the text fields ----------
@@ -48,6 +53,14 @@ class Trail(db.Model):
     safety_tips_en = db.Column("safetyTips_en", db.Text)
 
     # ---------- Helpers ----------
+    @classmethod
+    def get_public(cls, trail_id):
+        """The trail if everyone may see it, otherwise None."""
+        trail = db.session.get(cls, trail_id)
+        if trail is None or trail.status != cls.APPROVED:
+            return None
+        return trail
+
     @property
     def image_list(self):
         """The images column holds a JSON list as text; return it as a list."""

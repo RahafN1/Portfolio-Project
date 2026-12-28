@@ -14,10 +14,13 @@ import '../viewmodels/admin_viewmodel.dart';
 import 'manage_reviews_screen.dart';
 import 'manage_trails_screen.dart';
 import 'manage_users_screen.dart';
+import 'requests_screen.dart';
 import 'widgets/admin_helpers.dart';
 
 class AdminDashboardScreen extends StatelessWidget {
-  const AdminDashboardScreen({super.key});
+  final int initialTab; // 3 = الطلبات
+
+  const AdminDashboardScreen({super.key, this.initialTab = 0});
 
   @override
   Widget build(BuildContext context) {
@@ -26,13 +29,15 @@ class AdminDashboardScreen extends StatelessWidget {
         ctx.read<AdminRepository>(),
         ctx.read<TrailsRepository>(),
       )..load(),
-      child: const _AdminView(),
+      child: _AdminView(initialTab: initialTab),
     );
   }
 }
 
 class _AdminView extends StatelessWidget {
-  const _AdminView();
+  final int initialTab;
+
+  const _AdminView({required this.initialTab});
 
   // الخروج: نمسح الجلسة ونرجع لصفحة البداية (بدون رجوع للأدمن)
   Future<void> _onLogout(BuildContext context) async {
@@ -59,7 +64,8 @@ class _AdminView extends StatelessWidget {
     final isDark = Theme.of(context).brightness == Brightness.dark; // جديد
 
     return DefaultTabController(
-      length: 3,
+      length: 4,
+      initialIndex: initialTab,
       child: Scaffold(
         appBar: AppBar(
           centerTitle: true,
@@ -202,12 +208,18 @@ class _AdminView extends StatelessWidget {
                 borderRadius: BorderRadius.circular(12),
               ),
               labelColor: AppColors.primary,
+              labelPadding: const EdgeInsets.symmetric(horizontal: 2),
               unselectedLabelColor: AppColors.grey,
               labelStyle: const TextStyle(fontWeight: FontWeight.bold),
               tabs: [
                 Tab(text: context.l10n.trailsSection),
                 Tab(text: context.l10n.adminTabReviews),
                 Tab(text: context.l10n.adminTabUsers),
+                Tab(
+                  text: vm.requests.isEmpty
+                      ? context.l10n.adminTabRequests
+                      : '${context.l10n.adminTabRequests} (${vm.requests.length})',
+                ),
               ],
             ),
           ),
@@ -220,6 +232,7 @@ class _AdminView extends StatelessWidget {
               ManageTrailsScreen(),
               ManageReviewsScreen(),
               ManageUsersScreen(),
+              RequestsScreen(),
             ],
           ),
         ),

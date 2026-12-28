@@ -57,7 +57,7 @@ def get_trail_reviews(trail_id):
         description: Trail not found
     """
     # 1) نتأكد إن المسار موجود
-    if db.session.get(Trail, trail_id) is None:
+    if Trail.get_public(trail_id) is None:
         raise APIError("Trail not found", 404)
 
     # 2) نقرأ page و limit (اختياريين) ونضبط حدودهم

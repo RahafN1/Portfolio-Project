@@ -15,6 +15,7 @@ from flask import Blueprint, jsonify, request
 
 from app.errors import APIError
 
+from app.services.push_service import notify_creator_reviewed
 from app.utils.decorators import admin_required
 
 admin_bp = Blueprint("admin", __name__)
@@ -221,6 +222,60 @@ def update_trail_route(current_user, trail_id):
     trail = current_user.update_trail_route(
         trail_id, body.get("route_coordinates"), body.get("distance"))
     return jsonify({"trail": trail.get_details()}), 200
+
+
+@admin_bp.get("/trail-requests")
+@admin_required
+def trail_requests(current_user):
+    """
+    Trails from hikers waiting for approval (admin only)
+    ---
+    tags:
+      - Admin
+    security:
+      - Bearer: []
+    responses:
+      200:
+        description: The waiting trails with who sent them
+    """
+    lang = request.args.get("lang", "ar")
+    return jsonify({"trails": [
+        {**trail.get_details(lang), "status": trail.status,
+         "creator_name": user.name if user else None}
+        for trail, user in current_user.list_trail_requests()]}), 200
+
+
+@admin_bp.patch("/trails/<int:trail_id>/<any(approve, reject):action>")
+@admin_required
+def review_trail_request(current_user, trail_id, action):
+    """
+    Approve or reject a waiting trail (admin only)
+    ---
+    tags:
+      - Admin
+    security:
+      - Bearer: []
+    parameters:
+      - in: path
+        name: trail_id
+        type: integer
+        required: true
+      - in: path
+        name: action
+        type: string
+        enum: [approve, reject]
+        required: true
+    responses:
+      200:
+        description: Done
+      404:
+        description: Trail not found
+      409:
+        description: The trail is not waiting
+    """
+    trail = current_user.review_trail_request(trail_id, action == "approve")
+    notify_creator_reviewed(trail, action == "approve")
+    return jsonify({"status": trail.status}), 200
 
 
 # 25

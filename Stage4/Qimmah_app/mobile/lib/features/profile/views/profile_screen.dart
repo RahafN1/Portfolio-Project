@@ -3,6 +3,7 @@ import 'package:provider/provider.dart'; // نقرأ الـ ViewModels
 import 'package:url_launcher/url_launcher.dart';
 import 'package:mobile/core/units/units_viewmodel.dart';
 import 'package:flutter/services.dart';
+import '../../reviews/viewmodels/blocked_users.dart';
 import '../../../core/routing/app_router.dart'; // أسماء الصفحات
 import '../../../core/theme/app_colors.dart'; // الألوان
 import '../../../core/theme/theme_viewmodel.dart'; // الوضع الداكن
@@ -14,6 +15,8 @@ import '../../../core/constants/api_endpoints.dart';
 import 'change_username_dialog.dart';
 import 'widgets/avatar_picker_sheet.dart';
 import 'widgets/user_avatar.dart';
+import '../../admin/route/route_sync_service.dart';
+import '../../admin/views/my_requests_screen.dart';
 
 // صفحة حسابي: زائر أو مسجّلة
 class ProfileScreen extends StatelessWidget {
@@ -348,13 +351,28 @@ class ProfileScreen extends StatelessWidget {
                     builder: (_) => const ChangeUsernameDialog(),
                   ),
                 ),
+              // طلبات الهايكر
+              if (user.canAddTrails)
+                _row(
+                  icon: Icons.pending_actions_outlined,
+                  title: context.l10n.myRequestsTitle,
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => MyRequestsScreen(
+                        repository: context.read<RouteSyncService>().repository,
+                      ),
+                    ),
+                  ),
+                ),
               const _DistanceUnitTile(),
+              const _BlockedUsersTile(),
             ]),
           ] else ...[
             _guestCard(context),
             const SizedBox(height: 16),
             _group(AppLocalizations.of(context).account,
-                const [_DistanceUnitTile()]),
+                const [_DistanceUnitTile(), _BlockedUsersTile()]),
           ],
 
           const SizedBox(height: 20),
@@ -635,6 +653,47 @@ class ProfileScreen extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+// قائمة المحظورين وإلغاء الحظر
+class _BlockedUsersTile extends StatelessWidget {
+  const _BlockedUsersTile();
+
+  void _show(BuildContext context) {
+    showDialog<void>(
+      context: context,
+      builder: (ctx) {
+        final blocked = ctx.watch<BlockedUsers>();
+        return SimpleDialog(
+          title: Text(ctx.l10n.blockedUsers),
+          children: [
+            if (blocked.users.isEmpty)
+              Padding(
+                padding: const EdgeInsets.all(24),
+                child: Text(ctx.l10n.noBlockedUsers),
+              ),
+            for (final entry in blocked.users.entries)
+              ListTile(
+                title: Text(entry.value),
+                trailing: TextButton(
+                  onPressed: () => blocked.unblock(entry.key),
+                  child: Text(ctx.l10n.unblock),
+                ),
+              ),
+          ],
+        );
+      },
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ListTile(
+      leading: const Icon(Icons.block),
+      title: Text(context.l10n.blockedUsers),
+      onTap: () => _show(context),
     );
   }
 }

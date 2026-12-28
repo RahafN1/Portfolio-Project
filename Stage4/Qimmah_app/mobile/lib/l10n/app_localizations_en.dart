@@ -1307,4 +1307,145 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get descriptionEnInvalid => 'Write this description in English';
+
+  @override
+  String get blockUser => 'Block user';
+
+  @override
+  String get blockUserMessage =>
+      'You will no longer see this user’s reviews, and we will review their content.';
+
+  @override
+  String get userBlocked => 'User blocked';
+
+  @override
+  String get blockedUsers => 'Blocked users';
+
+  @override
+  String get noBlockedUsers => 'You have not blocked anyone';
+
+  @override
+  String get unblock => 'Unblock';
+
+  @override
+  String get adminTabRequests => 'Requests';
+
+  @override
+  String get adminNoRequests => 'No requests';
+
+  @override
+  String get adminApprove => 'Approve';
+
+  @override
+  String get adminReject => 'Reject';
+
+  @override
+  String get adminRejectTitle => 'Reject this trail?';
+
+  @override
+  String get adminRejectMessage =>
+      'It will not be published, and the sender will see it was rejected.';
+
+  @override
+  String get adminRequestRejected => 'Request rejected';
+
+  @override
+  String get adminNoPhotos => 'No photos';
+
+  @override
+  String get myRequestsTitle => 'My requests';
+
+  @override
+  String get myRequestsEmpty => 'You have not sent any trail yet';
+
+  @override
+  String get statusPending => 'Pending';
+
+  @override
+  String get statusApproved => 'Approved';
+
+  @override
+  String get statusRejected => 'Rejected';
+
+  @override
+  String get trailSentForReview => 'Trail sent, waiting for admin approval';
+
+  @override
+  String get trailsNearest => 'Nearest to you';
+
+  @override
+  String get trailsBackToTop => 'Back to top';
+
+  @override
+  String get sosTitle => 'Emergency SOS';
+
+  @override
+  String get sosCancel => 'Cancel';
+
+  @override
+  String get sosShareLocation => 'Share my location';
+
+  @override
+  String get sosShareOther => 'Share with another app';
+
+  @override
+  String sosCallAmbulance(String number) {
+    return 'Call ambulance $number';
+  }
+
+  @override
+  String get sosSendLocation => 'Send my location to my contact';
+
+  @override
+  String get sosCallFamily => 'Call my trusted contact';
+
+  @override
+  String get sosAddContact => 'Add emergency contact';
+
+  @override
+  String get sosEditContact => 'Edit emergency contact';
+
+  @override
+  String get sosContactName => 'Name';
+
+  @override
+  String get sosContactPhone => 'Phone number';
+
+  @override
+  String get sosPhoneRequired => 'Enter a valid phone number';
+
+  @override
+  String get sosSave => 'Save';
+
+  @override
+  String get sosDelete => 'Delete';
+
+  @override
+  String get sosLocating => 'Finding your location...';
+
+  @override
+  String get sosNoLocation => 'Could not get your location';
+
+  @override
+  String sosAccuracy(int meters) {
+    return 'Accuracy: $meters m';
+  }
+
+  @override
+  String sosLocationAt(String time) {
+    return 'Location time: $time';
+  }
+
+  @override
+  String get sosCopy => 'Copy coordinates';
+
+  @override
+  String get sosCopied => 'Copied';
+
+  @override
+  String get sosNetworkNote =>
+      'Calls and texts need mobile coverage. The app does not alert anyone automatically.';
+
+  @override
+  String get sosActionFailed => 'Could not open calls or messages';
 }

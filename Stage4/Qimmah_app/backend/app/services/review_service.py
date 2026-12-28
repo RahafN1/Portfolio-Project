@@ -12,7 +12,7 @@ class ReviewService:
     def get_reviews(trail_id, page=1, limit=10):
         """UML: getReviews(trailId) — newest first (endpoint 16).
         Returns (reviews, total)."""
-        if db.session.get(Trail, trail_id) is None:
+        if Trail.get_public(trail_id) is None:
             raise APIError("Trail not found", 404)
         if page < 1 or not 1 <= limit <= 100:
             raise APIError("page must be >= 1 and limit between 1 and 100", 400)

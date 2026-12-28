@@ -2413,6 +2413,270 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'اكتب النبذة بالإنجليزي'**
   String get descriptionEnInvalid;
+
+  /// No description provided for @blockUser.
+  ///
+  /// In ar, this message translates to:
+  /// **'حظر المستخدم'**
+  String get blockUser;
+
+  /// No description provided for @blockUserMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما راح تشوف تعليقات هذا المستخدم، وبنراجع محتواه.'**
+  String get blockUserMessage;
+
+  /// No description provided for @userBlocked.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حظر المستخدم'**
+  String get userBlocked;
+
+  /// No description provided for @blockedUsers.
+  ///
+  /// In ar, this message translates to:
+  /// **'المستخدمين المحظورين'**
+  String get blockedUsers;
+
+  /// No description provided for @noBlockedUsers.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما حظرت أحد'**
+  String get noBlockedUsers;
+
+  /// No description provided for @unblock.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء الحظر'**
+  String get unblock;
+
+  /// No description provided for @adminTabRequests.
+  ///
+  /// In ar, this message translates to:
+  /// **'الطلبات'**
+  String get adminTabRequests;
+
+  /// No description provided for @adminNoRequests.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما فيه طلبات'**
+  String get adminNoRequests;
+
+  /// No description provided for @adminApprove.
+  ///
+  /// In ar, this message translates to:
+  /// **'موافقة'**
+  String get adminApprove;
+
+  /// No description provided for @adminReject.
+  ///
+  /// In ar, this message translates to:
+  /// **'رفض'**
+  String get adminReject;
+
+  /// No description provided for @adminRejectTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ترفض هذا المسار؟'**
+  String get adminRejectTitle;
+
+  /// No description provided for @adminRejectMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما راح ينشر، وصاحبه بيشوف إنه مرفوض.'**
+  String get adminRejectMessage;
+
+  /// No description provided for @adminRequestRejected.
+  ///
+  /// In ar, this message translates to:
+  /// **'انرفض الطلب'**
+  String get adminRequestRejected;
+
+  /// No description provided for @adminNoPhotos.
+  ///
+  /// In ar, this message translates to:
+  /// **'بدون صور'**
+  String get adminNoPhotos;
+
+  /// No description provided for @myRequestsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلباتي'**
+  String get myRequestsTitle;
+
+  /// No description provided for @myRequestsEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما أرسلت أي مسار للحين'**
+  String get myRequestsEmpty;
+
+  /// No description provided for @statusPending.
+  ///
+  /// In ar, this message translates to:
+  /// **'قيد الانتظار'**
+  String get statusPending;
+
+  /// No description provided for @statusApproved.
+  ///
+  /// In ar, this message translates to:
+  /// **'مقبول'**
+  String get statusApproved;
+
+  /// No description provided for @statusRejected.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرفوض'**
+  String get statusRejected;
+
+  /// No description provided for @trailSentForReview.
+  ///
+  /// In ar, this message translates to:
+  /// **'انرسل المسار، وينتظر موافقة الأدمن'**
+  String get trailSentForReview;
+
+  /// No description provided for @trailsNearest.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأقرب لك'**
+  String get trailsNearest;
+
+  /// No description provided for @trailsBackToTop.
+  ///
+  /// In ar, this message translates to:
+  /// **'رجوع لأعلى الصفحة'**
+  String get trailsBackToTop;
+
+  /// No description provided for @sosTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'طوارئ SOS'**
+  String get sosTitle;
+
+  /// No description provided for @sosCancel.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء'**
+  String get sosCancel;
+
+  /// No description provided for @sosShareLocation.
+  ///
+  /// In ar, this message translates to:
+  /// **'شارك موقعي مع شخص أثق فيه'**
+  String get sosShareLocation;
+
+  /// No description provided for @sosShareOther.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشاركة بتطبيق ثاني'**
+  String get sosShareOther;
+
+  /// No description provided for @sosCallAmbulance.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتصل بالإسعاف {number}'**
+  String sosCallAmbulance(String number);
+
+  /// No description provided for @sosSendLocation.
+  ///
+  /// In ar, this message translates to:
+  /// **'أرسل موقعي لشخص أثق فيه'**
+  String get sosSendLocation;
+
+  /// No description provided for @sosCallFamily.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتصل بالشخص الموثوق'**
+  String get sosCallFamily;
+
+  /// No description provided for @sosAddContact.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف جهة اتصال'**
+  String get sosAddContact;
+
+  /// No description provided for @sosEditContact.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل جهة الاتصال'**
+  String get sosEditContact;
+
+  /// No description provided for @sosContactName.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاسم'**
+  String get sosContactName;
+
+  /// No description provided for @sosContactPhone.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم الجوال'**
+  String get sosContactPhone;
+
+  /// No description provided for @sosPhoneRequired.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب رقم جوال صحيح'**
+  String get sosPhoneRequired;
+
+  /// No description provided for @sosSave.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ'**
+  String get sosSave;
+
+  /// No description provided for @sosDelete.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف'**
+  String get sosDelete;
+
+  /// No description provided for @sosLocating.
+  ///
+  /// In ar, this message translates to:
+  /// **'جاري تحديد موقعك...'**
+  String get sosLocating;
+
+  /// No description provided for @sosNoLocation.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر تحديد موقعك'**
+  String get sosNoLocation;
+
+  /// No description provided for @sosAccuracy.
+  ///
+  /// In ar, this message translates to:
+  /// **'دقة الموقع: {meters} متر'**
+  String sosAccuracy(int meters);
+
+  /// No description provided for @sosLocationAt.
+  ///
+  /// In ar, this message translates to:
+  /// **'وقت الموقع: {time}'**
+  String sosLocationAt(String time);
+
+  /// No description provided for @sosCopy.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسخ الإحداثيات'**
+  String get sosCopy;
+
+  /// No description provided for @sosCopied.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم النسخ'**
+  String get sosCopied;
+
+  /// No description provided for @sosNetworkNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاتصال والرسائل يحتاجون تغطية جوال. التطبيق ما يبلغ أحد تلقائياً.'**
+  String get sosNetworkNote;
+
+  /// No description provided for @sosActionFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر فتح الاتصال أو الرسائل'**
+  String get sosActionFailed;
 }
 
 class _AppLocalizationsDelegate
