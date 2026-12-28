@@ -36,7 +36,7 @@
     <key>NSCameraUsageDescription</key>
     <string>قد نستخدم الكاميرا لتتمكن من التقاط صورة وإضافتها إلى المسار.</string>
     <key>NSLocationWhenInUseUsageDescription</key>
-    <string>نستخدم موقعك أثناء استخدام التطبيق لعرض مكانك على الخريطة والتأكد من أنك على المسار الصحيح.</string>
+    <string>نستخدم موقعك لعرض مكانك على الخريطة والتأكد من أنك على المسار، ولتسجيل المسارات الجديدة للمصرح لهم حتى والشاشة مقفلة.</string>
     <key>NSPhotoLibraryUsageDescription</key>
     <string>نحتاج الوصول إلى صورك لتتمكن من اختيار صور المسار وإرفاقها.</string>
     <key>UIApplicationSceneManifest</key>

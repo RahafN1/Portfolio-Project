@@ -606,5 +606,11 @@
   "hikerAllow": "السماح بإضافة المسارات",
   "hikerRemove": "سحب صلاحية إضافة المسارات",
   "descriptionEnLabel": "نبذة بالإنجليزي",
-  "descriptionEnInvalid": "اكتب النبذة بالإنجليزي"
+  "descriptionEnInvalid": "اكتب النبذة بالإنجليزي",
+  "blockUser": "حظر المستخدم",
+  "blockUserMessage": "ما راح تشوف تعليقات هذا المستخدم، وبنراجع محتواه.",
+  "userBlocked": "تم حظر المستخدم",
+  "blockedUsers": "المستخدمين المحظورين",
+  "noBlockedUsers": "ما حظرت أحد",
+  "unblock": "إلغاء الحظر"
 }

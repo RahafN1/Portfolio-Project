@@ -590,5 +590,11 @@
   "hikerAllow": "Allow adding trails",
   "hikerRemove": "Remove trail adding permission",
   "descriptionEnLabel": "About (English)",
-  "descriptionEnInvalid": "Write this description in English"
+  "descriptionEnInvalid": "Write this description in English",
+  "blockUser": "Block user",
+  "blockUserMessage": "You will no longer see this user’s reviews, and we will review their content.",
+  "userBlocked": "User blocked",
+  "blockedUsers": "Blocked users",
+  "noBlockedUsers": "You have not blocked anyone",
+  "unblock": "Unblock"
 }

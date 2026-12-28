@@ -2413,6 +2413,42 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'اكتب النبذة بالإنجليزي'**
   String get descriptionEnInvalid;
+
+  /// No description provided for @blockUser.
+  ///
+  /// In ar, this message translates to:
+  /// **'حظر المستخدم'**
+  String get blockUser;
+
+  /// No description provided for @blockUserMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما راح تشوف تعليقات هذا المستخدم، وبنراجع محتواه.'**
+  String get blockUserMessage;
+
+  /// No description provided for @userBlocked.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حظر المستخدم'**
+  String get userBlocked;
+
+  /// No description provided for @blockedUsers.
+  ///
+  /// In ar, this message translates to:
+  /// **'المستخدمين المحظورين'**
+  String get blockedUsers;
+
+  /// No description provided for @noBlockedUsers.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما حظرت أحد'**
+  String get noBlockedUsers;
+
+  /// No description provided for @unblock.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء الحظر'**
+  String get unblock;
 }
 
 class _AppLocalizationsDelegate

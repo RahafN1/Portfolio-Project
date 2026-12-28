@@ -6,6 +6,7 @@ import 'core/units/units_viewmodel.dart';
 import 'core/locale/locale_viewmodel.dart';
 import 'core/network/api_client.dart';
 import 'core/routing/app_router.dart';
+import 'features/reviews/viewmodels/blocked_users.dart';
 import 'core/storage/token_storage.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/theme_viewmodel.dart';
@@ -107,6 +108,7 @@ class _QimmahAppState extends State<QimmahApp> {
         ),
         ChangeNotifierProvider<AuthViewModel>.value(value: _authViewModel),
         ChangeNotifierProvider<RouteSyncService>.value(value: _routeSync),
+        ChangeNotifierProvider(create: (_) => BlockedUsers()..load()),
         ChangeNotifierProvider(
           create: (_) => ExploreViewModel(_trailsRepository),
         ),

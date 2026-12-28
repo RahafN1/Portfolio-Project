@@ -1307,4 +1307,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get descriptionEnInvalid => 'Write this description in English';
+
+  @override
+  String get blockUser => 'Block user';
+
+  @override
+  String get blockUserMessage =>
+      'You will no longer see this user’s reviews, and we will review their content.';
+
+  @override
+  String get userBlocked => 'User blocked';
+
+  @override
+  String get blockedUsers => 'Blocked users';
+
+  @override
+  String get noBlockedUsers => 'You have not blocked anyone';
+
+  @override
+  String get unblock => 'Unblock';
 }

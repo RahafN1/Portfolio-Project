@@ -1273,4 +1273,23 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get descriptionEnInvalid => 'اكتب النبذة بالإنجليزي';
+
+  @override
+  String get blockUser => 'حظر المستخدم';
+
+  @override
+  String get blockUserMessage =>
+      'ما راح تشوف تعليقات هذا المستخدم، وبنراجع محتواه.';
+
+  @override
+  String get userBlocked => 'تم حظر المستخدم';
+
+  @override
+  String get blockedUsers => 'المستخدمين المحظورين';
+
+  @override
+  String get noBlockedUsers => 'ما حظرت أحد';
+
+  @override
+  String get unblock => 'إلغاء الحظر';
 }

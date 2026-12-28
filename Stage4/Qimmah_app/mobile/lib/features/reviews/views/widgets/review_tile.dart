@@ -15,6 +15,7 @@ class ReviewTile extends StatelessWidget {
   final VoidCallback? onDelete;
   final VoidCallback? onEdit;
   final VoidCallback? onReport;
+  final VoidCallback? onBlock;
 
   const ReviewTile({
     super.key,
@@ -23,6 +24,7 @@ class ReviewTile extends StatelessWidget {
     this.onDelete,
     this.onEdit,
     this.onReport,
+    this.onBlock,
   });
 
   @override
@@ -109,6 +111,12 @@ class ReviewTile extends StatelessWidget {
                   onPressed: onReport,
                   tooltip: context.l10n.reportReview,
                   icon: const Icon(Icons.flag_outlined, color: AppColors.grey),
+                ),
+              if (!isMine && onBlock != null)
+                IconButton(
+                  onPressed: onBlock,
+                  tooltip: context.l10n.blockUser,
+                  icon: const Icon(Icons.block, color: AppColors.grey),
                 ),
             ],
           ),
