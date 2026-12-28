@@ -10,7 +10,6 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../core/services/location_service.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../l10n/l10n.dart';
-import '../../sos/views/sos_screen.dart';
 import '../../sos/views/widgets/sos_button.dart';
 import '../models/trail.dart';
 import '../utils/map_camera_animator.dart';
@@ -335,17 +334,6 @@ class _TrailMapScreenState extends State<TrailMapScreen>
     if (!opened && mounted) _showMessage(context.l10n.mapDirectionsError);
   }
 
-  // فتح شاشة الطوارئ
-  void _openSos(Trail trail) {
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (context) =>
-            SosScreen(trailName: trail.name, regionAr: trail.regionAr),
-      ),
-    );
-  }
-
   // فتح صفحة التفاصيل
   void _openDetails(Trail trail) {
     if (widget.initialTrail != null) {
@@ -392,13 +380,12 @@ class _TrailMapScreenState extends State<TrailMapScreen>
               onTap: () => _findMyLocation(),
             ),
           ),
-          // زر SOS فوق زر "موقعي"
-          if (sosTrail != null)
-            Positioned(
-              left: 16,
-              bottom: floatingBottom + 72,
-              child: SosButton(onActivate: () => _openSos(sosTrail)),
-            ),
+          // زر SOS فوق زر "موقعي"، ظاهر دايماً
+          Positioned(
+            left: 16,
+            bottom: floatingBottom + 72,
+            child: SosButton(trail: sosTrail),
+          ),
           // زر "تتبّعني": يطلع لو حرّك الخريطة وإحنا على المسار
           if (_tracking.onTrail && !_tracking.following)
             Positioned(

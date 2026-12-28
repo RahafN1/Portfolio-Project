@@ -2552,11 +2552,23 @@ abstract class AppLocalizations {
   /// **'طوارئ SOS'**
   String get sosTitle;
 
-  /// No description provided for @sosHoldHint.
+  /// No description provided for @sosCancel.
   ///
   /// In ar, this message translates to:
-  /// **'اضغط مطولاً للطوارئ'**
-  String get sosHoldHint;
+  /// **'إلغاء'**
+  String get sosCancel;
+
+  /// No description provided for @sosShareLocation.
+  ///
+  /// In ar, this message translates to:
+  /// **'شارك موقعي مع شخص أثق فيه'**
+  String get sosShareLocation;
+
+  /// No description provided for @sosShareOther.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشاركة بتطبيق ثاني'**
+  String get sosShareOther;
 
   /// No description provided for @sosCallAmbulance.
   ///
@@ -2567,13 +2579,13 @@ abstract class AppLocalizations {
   /// No description provided for @sosSendLocation.
   ///
   /// In ar, this message translates to:
-  /// **'أرسل موقعي لأهلي'**
+  /// **'أرسل موقعي لشخص أثق فيه'**
   String get sosSendLocation;
 
   /// No description provided for @sosCallFamily.
   ///
   /// In ar, this message translates to:
-  /// **'اتصل بأهلي'**
+  /// **'اتصل بالشخص الموثوق'**
   String get sosCallFamily;
 
   /// No description provided for @sosAddContact.

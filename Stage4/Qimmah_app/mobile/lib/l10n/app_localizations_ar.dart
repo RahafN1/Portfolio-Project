@@ -1345,7 +1345,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get sosTitle => 'طوارئ SOS';
 
   @override
-  String get sosHoldHint => 'اضغط مطولاً للطوارئ';
+  String get sosCancel => 'إلغاء';
+
+  @override
+  String get sosShareLocation => 'شارك موقعي مع شخص أثق فيه';
+
+  @override
+  String get sosShareOther => 'مشاركة بتطبيق ثاني';
 
   @override
   String sosCallAmbulance(String number) {
@@ -1353,10 +1359,10 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get sosSendLocation => 'أرسل موقعي لأهلي';
+  String get sosSendLocation => 'أرسل موقعي لشخص أثق فيه';
 
   @override
-  String get sosCallFamily => 'اتصل بأهلي';
+  String get sosCallFamily => 'اتصل بالشخص الموثوق';
 
   @override
   String get sosAddContact => 'أضف جهة اتصال';

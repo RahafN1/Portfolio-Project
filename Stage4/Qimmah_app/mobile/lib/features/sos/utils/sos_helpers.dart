@@ -1,18 +1,12 @@
-// المناطق اللي يغطيها الرقم الموحد 911
-const _unifiedRegions = ['الرياض', 'مكة', 'المدينة', 'الشرقية'];
-
-// رقم الإسعاف حسب منطقة المسار (نمرر trail.regionAr)
-String ambulanceNumber(String regionAr) {
-  final unified = _unifiedRegions.any(regionAr.contains);
-  return unified ? '911' : '997';
-}
+// رقم الإسعاف (الهلال الأحمر)
+const ambulanceNumber = '997';
 
 String mapLink(double lat, double lng) =>
     'https://www.google.com/maps/search/?api=1&query=$lat,$lng';
 
 // نص الرسالة اللي تروح للأهل
 String sosMessage({
-  required String trailName,
+  String? trailName,
   required double? lat,
   required double? lng,
   double? accuracyMeters,
@@ -20,9 +14,9 @@ String sosMessage({
   bool english = false,
 }) {
   final lines = <String>[
-    english
-        ? 'I need help! I am hiking: $trailName'
-        : 'أحتاج مساعدة! أنا في مسار: $trailName',
+    english ? 'I need help!' : 'أحتاج مساعدة!',
+    if (trailName != null)
+      english ? 'I am hiking: $trailName' : 'أنا في مسار: $trailName',
   ];
 
   if (lat == null || lng == null) {

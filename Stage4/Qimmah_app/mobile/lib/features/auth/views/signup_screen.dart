@@ -8,6 +8,7 @@ import '../../../core/widgets/primary_button.dart';
 import '../../../l10n/l10n.dart';
 import '../viewmodels/auth_viewmodel.dart';
 import 'widgets/auth_header.dart';
+import 'widgets/email_domain_chips.dart';
 
 class SignupScreen extends StatefulWidget {
   const SignupScreen({super.key});
@@ -243,27 +244,11 @@ class _SignupScreenState extends State<SignupScreen> {
                     errorText: _required(emailController),
                   ),
                 ),
-                const SizedBox(height: 8),
+                const SizedBox(height: 12),
                 // اختصارات النطاقات المشهورة
-                Wrap(
-                  textDirection: TextDirection.ltr,
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: [
-                    for (final domain in const [
-                      '@gmail.com',
-                      '@hotmail.com',
-                      '@outlook.com',
-                      '@icloud.com',
-                    ])
-                      ActionChip(
-                        label: Text(domain, textDirection: TextDirection.ltr),
-                        labelStyle: const TextStyle(fontSize: 12),
-                        visualDensity: VisualDensity.compact,
-                        shape: const StadiumBorder(),
-                        onPressed: () => _setDomain(domain),
-                      ),
-                  ],
+                EmailDomainChips(
+                  controller: emailController,
+                  onSelected: _setDomain,
                 ),
 
                 _label(context.l10n.authPassword),
