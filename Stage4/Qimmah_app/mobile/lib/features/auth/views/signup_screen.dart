@@ -289,7 +289,7 @@ class _SignupScreenState extends State<SignupScreen> {
                     border: Border.all(
                       color: showPrivacyError
                           ? Theme.of(context).colorScheme.error
-                          : AppColors.grey.withValues(alpha: 0.3),
+                          : Colors.transparent,
                     ),
                   ),
                   child: Row(
