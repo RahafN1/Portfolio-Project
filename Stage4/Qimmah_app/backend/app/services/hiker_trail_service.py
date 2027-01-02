@@ -57,6 +57,9 @@ def check_can_add_images(user, trail_id, count):
         raise APIError("Trail not found", 404)
     if user.role != "admin" and trail.created_by != user.id:
         raise APIError("You can only add photos to your own trails", 403)
+    # بعد المراجعة ما يقدر الهايكر يضيف صور ما شافها الأدمن
+    if user.role != "admin" and trail.status != Trail.PENDING:
+        raise APIError("Photos can only be added while the trail is under review", 403)
     if len(trail.image_list) + count > MAX_TRAIL_IMAGES:
         raise APIError(f"A trail can have at most {MAX_TRAIL_IMAGES} photos", 400)
     return trail
