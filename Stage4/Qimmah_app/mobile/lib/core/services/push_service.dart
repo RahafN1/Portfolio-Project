@@ -1,3 +1,5 @@
+// نستخدم توكن FCM لأن الباك إند يرسل عليه. الانتقال لـ FID يكون لاحقاً.
+// ignore_for_file: deprecated_member_use
 import 'dart:async';
 
 import 'package:firebase_core/firebase_core.dart';
@@ -60,7 +62,7 @@ class PushService {
     _navigator = navigator;
     auth.addListener(_sync);
     locale.addListener(_sync);
-
+    AppLifecycleListener(onResume: _sync); // يعيد المحاولة كل ما رجعت للتطبيق
     try {
       final messaging = FirebaseMessaging.instance;
       // iOS: يطلع الإشعار حتى والتطبيق مفتوح
@@ -119,7 +121,7 @@ class PushService {
       }
       if (_token == null && defaultTargetPlatform == TargetPlatform.iOS) {
         // iOS يحتاج توكن APNs أول، وممكن يتأخر ثواني
-        for (var i = 0; i < 5; i++) {
+        for (var i = 0; i < 15; i++) {
           if (await messaging.getAPNSToken() != null) break;
           await Future<void>.delayed(const Duration(seconds: 1));
         }
