@@ -21,6 +21,10 @@ def register_error_handlers(app):
     def handle_api_error(error):
         return jsonify({"error": error.message}), error.status_code
 
+    @app.errorhandler(429)
+    def handle_too_many_requests(error):
+        return jsonify({"error": "Too many attempts, please try again later"}), 429
+
     @app.errorhandler(404)
     def handle_not_found(error):
         return jsonify({"error": "Not found"}), 404

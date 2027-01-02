@@ -9,4 +9,4 @@ COPY . .
 
 ENV FLASK_APP=run.py
 EXPOSE 5000
-CMD ["sh", "-c", "gunicorn -w 2 -b 0.0.0.0:${PORT:-5000} run:app"]
+CMD ["sh", "-c", "gunicorn -w 1 --threads 4 -b 0.0.0.0:${PORT:-5000} run:app"]

@@ -16,6 +16,7 @@ class Config:
     JWT_REFRESH_TOKEN_EXPIRES = timedelta(days=30)  # stay logged in for 30 days
     JSON_AS_ASCII = False  # return Arabic text as-is
     JSON_SORT_KEYS = False
+    RATELIMIT_STORAGE_URI = "memory://"
 
     RESEND_API_KEY = os.environ.get("RESEND_API_KEY", "")
     MAIL_FROM = os.environ.get("MAIL_FROM", "Qimma <onboarding@resend.dev>")
@@ -27,3 +28,4 @@ class TestConfig(Config):
     SQLALCHEMY_DATABASE_URI = "sqlite:///:memory:"
     JWT_SECRET_KEY = "test-secret-key-that-is-long-enough-32"
     RESEND_API_KEY = "re_test"
+    RATELIMIT_ENABLED = False  # tests send many requests on purpose

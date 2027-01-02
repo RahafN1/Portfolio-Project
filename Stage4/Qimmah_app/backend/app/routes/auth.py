@@ -4,11 +4,18 @@ from flask_jwt_extended.exceptions import JWTExtendedException
 from jwt import PyJWTError
 
 from app.errors import APIError
-from app.extensions import db
+from app.extensions import db, limiter
 from app.models.token_blocklist import TokenBlocklist
 from app.models.user import User
+from app.rate_limits import account_key, login_failed
 
 auth_bp = Blueprint("auth", __name__)
+
+# إرسال الرموز (يكلّف إيميلات): حد لكل جهاز ولكل إيميل
+code_by_ip = limiter.shared_limit("10 per hour;30 per day", scope="send-code-ip")
+code_by_account = limiter.shared_limit("5 per hour;10 per day",
+                                       scope="send-code-account",
+                                       key_func=account_key)
 
 
 def _body():
@@ -18,6 +25,8 @@ def _body():
 
 
 @auth_bp.post("/register")
+@code_by_ip
+@code_by_account
 def register():
     """
     Endpoint 1 — create a new account and send a verification code
@@ -64,6 +73,8 @@ def register():
 
 
 @auth_bp.post("/verify-email")
+@limiter.limit("30 per hour")
+@limiter.limit("10 per hour;20 per day", key_func=account_key)
 def verify_email():
     """
     Endpoint 2 — verify the email with the code and get a token
@@ -101,6 +112,8 @@ def verify_email():
                     "user": user.to_dict()}), 200
 
 @auth_bp.post("/resend-code")
+@code_by_ip
+@code_by_account
 def resend_code():
     """
     Endpoint 3 — send a new verification code
@@ -133,6 +146,9 @@ def resend_code():
 
 
 @auth_bp.post("/login")
+@limiter.limit("30 per 15 minutes", deduct_when=login_failed)
+@limiter.limit("10 per 15 minutes;30 per day", key_func=account_key,
+               deduct_when=login_failed)
 def login():
     """
     Endpoint 4 — log in and get a token
@@ -292,6 +308,8 @@ def change_password():
     return jsonify({"message": "Password changed successfully"}), 200
 
 @auth_bp.post("/forgot-password")
+@code_by_ip
+@code_by_account
 def forgot_password():
     """
     Request a verification code to reset a forgotten password
@@ -322,6 +340,8 @@ def forgot_password():
 
 
 @auth_bp.post("/reset-password")
+@limiter.limit("30 per hour")
+@limiter.limit("10 per hour;20 per day", key_func=account_key)
 def reset_password():
     """
     Reset the password using the verification code
