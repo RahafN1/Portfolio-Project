@@ -12,6 +12,8 @@ import '../../features/admin/data/admin_repository.dart';
 import '../../features/admin/views/admin_dashboard_screen.dart';
 import '../../features/admin/views/my_requests_screen.dart';
 import '../../features/auth/viewmodels/auth_viewmodel.dart';
+import '../../features/trails/data/trails_repository.dart';
+import '../../features/trails/views/trail_details_screen.dart';
 import '../../firebase_options.dart';
 import '../constants/api_endpoints.dart';
 import '../locale/locale_viewmodel.dart';
@@ -31,10 +33,12 @@ class PushService {
   static final List<StreamSubscription<dynamic>> _subs = [];
 
   static String? _token;
-  static String? _registered; // "user|language|token" آخر شي أرسلناه
+  static String? _registered; // "user|language|token" آخر شي أرسلناه (الضيف: guest)
   static int? _userId;
   static RemoteMessage? _pending; // إشعار انضغط قبل ما تجهز الشاشة
   static bool _shellReady = false;
+  static bool _asked = false; // طلبنا إذن الإشعارات
+  static Future<void> _queue = Future.value();
 
   static bool get _available => Firebase.apps.isNotEmpty;
 
@@ -92,33 +96,36 @@ class PushService {
     _subs.clear();
   }
 
-  // نسجل التوكن للمستخدم المسجل (مو الضيف)
-  static Future<void> _sync() async {
+  // واحد ورا الثاني، عشان تسجيل الضيف ما يسبق أو يلحق تسجيل المستخدم
+  static void _sync() => _queue = _queue.then((_) => _register());
+
+  // نسجل توكن الجهاز، للمستخدم المسجل وللضيف
+  static Future<void> _register() async {
     final auth = _auth;
-    if (auth == null) return;
+    // قبل ما نقرأ الحساب المحفوظ ما نعرف هل هو ضيف
+    if (auth == null || !auth.sessionChecked) return;
     final user = auth.isGuest ? null : auth.user;
 
-    if (user == null) {
-      // خروج أو انتهاء جلسة أو حذف حساب: نبطل التوكن
-      if (_userId != null) {
+    try {
+      final messaging = FirebaseMessaging.instance;
+      // خروج أو انتهاء جلسة أو حذف حساب: نبطل التوكن وناخذ واحد جديد كضيف
+      if (user == null && _userId != null) {
         _userId = null;
         _registered = null;
         _token = null;
         try {
-          await FirebaseMessaging.instance.deleteToken();
+          await messaging.deleteToken();
         } catch (_) {}
       }
-      return;
-    }
+      _userId = user?.id;
 
-    final firstTime = _userId != user.id;
-    _userId = user.id;
-    try {
-      final messaging = FirebaseMessaging.instance;
-      if (firstTime) {
-        final settings = await messaging.requestPermission();
-        if (settings.authorizationStatus == AuthorizationStatus.denied) return;
+      if (!_asked) {
+        _asked = true;
+        await messaging.requestPermission();
       }
+      final settings = await messaging.getNotificationSettings();
+      if (settings.authorizationStatus == AuthorizationStatus.denied) return;
+
       if (_token == null && defaultTargetPlatform == TargetPlatform.iOS) {
         // iOS يحتاج توكن APNs أول، وممكن يتأخر ثواني
         for (var i = 0; i < 15; i++) {
@@ -127,19 +134,21 @@ class PushService {
         }
       }
       final token = _token ??= await messaging.getToken();
-      if (token == null || _userId != user.id) return;
+      if (token == null) return;
 
       final language = _locale!.locale.languageCode;
-      final key = '${user.id}|$language|$token';
+      final key = '${user?.id ?? 'guest'}|$language|$token';
       if (_registered == key) return;
-      _registered = key;
       await _api!.post(
-        ApiEndpoints.deviceToken,
+        user == null
+            ? ApiEndpoints.guestDeviceToken
+            : ApiEndpoints.deviceToken,
         {'token': token, 'language': language},
         keepCache: true,
       );
+      _registered = key;
     } catch (e) {
-      _registered = null; // نحاول مرة ثانية مع أول تغيير أو فتح
+      // نحاول مرة ثانية مع أول تغيير أو فتح
       debugPrint('Push registration failed: $e');
     }
   }
@@ -177,14 +186,30 @@ class PushService {
 
   static void shellClosed() => _shellReady = false;
 
+  static Future<void> _openTrail(int? id) async {
+    if (id == null) return;
+    try {
+      final trail = await TrailsRepository(_api!).getTrail(id);
+      _navigator?.currentState?.push(MaterialPageRoute(
+        builder: (_) => TrailDetailsScreen(trail: trail),
+      ));
+    } catch (e) {
+      debugPrint('Open trail failed: $e'); // انحذف أو ما فيه نت
+    }
+  }
+
   static void _open(RemoteMessage message) {
     final navigator = _navigator?.currentState;
     if (!_shellReady || navigator == null) {
       _pending = message;
       return;
     }
-    final user = _auth?.user;
-    if (user == null || _auth!.isGuest) return;
+    if (message.data['type'] == 'trail_new') {
+      _openTrail(int.tryParse('${message.data['trail_id']}'));
+      return;
+    }
+    // الباقي للمسجلين بس
+    if (_auth == null || _auth!.isGuest) return;
 
     switch (message.data['type']) {
       case 'trail_pending' when _auth!.isAdmin:

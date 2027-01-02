@@ -20,6 +20,8 @@ TEXTS = {
                        "en": ("Trail approved", "{trail} is now published")},
     "trail_rejected": {"ar": ("لم يتم قبول مسارك", "تم رفض {trail}"),
                        "en": ("Trail not approved", "{trail} was rejected")},
+    "trail_new": {"ar": ("مسار جديد", "{trail} صار متاح، شوفه"),
+                  "en": ("New trail", "{trail} is now available")},
 }
 
 
@@ -79,5 +81,20 @@ def notify_creator_reviewed(trail, approved):
         if trail.created_by:
             kind = "trail_approved" if approved else "trail_rejected"
             _send(kind, trail, _tokens(User.id == trail.created_by))
+    except Exception:
+        log.exception("Push notification failed")
+
+
+def notify_new_trail(trail, skip_user_ids=()):
+    """Everyone, guests included. skip_user_ids: who already knows about it."""
+    try:
+        skip = [i for i in skip_user_ids if i is not None]
+        rows = (db.session.query(DeviceToken)
+                .outerjoin(User, User.id == DeviceToken.user_id)
+                .filter(db.or_(
+                    DeviceToken.user_id.is_(None),
+                    db.and_(User.is_suspended.is_(False), User.id.notin_(skip))))
+                .all())
+        _send("trail_new", trail, rows)
     except Exception:
         log.exception("Push notification failed")

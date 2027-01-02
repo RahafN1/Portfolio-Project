@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:upgrader/upgrader.dart';
 
 import '../../features/admin/views/admin_dashboard_screen.dart';
 import '../../features/auth/views/forgot_password_screen.dart';
@@ -9,6 +8,7 @@ import '../../features/auth/views/reset_password_screen.dart';
 import '../../features/auth/views/signup_screen.dart';
 import '../../features/splash/views/intro_splash_screen.dart';
 import '../../features/splash/views/splash_screen.dart';
+import '../widgets/update_prompt.dart';
 import 'main_shell.dart';
 
 class AppRouter {
@@ -23,27 +23,18 @@ class AppRouter {
   static const String explore = '/explore';
   static const String admin = '/admin';
 
-  // يطلب من المستخدم يحدّث لو فيه نسخة أحدث بالمتجر
-  static Widget _withUpdate(Widget screen) => UpgradeAlert(
-        showIgnore: false,
-        showLater: false,
-        barrierDismissible: false,
-        shouldPopScope: () => false,
-        child: screen,
-      );
-
   static Map<String, WidgetBuilder> routes = {
     splash: (context) => const IntroSplashScreen(),
-    welcome: (context) => _withUpdate(const SplashScreen()),
+    welcome: (context) => const UpdatePrompt(child: SplashScreen()),
     // كان ناقص: بدونه التحويل لتسجيل الدخول ما يلقى الشاشة
     login: (context) => const LoginScreen(),
     signup: (context) => const SignupScreen(),
     otp: (context) => const OtpScreen(),
     signupSuccess: (context) => const SignupSuccessScreen(),
     // الرئيسية تفتح داخل الهيكل اللي فيه شريط التنقل السفلي
-    explore: (context) => _withUpdate(const MainShell()),
+    explore: (context) => const UpdatePrompt(child: MainShell()),
     // لوحة تحكم الأدمن (بدون شريط التنقل السفلي)
-    admin: (context) => const AdminDashboardScreen(),
+    admin: (context) => const UpdatePrompt(child: AdminDashboardScreen()),
     forgotPassword: (context) => const ForgotPasswordScreen(),
     resetPassword: (context) => const ResetPasswordScreen(),
   };

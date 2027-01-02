@@ -291,12 +291,18 @@ class Admin(User):
             "users": User.query.filter(User.role == "user").count(),
         }
 
-    def list_users(self, page, limit):
+    def list_users(self, page, limit, search=""):
         """Regular users with their reviews count (endpoint 28)."""
         from sqlalchemy import func
         from app.models.review import Review
 
         query = User.query.filter(User.role == "user")
+        search = search.strip().lstrip("@").lower()
+        if search:
+            # autoescape: اليوزر فيه _ وما نبيه يصير رمز بحث
+            query = query.filter(db.or_(*[
+                func.lower(column).contains(search, autoescape=True)
+                for column in (User.username, User.name, User.email)]))
         total = query.count()
         users = (query.order_by(User.id.desc())
                  .offset((page - 1) * limit).limit(limit).all())

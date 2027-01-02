@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
 import 'package:toastification/toastification.dart';
@@ -142,6 +143,22 @@ class _QimmahAppState extends State<QimmahApp> {
               locale: localeVm.locale,
               supportedLocales: AppLocalizations.supportedLocales,
               localizationsDelegates: AppLocalizations.localizationsDelegates,
+
+              // شريط الحالة (الساعة والبطارية): لون أيقوناته يتبع الثيم
+              builder: (context, child) {
+                final isDark = Theme.of(context).brightness == Brightness.dark;
+                return AnnotatedRegion<SystemUiOverlayStyle>(
+                  value: SystemUiOverlayStyle(
+                    statusBarColor: Colors.transparent,
+                    // Android
+                    statusBarIconBrightness:
+                        isDark ? Brightness.light : Brightness.dark,
+                    // iOS (القيمة معكوسة)
+                    statusBarBrightness: isDark ? Brightness.dark : Brightness.light,
+                  ),
+                  child: child!,
+                );
+              },
 
               routes: AppRouter.routes,
               onGenerateInitialRoutes: (String initialRoute) {

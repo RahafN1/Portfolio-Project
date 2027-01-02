@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -8,8 +10,42 @@ import '../viewmodels/admin_viewmodel.dart';
 import 'widgets/admin_helpers.dart';
 
 // تبويب المستخدمين: إيقاف وإلغاء إيقاف
-class ManageUsersScreen extends StatelessWidget {
+class ManageUsersScreen extends StatefulWidget {
   const ManageUsersScreen({super.key});
+
+  @override
+  State<ManageUsersScreen> createState() => _ManageUsersScreenState();
+}
+
+class _ManageUsersScreenState extends State<ManageUsersScreen> {
+  late final TextEditingController _search;
+  Timer? _debounce;
+
+  @override
+  void initState() {
+    super.initState();
+    _search =
+        TextEditingController(text: context.read<AdminViewModel>().userQuery);
+  }
+
+  @override
+  void dispose() {
+    _debounce?.cancel();
+    _search.dispose();
+    super.dispose();
+  }
+
+  // ننتظر لين يوقف كتابة، عشان ما نرسل طلب مع كل حرف
+  void _onSearch(String value) {
+    setState(() {}); // يظهر أو يخفي زر المسح
+    _debounce?.cancel();
+    _debounce = Timer(const Duration(milliseconds: 400), () async {
+      final ok = await context.read<AdminViewModel>().searchUsers(value);
+      if (!ok && mounted) {
+        showAdminToast(context, context.l10n.adminGenericError);
+      }
+    });
+  }
 
   Future<void> _onToggle(BuildContext context, AdminUser user) async {
     final suspending = !user.isSuspended;
@@ -63,6 +99,35 @@ class ManageUsersScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final vm = context.watch<AdminViewModel>();
 
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
+          child: TextField(
+            controller: _search,
+            onChanged: _onSearch,
+            textInputAction: TextInputAction.search,
+            decoration: InputDecoration(
+              hintText: context.l10n.adminSearchUsers,
+              prefixIcon: const Icon(Icons.search),
+              suffixIcon: _search.text.isEmpty
+                  ? null
+                  : IconButton(
+                      icon: const Icon(Icons.close),
+                      onPressed: () {
+                        _search.clear();
+                        _onSearch('');
+                      },
+                    ),
+            ),
+          ),
+        ),
+        Expanded(child: _buildList(context, vm)),
+      ],
+    );
+  }
+
+  Widget _buildList(BuildContext context, AdminViewModel vm) {
     if (vm.users.isEmpty) {
       return Center(child: Text(context.l10n.adminNoUsers));
     }
@@ -119,6 +184,14 @@ class ManageUsersScreen extends StatelessWidget {
                           _StatusChip(suspended: suspended),
                         ],
                       ),
+                      if (user.username.isNotEmpty)
+                        Text(
+                          '@${user.username}',
+                          textDirection: TextDirection.ltr,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                              fontSize: 13, fontWeight: FontWeight.w600),
+                        ),
                       Text(
                         user.email,
                         overflow: TextOverflow.ellipsis,

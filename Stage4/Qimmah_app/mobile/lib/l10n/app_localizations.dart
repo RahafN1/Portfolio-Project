@@ -2677,6 +2677,36 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تعذر فتح الاتصال أو الرسائل'**
   String get sosActionFailed;
+
+  /// No description provided for @adminSearchUsers.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث باليوزر أو الاسم أو الإيميل'**
+  String get adminSearchUsers;
+
+  /// No description provided for @updateTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'فيه نسخة جديدة'**
+  String get updateTitle;
+
+  /// No description provided for @updateMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'حدّث التطبيق عشان أداء أفضل؟'**
+  String get updateMessage;
+
+  /// No description provided for @updateLater.
+  ///
+  /// In ar, this message translates to:
+  /// **'لاحقاً'**
+  String get updateLater;
+
+  /// No description provided for @updateYes.
+  ///
+  /// In ar, this message translates to:
+  /// **'نعم'**
+  String get updateYes;
 }
 
 class _AppLocalizationsDelegate

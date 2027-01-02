@@ -12,6 +12,7 @@ class AuthViewModel extends ChangeNotifier {
 
   User? user; // المستخدم الحالي
   bool isLoading = false;
+  bool sessionChecked = false; // عرفنا هل فيه حساب محفوظ أو لا
   String? errorMessage;
   String? emailToVerify; // نحتاجه في شاشة الرمز
   String? emailToReset; // الإيميل في مسار نسيت كلمة المرور
@@ -21,8 +22,12 @@ class AuthViewModel extends ChangeNotifier {
   bool get isAdmin => user != null && user!.role == 'admin';
 
   Future<bool> checkSavedLogin() async {
-    user = await repository.getSavedUser();
-    notifyListeners();
+    try {
+      user = await repository.getSavedUser();
+    } finally {
+      sessionChecked = true;
+      notifyListeners();
+    }
     // نحدّث دايماً: ممكن الأدمن أعطاه أو سحب منه صلاحية إضافة المسارات
     if (user != null && !user!.isGuest) _refreshUser();
     return user != null;

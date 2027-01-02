@@ -14,6 +14,7 @@ class ApiEndpoints {
   static const String refresh = '/api/auth/refresh';
   static const String updateMe = '/api/users/me';
   static const String deviceToken = '/api/users/me/device-token';
+  static const String guestDeviceToken = '/api/users/guest-device-token';
   static const String removeDeviceToken = '/api/users/me/device-token/remove';
 
   static const String trails = '/api/trails';

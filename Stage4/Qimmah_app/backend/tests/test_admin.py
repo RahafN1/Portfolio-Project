@@ -366,3 +366,21 @@ def test_list_reviews_success(client, admin_token, user_token):
 def test_list_reviews_as_normal_user(client, user_token):
     response = client.get("/api/admin/reviews", headers=auth(user_token))
     assert response.status_code == 403
+
+
+def test_search_users_and_show_username(client, admin_token):
+    for name, username, email in [("Sara", "sara_1", "s@x.com"),
+                                  ("Noura", "noura9", "n@x.com")]:
+        db.session.add(User(name=name, username=username, email=email,
+                             password="x", is_verified=True))
+    db.session.commit()
+
+    def search(q):
+        data = client.get("/api/admin/users", query_string={"q": q},
+                          headers=auth(admin_token)).get_json()
+        return sorted(u["username"] for u in data["users"])
+
+    assert search("@Sara_") == ["sara_1"]
+    assert search("noura") == ["noura9"]
+    assert search("_") == ["sara_1"]
+    assert search("") == ["noura9", "sara_1"]

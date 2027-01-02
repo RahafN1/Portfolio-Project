@@ -1448,4 +1448,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sosActionFailed => 'Could not open calls or messages';
+
+  @override
+  String get adminSearchUsers => 'Search by username, name or email';
+
+  @override
+  String get updateTitle => 'New version available';
+
+  @override
+  String get updateMessage => 'Update the app for stable performance?';
+
+  @override
+  String get updateLater => 'Later';
+
+  @override
+  String get updateYes => 'Yes';
 }

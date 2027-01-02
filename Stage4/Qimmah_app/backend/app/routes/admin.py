@@ -14,8 +14,10 @@ from app.services.cloudinary_service import upload_image
 from flask import Blueprint, jsonify, request
 
 from app.errors import APIError
+from app.extensions import db
+from app.models.trail import Trail
 
-from app.services.push_service import notify_creator_reviewed
+from app.services.push_service import notify_creator_reviewed, notify_new_trail
 from app.utils.decorators import admin_required
 
 admin_bp = Blueprint("admin", __name__)
@@ -54,7 +56,10 @@ def add_trail(current_user):
       403:
         description: Admin only
     """
+    last_id = db.session.query(db.func.max(Trail.id)).scalar() or 0
     trail = current_user.add_trail(_body())
+    if trail.id > last_id:  # a retry returns the old trail: no second notification
+        notify_new_trail(trail, [current_user.id])
     return jsonify({"trail": trail.get_details()}), 201
 
 # 21
@@ -275,6 +280,8 @@ def review_trail_request(current_user, trail_id, action):
     """
     trail = current_user.review_trail_request(trail_id, action == "approve")
     notify_creator_reviewed(trail, action == "approve")
+    if action == "approve":
+        notify_new_trail(trail, [current_user.id, trail.created_by])
     return jsonify({"status": trail.status}), 200
 
 
@@ -394,6 +401,10 @@ def list_users(current_user):
         type: integer
         default: 20
         description: Items per page (1 to 100)
+      - in: query
+        name: q
+        type: string
+        description: Search in username, name or email
     responses:
       200:
         description: Users returned with the page number and the total
@@ -403,7 +414,8 @@ def list_users(current_user):
         description: Admin only
     """
     page, limit = _page_args()
-    users, total = current_user.list_users(page, limit)
+    users, total = current_user.list_users(page, limit,
+                                           request.args.get("q", ""))
     return jsonify({"users": users, "page": page, "total": total}), 200
 
 

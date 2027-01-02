@@ -1413,4 +1413,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get sosActionFailed => 'تعذر فتح الاتصال أو الرسائل';
+
+  @override
+  String get adminSearchUsers => 'ابحث باليوزر أو الاسم أو الإيميل';
+
+  @override
+  String get updateTitle => 'فيه نسخة جديدة';
+
+  @override
+  String get updateMessage => 'حدّث التطبيق عشان أداء أفضل؟';
+
+  @override
+  String get updateLater => 'لاحقاً';
+
+  @override
+  String get updateYes => 'نعم';
 }

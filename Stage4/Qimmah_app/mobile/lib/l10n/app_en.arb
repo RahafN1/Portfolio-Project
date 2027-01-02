@@ -634,5 +634,10 @@
   "sosCopy": "Copy coordinates",
   "sosCopied": "Copied",
   "sosNetworkNote": "Calls and texts need mobile coverage. The app does not alert anyone automatically.",
-  "sosActionFailed": "Could not open calls or messages"
+  "sosActionFailed": "Could not open calls or messages",
+  "adminSearchUsers": "Search by username, name or email",
+  "updateTitle": "New version available",
+  "updateMessage": "Update the app for stable performance?",
+  "updateLater": "Later",
+  "updateYes": "Yes"
 }

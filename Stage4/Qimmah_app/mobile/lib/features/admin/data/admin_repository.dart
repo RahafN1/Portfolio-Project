@@ -46,9 +46,12 @@ class AdminRepository {
         .toList();
   }
 
-  Future<List<AdminUser>> getUsers() async {
+  Future<List<AdminUser>> getUsers({String query = ''}) async {
+    final search =
+        query.isEmpty ? '' : '&q=${Uri.encodeQueryComponent(query)}';
     final data = await api.get(
-      '${ApiEndpoints.adminUsers}?limit=100',
+      '${ApiEndpoints.adminUsers}?limit=100$search',
+      fresh: query.isNotEmpty,
     );
 
     final List list = data['users'] ?? [];

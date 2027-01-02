@@ -6,7 +6,7 @@ from app.extensions import db
 from app.models.admin import Admin
 from app.models.trail import Trail
 from app.services.content_filter import check_clean
-from app.services.push_service import notify_admins_new_request
+from app.services.push_service import notify_admins_new_request, notify_new_trail
 
 MAX_TRAIL_IMAGES = 10
 # الحقول المسموحة وأطول طول لكل نص
@@ -46,6 +46,8 @@ def add_hiker_trail(user, body):
     # إعادة المحاولة ترجّع نفس المسار، فما نرسل إشعار مرتين
     if trail.id > last_id and trail.status == Trail.PENDING:
         notify_admins_new_request(trail)
+    elif trail.id > last_id:
+        notify_new_trail(trail, [user.id])
     return trail
 
 

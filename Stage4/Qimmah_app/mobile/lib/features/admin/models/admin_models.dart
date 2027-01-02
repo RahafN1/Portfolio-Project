@@ -51,6 +51,7 @@ class AdminReview {
 class AdminUser {
   final int id;
   final String name;
+  final String username;
   final String email;
   final int reviewsCount;
   bool isSuspended; // مو final لأنها تتغير لما نوقفه
@@ -59,6 +60,7 @@ class AdminUser {
   AdminUser({
     required this.id,
     required this.name,
+    this.username = '',
     required this.email,
     required this.reviewsCount,
     required this.isSuspended,
@@ -69,6 +71,7 @@ class AdminUser {
     return AdminUser(
       id: json['id'] ?? 0,
       name: json['name'] ?? '',
+      username: json['username'] ?? '',
       email: json['email'] ?? '',
       reviewsCount: json['reviews_count'] ?? 0,
       isSuspended: json['is_suspended'] == true,

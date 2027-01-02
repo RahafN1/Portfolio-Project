@@ -518,6 +518,35 @@ def save_device_token(current_user):
     return jsonify({"message": "Saved"}), 200
 
 
+@users_bp.post("/guest-device-token")
+def save_guest_device_token():
+    """Save the notification token of a device without an account (guest).
+    ---
+    tags:
+      - Users
+    parameters:
+      - in: body
+        name: body
+        required: true
+        schema:
+          type: object
+    responses:
+      200:
+        description: Saved
+      400:
+        description: Missing token
+    """
+    token, language = _device_token()
+    row = DeviceToken.query.filter_by(token=token).first()
+    if row is None:
+        row = DeviceToken(token=token)
+        db.session.add(row)
+    row.user_id = None  # the device has no logged-in user now
+    row.language = language
+    db.session.commit()
+    return jsonify({"message": "Saved"}), 200
+
+
 @users_bp.post("/me/device-token/remove")
 @login_required
 def remove_device_token(current_user):

@@ -25,6 +25,7 @@ class AdminViewModel extends ChangeNotifier {
   List<Trail> trails = [];
   List<AdminReview> reviews = [];
   List<AdminUser> users = [];
+  String userQuery = ''; // بحث المستخدمين
   List<TrailRequest> requests = []; // مسارات تنتظر الموافقة
 
   bool isLoading = true;
@@ -43,7 +44,7 @@ class AdminViewModel extends ChangeNotifier {
         repository.getStats(),
         trailsRepository.getTrails(limit: 100),
         repository.getReviews(),
-        repository.getUsers(),
+        repository.getUsers(query: userQuery),
       ]);
       final stats = results[0] as AdminStats;
       trailsCount = stats.trails;
@@ -62,6 +63,21 @@ class AdminViewModel extends ChangeNotifier {
     }
     isLoading = false;
     notifyListeners();
+  }
+
+  // البحث في السيرفر، عشان يشمل كل المستخدمين مو أول 100 بس
+  Future<bool> searchUsers(String query) async {
+    userQuery = query.trim();
+    final sent = userQuery;
+    try {
+      final result = await repository.getUsers(query: sent);
+      if (sent != userQuery) return true; // كتب شي ثاني أثناء الطلب
+      users = result;
+    } catch (_) {
+      return false;
+    }
+    notifyListeners();
+    return true;
   }
 
   // كل الدوال ترجّع true لو نجحت
